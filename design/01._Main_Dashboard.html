@@ -1,0 +1,549 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overview — SeaWhale AI Video Editor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2daef81b456ddcf6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-ocean': '#111B24',
+        'sidebar-navy': '#17232D',
+        'panel-slate': '#1C2934',
+        'elevated-slate': '#253440',
+        'ocean-border': '#34434E',
+        'muted-teal': '#3F9299',
+        'subtle-coral': '#E47D65',
+        'warm-amber': '#D2A65C',
+        'deep-charcoal': '#0D151C',
+        'background': '#111B24',
+        'on-background': '#E8EEF0',
+        'surface': '#1C2934',
+        'on-surface': '#E8EEF0',
+        'surface-container-low': '#17232D',
+        'surface-container': '#253440',
+        'surface-container-high': '#2C3D4B',
+        'surface-variant': '#17232D',
+        'on-surface-variant': '#A8B6BE',
+        'outline': '#34434E',
+        'outline-variant': '#445664',
+        'primary': '#3F9299',
+        'on-primary': '#0A141A',
+        'primary-container': '#1B3B42',
+        'on-primary-container': '#D8F0F2',
+        'secondary': '#E47D65',
+        'on-secondary': '#1A0E0C',
+        'secondary-container': '#3D2624',
+        'on-secondary-container': '#FAD7CE',
+        'success': '#789D85',
+        'on-success': '#0D1610',
+        'success-container': '#1F3127',
+        'on-success-container': '#D4EAD9',
+        'warning': '#D2A65C',
+        'on-warning': '#1A1409',
+        'warning-container': '#362D1D',
+        'on-warning-container': '#F5E2BC',
+        'error': '#C97570',
+        'on-error': '#1A0D0C',
+        'error-container': '#382223',
+        'on-error-container': '#F6D6D4',
+        'studio-bg': '#0D151C',
+        'studio-surface': '#17232D',
+        'studio-surface-elevated': '#253440',
+        'studio-border': '#34434E',
+        'studio-text': '#E8EEF0',
+        'studio-text-muted': '#A8B6BE',
+        'track-video': '#254C54',
+        'track-broll': '#27415C',
+        'track-image': '#2E4A42',
+        'track-voice': '#4C3D24',
+        'track-music': '#433622',
+        'track-caption': '#4A2E2B',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex">
+
+  <!-- Left Sidebar -->
+  <aside id="app-sidebar" class="hidden lg:flex w-60 shrink-0 bg-surface-container-low border-r border-outline min-h-screen flex-col justify-between">
+    <div class="p-4 flex flex-col gap-5">
+      <a href="../homepage/Homepage.html" class="flex items-center gap-2.5 px-2 py-1" title="SeaWhale Public Home">
+        <div class="w-8 h-8 rounded bg-primary-container border border-primary/40 flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 32 32" class="w-5 h-5" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M5.5 11.5C7.2 6.8 11.7 4 16.8 4C21.9 4 25.8 6.9 26.8 11.2C23.5 9.3 19.8 9.2 16.5 10.9C13.1 12.6 9.3 12.8 5.5 11.5Z" fill="#3F9299"></path>
+            <path d="M26.5 20.5C24.8 25.2 20.3 28 15.2 28C10.1 28 6.2 25.1 5.2 20.8C8.5 22.7 12.2 22.8 15.5 21.1C18.9 19.4 22.7 19.2 26.5 20.5Z" fill="#3F9299" fill-opacity="0.82"></path>
+            <path d="M13.5 13.2L19.8 16L13.5 18.8V13.2Z" fill="#E47D65"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col leading-none min-w-0">
+          <span class="font-headline text-title-md text-on-surface tracking-tight" data-design-text-token="title-md">SeaWhale</span>
+          <span class="font-label text-[9px] tracking-wider text-on-surface-variant uppercase mt-0.5">AI VIDEO EDITOR</span>
+        </div>
+      </a>
+
+      <button type="button" class="w-full flex items-center justify-between px-3 py-2 rounded bg-surface border border-outline text-left hover:border-outline-variant transition-colors">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-5 h-5 rounded-xs bg-primary text-on-primary font-label text-label-sm flex items-center justify-center shrink-0">N</span>
+          <span class="font-label text-label-lg text-on-surface truncate" data-design-text-token="label-lg">Northstar Studio</span>
+        </div>
+        <span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0" aria-hidden="true">unfold_more</span>
+      </button>
+
+      <nav aria-label="Primary Navigation" class="flex flex-col gap-0.5">
+        <a href="../dashboard/Dashboard.html" class="flex items-center gap-2.5 px-3 py-2 rounded bg-primary-container text-on-primary-container border border-primary/30 font-label text-label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-lg">Overview</span>
+        </a>
+        <a href="../project-library/ProjectLibrary.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface hover:text-on-surface font-label text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+          <span data-design-text-token="label-lg">My Projects</span>
+        </a>
+        <a href="../media-library/MediaLibrary.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface hover:text-on-surface font-label text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">perm_media</span>
+          <span data-design-text-token="label-lg">Media Library</span>
+        </a>
+        <a href="../ai-assistant/AiAssistant.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface hover:text-on-surface font-label text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-lg">AI Edit Assistant</span>
+        </a>
+        <a href="../render-queue/RenderQueue.html" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-variant hover:bg-surface hover:text-on-surface font-label text-label-lg transition-colors">
+          <span class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">queue_play_next</span>
+            <span data-design-text-token="label-lg">Render Queue</span>
+          </span>
+          <span class="px-1.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-mono text-mono-sm tabular-nums">3</span>
+        </a>
+        <a href="../export-video/ExportVideo.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface hover:text-on-surface font-label text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">ios_share</span>
+          <span data-design-text-token="label-lg">Exports</span>
+        </a>
+        <a href="../project-library/ProjectLibrary.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface hover:text-on-surface font-label text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">style</span>
+          <span data-design-text-token="label-lg">Templates</span>
+        </a>
+        <a href="../team-workspace/TeamWorkspace.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface hover:text-on-surface font-label text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+          <span data-design-text-token="label-lg">Team Workspace</span>
+        </a>
+        <a href="../settings/Settings.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface hover:text-on-surface font-label text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-lg">Settings</span>
+        </a>
+        <a href="../video-analysis/VideoAnalysis.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface hover:text-on-surface font-label text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help_outline</span>
+          <span data-design-text-token="label-lg">Help &amp; Documentation</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-4 border-t border-outline">
+      <a href="../auth/Auth.html" class="flex items-center justify-between gap-2.5 p-2 rounded hover:bg-surface transition-colors">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAx60lfbJpfeuWZLOctIBQqUAdN_D7lLbkLoTQhVaRdllN3QqE0c8tod-OY-ejb4ncgtJjlmnyRjKDlIZkU6rkaej0MQ7KCrZwDOViFIPRA-EwupSQh3724qRZXnUjLRJI4ugKf54rWIlyo4m4hA5nAmsObmxNFAp7_qnOw-boxW6KKXWeZC0dE_Br2dp7vP5XpjDGDASnkw3DFlEnYXGnFQxGkOsPQLN6ETcvTrm1K5FESS14" alt="Alex Rivera" class="w-8 h-8 rounded-full object-cover border border-outline shrink-0" data-stitch-original-src="fa9302dd4abe16e9===../../images/avatar_alex.jpg">
+          <div class="min-w-0">
+            <p class="font-label text-label-lg text-on-surface truncate" data-design-text-token="label-lg">Alex Rivera</p>
+            <p class="font-label text-label-sm text-on-surface-variant truncate" data-design-text-token="label-sm">Studio Pro Plan</p>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0" aria-hidden="true">more_vert</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Column -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Top Bar -->
+    <header class="h-14 bg-surface border-b border-outline px-4 lg:px-7 flex items-center justify-between gap-4 shrink-0">
+      <div class="flex items-center gap-3 min-w-0">
+        <button type="button" onclick="document.getElementById(&#39;app-sidebar&#39;).classList.toggle(&#39;hidden&#39;)" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded border border-outline text-on-surface" aria-label="Toggle navigation">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu</span>
+        </button>
+        <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-body-sm text-on-surface-variant">
+          <span class="text-on-surface font-medium" data-design-text-token="label-lg">Overview</span>
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-surface-container border border-outline font-mono text-mono-sm text-on-surface-variant">
+            <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+            4 GPU Workers Ready
+          </span>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="hidden md:flex items-center relative w-72">
+          <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" placeholder="Search projects, media, transcripts..." onkeydown="if(event.key===&#39;Enter&#39;){window.location.href=&#39;../project-library/ProjectLibrary.html&#39;;}" class="w-full rounded border border-outline bg-surface-container-low pl-9 pr-3 py-1.5 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:bg-surface-container focus:ring-1 focus:ring-primary focus:outline-none">
+        </div>
+        <a href="../render-queue/RenderQueue.html" class="w-8 h-8 rounded border border-outline bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:border-outline-variant relative transition-colors" aria-label="Notifications">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-secondary absolute top-1.5 right-1.5"></span>
+        </a>
+        <a href="../video-analysis/VideoAnalysis.html" class="w-8 h-8 rounded border border-outline bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:border-outline-variant transition-colors" aria-label="Help">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help</span>
+        </a>
+        <a href="../settings/Settings.html" class="shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAx60lfbJpfeuWZLOctIBQqUAdN_D7lLbkLoTQhVaRdllN3QqE0c8tod-OY-ejb4ncgtJjlmnyRjKDlIZkU6rkaej0MQ7KCrZwDOViFIPRA-EwupSQh3724qRZXnUjLRJI4ugKf54rWIlyo4m4hA5nAmsObmxNFAp7_qnOw-boxW6KKXWeZC0dE_Br2dp7vP5XpjDGDASnkw3DFlEnYXGnFQxGkOsPQLN6ETcvTrm1K5FESS14" alt="Alex Rivera" class="w-8 h-8 rounded-full object-cover border border-outline" data-stitch-original-src="fa9302dd4abe16e9===../../images/avatar_alex.jpg">
+        </a>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="flex-1 p-5 lg:p-7 max-w-[1200px] w-full mx-auto flex flex-col gap-7">
+      <!-- Page Header -->
+      <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-outline/60">
+        <div>
+          <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface" data-design-text-token="display-lg">Good morning, Alex</h1>
+          <p class="font-body text-body-lg text-on-surface-variant mt-1" data-design-text-token="body-lg">Northstar Studio is synced — 4 timelines active, 1 cloud render in progress.</p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="../media-library/MediaLibrary.html" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-surface-container text-on-surface border border-outline hover:border-outline-variant font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="label-lg">Upload Media</span>
+          </a>
+          <a href="../create-project/CreateProject.html" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary text-on-primary hover:opacity-90 font-label text-label-lg transition-opacity">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">New Project</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 4 Summary Cards -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <article class="bg-surface border border-outline border-l-2 border-l-primary rounded-lg p-5 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Total Projects</span>
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">movie</span>
+          </div>
+          <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">24</p>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">4 active timelines this week</p>
+        </article>
+
+        <article class="bg-surface border border-outline border-l-2 border-l-success rounded-lg p-5 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Videos Rendered</span>
+            <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span>
+          </div>
+          <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">86</p>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">12 exported in 4K</p>
+        </article>
+
+        <article class="bg-surface border border-outline border-l-2 border-l-warning rounded-lg p-5 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Processing Jobs</span>
+            <span class="material-symbols-outlined text-[18px] text-warning" aria-hidden="true">hourglass_top</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">3</p>
+            <span class="font-mono text-mono-sm text-warning">64%</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-surface-container overflow-hidden">
+            <div class="h-full w-2/3 bg-warning rounded-full"></div>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">2 renders, 1 transcript</p>
+        </article>
+
+        <article class="bg-surface border border-outline border-l-2 border-l-secondary rounded-lg p-5 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Storage Used</span>
+            <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">hard_drive</span>
+          </div>
+          <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">42.8 GB</p>
+          <div class="w-full h-1.5 rounded-full bg-surface-container overflow-hidden">
+            <div class="h-full w-1/5 bg-primary rounded-full"></div>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">of 250.0 GB workspace quota</p>
+        </article>
+      </section>
+
+      <!-- Continue Editing + Quick Start -->
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <a href="../video-editor/VideoEditor.html" class="lg:col-span-2 bg-surface border border-outline rounded-lg p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-5 hover:border-primary/60 transition-colors group">
+          <div class="sm:w-64 aspect-video rounded bg-studio-bg overflow-hidden shrink-0 relative border border-outline">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBq1lO3qdn28OzzqySEPiaBzO68TDKmXwCkHE4s_WNvBMxlH_FXd1V27odXP-qd9zkp3Z5RdJ_suuTcQ0UWR4t8vcwbrfJ3j_YSEtCMPQgtCZOmojXK5JkYRerAJVivTnTY4lVgm4YrgGl4tc3kziHiKJX0DrICUFdcYCdDR704wpUd-BTb2lA094NlLAI93eMou2GZvMA9AeFrHUhQeLM93wMsEHFDJAkGvqGOoqs-ZCpLx7X4pTdSsL_oKeTTGCuP" alt="Startup Founder Interview" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-200" data-stitch-original-src="4dde0cb79b9a572a===../../images/thumb_founder_interview.jpg">
+            <div class="absolute inset-0 flex items-center justify-center bg-studio-bg/30 opacity-0 group-hover:opacity-100 transition-opacity">
+              <span class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">play_arrow</span></span>
+            </div>
+            <span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded-xs bg-studio-bg text-studio-text font-mono text-mono-sm tabular-nums">08:14</span>
+          </div>
+          <div class="flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm">Continue Editing</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm">6 AI Ops Ready</span>
+              </div>
+              <h2 class="font-headline text-headline-md text-on-surface mt-2.5 group-hover:text-primary transition-colors" data-design-text-token="headline-md">Startup Founder Interview</h2>
+              <p class="font-body text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">Tracks V1–V3, A1–A2, CC • 1920×1080 24 FPS • Edited 14m ago</p>
+            </div>
+            <div class="flex items-center gap-2 text-label-md text-on-primary-container font-label">
+              <span>Open in Studio Editor</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </div>
+          </div>
+        </a>
+
+        <div class="bg-surface border border-outline rounded-lg p-4 flex flex-col justify-between gap-3">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Quick Start</h2>
+          <div class="flex flex-col gap-2">
+            <a href="../ai-assistant/AiAssistant.html" class="flex items-center gap-3 p-2.5 rounded bg-surface-container-low hover:bg-surface-container border border-outline transition-colors">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">auto_awesome</span>
+              <span class="font-label text-label-lg text-on-surface">Generate AI Edit Plan</span>
+            </a>
+            <a href="../video-analysis/VideoAnalysis.html" class="flex items-center gap-3 p-2.5 rounded bg-surface-container-low hover:bg-surface-container border border-outline transition-colors">
+              <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">subtitles</span>
+              <span class="font-label text-label-lg text-on-surface">Analyze Footage &amp; Transcript</span>
+            </a>
+            <a href="../create-project/CreateProject.html" class="flex items-center gap-3 p-2.5 rounded bg-surface-container-low hover:bg-surface-container border border-outline transition-colors">
+              <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">add_to_queue</span>
+              <span class="font-label text-label-lg text-on-surface">New 16:9 or 9:16 Sequence</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Projects -->
+      <section class="flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Recent projects</h2>
+          <a href="../project-library/ProjectLibrary.html" class="font-label text-label-lg text-primary hover:underline">View all 24 projects</a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+          <a href="../video-editor/VideoEditor.html" class="bg-surface border border-outline rounded-lg overflow-hidden flex flex-col h-full hover:border-primary/60 transition-colors group">
+            <div class="aspect-video bg-studio-bg relative overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrANUtnpxYGESUI12h8ieMbXxLLXAGfnM-HfrG-qNBViviOc2vIfz1RDWgxTNnUj26LzetstgyaR-riYzfOJdAk3Zum_BOBxk4gjLjEmur0uSoGbWVbZP9UbUJlrYL90hwlpM34m0QnZoE5Vs0Jr6muJNsoff70pywwGpfVkJEaLexN_ABIzC-RNKbPSfNLc5KOVeaH2uBtGylGtSfNjtiDdOsD2p5Ixk7hGqDSx7ybcf4tzpecrHgYa7SoUUyZ9" alt="Product Launch Campaign" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-200" data-stitch-original-src="b7c6d42fb9271d77===../../images/thumb_product_launch.jpg">
+              <span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded-xs bg-studio-bg text-studio-text font-mono text-mono-sm tabular-nums">04:18</span>
+            </div>
+            <div class="p-4 flex flex-col justify-between flex-1 gap-3">
+              <div>
+                <h3 class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors" data-design-text-token="title-md">Product Launch Campaign</h3>
+                <p class="font-mono text-mono-sm text-on-surface-variant mt-1 tabular-nums">4K • Edited 2h ago</p>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Rendered</span>
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">more_horiz</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="../video-editor/VideoEditor.html" class="bg-surface border border-outline rounded-lg overflow-hidden flex flex-col h-full hover:border-outline-variant transition-colors group">
+            <div class="aspect-video bg-studio-bg relative overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD_P_ARAtQvrDxeO4WlgEZQ7qbt9Z9tM9_655CNWWCTmgxzcXSooDQt1DC8JF9WbKUmZwaM1OC_mVkst3vKmYnAkvmoIfNRgFgwl8LcYgP5XWnmGXD3qNu8TsFerD8FM5GiCa4dTGzXKLyuBxe87K_FRZjfUqTR2OyNQ1LCBr9Iq_fxnh6AO_AWi7mI4AL0W2yrRsA9qw12yEjG_GNKXED7cRaHeBPVNhVcfrX6UGUPSRhAhmMXig" alt="Weekly Tech Podcast" class="w-full h-full object-cover" data-stitch-original-src="7dd3079a25f61a2c===../../images/thumb_podcast.jpg">
+              <span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded-xs bg-studio-bg text-studio-text font-mono text-mono-sm tabular-nums">42:10</span>
+            </div>
+            <div class="p-4 flex flex-col justify-between flex-1 gap-3">
+              <div>
+                <h3 class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors" data-design-text-token="title-md">Weekly Tech Podcast</h3>
+                <p class="font-mono text-mono-sm text-on-surface-variant mt-1 tabular-nums">1080p • Edited 5h ago</p>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">Rendering</span>
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">more_horiz</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="../video-editor/VideoEditor.html" class="bg-surface border border-outline rounded-lg overflow-hidden flex flex-col h-full hover:border-outline-variant transition-colors group">
+            <div class="aspect-video bg-studio-bg relative overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBkC7sg8w9sYYIv9LeMg8xPZKNFj182jP2pXaVQ2q-gQ9l1GwuboAS-hhy4M84NlA3pcnD0d5XnqMGg3eyvj2jSI2-O4l9FspQc6oGgYw5lPzDnmXkbvZMAp18L3ULjo_cw-lrzWHP61XAPr1HJuXx3AgJCerBfTIEIBYYhtkZv7d8LM71Vuzz25clc-tzHFJDI-0k0Q3PlAwuISHFu34OX9bqwSWrprpD041kdKaODmbFre8SeuSxi0g" alt="Travel Film — Rajasthan" class="w-full h-full object-cover" data-stitch-original-src="3cc70a6d02404ebc===../../images/thumb_rajasthan.jpg">
+              <span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded-xs bg-studio-bg text-studio-text font-mono text-mono-sm tabular-nums">11:45</span>
+            </div>
+            <div class="p-4 flex flex-col justify-between flex-1 gap-3">
+              <div>
+                <h3 class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors" data-design-text-token="title-md">Travel Film — Rajasthan</h3>
+                <p class="font-mono text-mono-sm text-on-surface-variant mt-1 tabular-nums">4K • Edited yesterday</p>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm">In Timeline</span>
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">more_horiz</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="../video-editor/VideoEditor.html" class="bg-surface border border-outline rounded-lg overflow-hidden flex flex-col h-full hover:border-outline-variant transition-colors group">
+            <div class="aspect-video bg-studio-bg relative overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBq1lO3qdn28OzzqySEPiaBzO68TDKmXwCkHE4s_WNvBMxlH_FXd1V27odXP-qd9zkp3Z5RdJ_suuTcQ0UWR4t8vcwbrfJ3j_YSEtCMPQgtCZOmojXK5JkYRerAJVivTnTY4lVgm4YrgGl4tc3kziHiKJX0DrICUFdcYCdDR704wpUd-BTb2lA094NlLAI93eMou2GZvMA9AeFrHUhQeLM93wMsEHFDJAkGvqGOoqs-ZCpLx7X4pTdSsL_oKeTTGCuP" alt="Startup Founder Interview" class="w-full h-full object-cover" data-stitch-original-src="4dde0cb79b9a572a===../../images/thumb_founder_interview.jpg">
+              <span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded-xs bg-studio-bg text-studio-text font-mono text-mono-sm tabular-nums">08:14</span>
+            </div>
+            <div class="p-4 flex flex-col justify-between flex-1 gap-3">
+              <div>
+                <h3 class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors" data-design-text-token="title-md">Startup Founder Interview</h3>
+                <p class="font-mono text-mono-sm text-on-surface-variant mt-1 tabular-nums">1080p • Edited 14m ago</p>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm">AI Plan Ready</span>
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">more_horiz</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Recent Activity & Recently Exported -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-surface border border-outline rounded-lg p-5 flex flex-col gap-4">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Recent activity</h2>
+          <ul class="divide-y divide-outline">
+            <li class="py-3 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded bg-surface-container-low border border-outline flex items-center justify-center text-primary">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">upload</span>
+                </span>
+                <div>
+                  <p class="font-body text-body-md text-on-surface">Video uploaded: <span class="font-medium">A_Cam_Founder_Interview.mov</span></p>
+                  <p class="font-body text-body-sm text-on-surface-variant">1.8 GB • 4K 24 FPS</p>
+                </div>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-variant">28m ago</span>
+            </li>
+            <li class="py-3 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded bg-surface-container-low border border-outline flex items-center justify-center text-success">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">subtitles</span>
+                </span>
+                <div>
+                  <p class="font-body text-body-md text-on-surface">AI transcript completed</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">2 speakers detected • 1,420 words</p>
+                </div>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-variant">22m ago</span>
+            </li>
+            <li class="py-3 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded bg-surface-container-low border border-outline flex items-center justify-center text-secondary">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_awesome</span>
+                </span>
+                <div>
+                  <p class="font-body text-body-md text-on-surface">Editing plan generated</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">6 non-destructive timeline operations queued</p>
+                </div>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-variant">14m ago</span>
+            </li>
+            <li class="py-3 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded bg-surface-container-low border border-outline flex items-center justify-center text-success">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">task_alt</span>
+                </span>
+                <div>
+                  <p class="font-body text-body-md text-on-surface">Render completed: <span class="font-medium">Product Launch Campaign</span></p>
+                  <p class="font-body text-body-sm text-on-surface-variant">MP4 H.264 • 412 MB</p>
+                </div>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-variant">2h ago</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="bg-surface border border-outline rounded-lg p-5 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Recently exported videos</h2>
+            <a href="../render-queue/RenderQueue.html" class="font-label text-label-md text-primary hover:underline">Render Queue</a>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="border-b border-outline">
+                <tr>
+                  <th class="py-2 font-label text-label-md text-on-surface-variant">Export File</th>
+                  <th class="py-2 font-label text-label-md text-on-surface-variant">Format</th>
+                  <th class="py-2 font-label text-label-md text-on-surface-variant">Size</th>
+                  <th class="py-2 font-label text-label-md text-on-surface-variant text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline">
+                <tr>
+                  <td class="py-3 font-body text-body-sm text-on-surface font-medium">Product_Launch_Final_4K.mp4</td>
+                  <td class="py-3 font-mono text-mono-sm text-on-surface-variant">4K • H.264</td>
+                  <td class="py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums">412.4 MB</td>
+                  <td class="py-3 text-right">
+                    <a href="../export-video/ExportVideo.html" class="font-label text-label-md text-primary hover:underline">Re-export</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-3 font-body text-body-sm text-on-surface font-medium">Podcast_Ep48_Shorts_9x16.mp4</td>
+                  <td class="py-3 font-mono text-mono-sm text-on-surface-variant">1080p • H.265</td>
+                  <td class="py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums">84.2 MB</td>
+                  <td class="py-3 text-right">
+                    <a href="../export-video/ExportVideo.html" class="font-label text-label-md text-primary hover:underline">Re-export</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-3 font-body text-body-sm text-on-surface font-medium">Rajasthan_Grade_Master.mov</td>
+                  <td class="py-3 font-mono text-mono-sm text-on-surface-variant">4K • ProRes</td>
+                  <td class="py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums">2.1 GB</td>
+                  <td class="py-3 text-right">
+                    <a href="../export-video/ExportVideo.html" class="font-label text-label-md text-primary hover:underline">Re-export</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

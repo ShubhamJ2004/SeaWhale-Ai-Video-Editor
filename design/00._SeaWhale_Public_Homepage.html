@@ -1,0 +1,1090 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SeaWhale — AI Video Editor | Create More. Edit Smarter.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2daef81b456ddcf6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-ocean': '#111B24',
+        'sidebar-navy': '#17232D',
+        'panel-slate': '#1C2934',
+        'elevated-slate': '#253440',
+        'ocean-border': '#34434E',
+        'muted-teal': '#3F9299',
+        'subtle-coral': '#E47D65',
+        'warm-amber': '#D2A65C',
+        'deep-charcoal': '#0D151C',
+        'background': '#111B24',
+        'on-background': '#E8EEF0',
+        'surface': '#1C2934',
+        'on-surface': '#E8EEF0',
+        'surface-container-low': '#17232D',
+        'surface-container': '#253440',
+        'surface-container-high': '#2C3D4B',
+        'surface-variant': '#17232D',
+        'on-surface-variant': '#A8B6BE',
+        'outline': '#34434E',
+        'outline-variant': '#445664',
+        'primary': '#3F9299',
+        'on-primary': '#0A141A',
+        'primary-container': '#1B3B42',
+        'on-primary-container': '#D8F0F2',
+        'secondary': '#E47D65',
+        'on-secondary': '#1A0E0C',
+        'secondary-container': '#3D2624',
+        'on-secondary-container': '#FAD7CE',
+        'success': '#789D85',
+        'on-success': '#0D1610',
+        'success-container': '#1F3127',
+        'on-success-container': '#D4EAD9',
+        'warning': '#D2A65C',
+        'on-warning': '#1A1409',
+        'warning-container': '#362D1D',
+        'on-warning-container': '#F5E2BC',
+        'error': '#C97570',
+        'on-error': '#1A0D0C',
+        'error-container': '#382223',
+        'on-error-container': '#F6D6D4',
+        'studio-bg': '#0D151C',
+        'studio-surface': '#17232D',
+        'studio-surface-elevated': '#253440',
+        'studio-border': '#34434E',
+        'studio-text': '#E8EEF0',
+        'studio-text-muted': '#A8B6BE',
+        'track-video': '#254C54',
+        'track-broll': '#27415C',
+        'track-image': '#2E4A42',
+        'track-voice': '#4C3D24',
+        'track-music': '#433622',
+        'track-caption': '#4A2E2B',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes playheadGlide {
+      0% { transform: translateX(0px); }
+      50% { transform: translateX(220px); }
+      100% { transform: translateX(0px); }
+    }
+    .playhead-glide { animation: playheadGlide 10s ease-in-out infinite; }
+    .reveal-section { transition: opacity 500ms cubic-bezier(0.2, 0, 0, 1), transform 500ms cubic-bezier(0.2, 0, 0, 1); }
+    .reveal-pending { opacity: 0; transform: translateY(16px); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .nav-link-active { color: #E8EEF0 !important; position: relative; }
+    .nav-link-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 2px;
+      border-radius: 9999px;
+      background-color: #3F9299;
+    }
+    details summary { list-style: none; }
+    details summary::-webkit-details-marker { display: none; }
+    details[open] .faq-chevron { transform: rotate(180deg); }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col">
+
+  <!-- 1. PREMIUM STICKY NAVBAR -->
+  <header class="sticky top-0 z-50 bg-background/95 border-b border-outline">
+    <div class="max-w-[1380px] mx-auto px-5 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-8 h-8 rounded bg-primary-container border border-primary/40 flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 32 32" class="w-5 h-5" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M5.5 11.5C7.2 6.8 11.7 4 16.8 4C21.9 4 25.8 6.9 26.8 11.2C23.5 9.3 19.8 9.2 16.5 10.9C13.1 12.6 9.3 12.8 5.5 11.5Z" fill="#3F9299"></path>
+            <path d="M26.5 20.5C24.8 25.2 20.3 28 15.2 28C10.1 28 6.2 25.1 5.2 20.8C8.5 22.7 12.2 22.8 15.5 21.1C18.9 19.4 22.7 19.2 26.5 20.5Z" fill="#3F9299" fill-opacity="0.82"></path>
+            <path d="M13.5 13.2L19.8 16L13.5 18.8V13.2Z" fill="#E47D65"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col leading-none">
+          <span class="font-headline text-title-md text-on-surface tracking-tight">SeaWhale</span>
+          <span class="font-mono text-[9px] tracking-widest text-on-surface-variant uppercase mt-0.5">AI VIDEO EDITOR</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-6">
+        <a href="#product-reveal" data-nav-target="product-reveal" class="nav-link font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">Product</a>
+        <a href="#powerhouse" data-nav-target="powerhouse" class="nav-link font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">Features</a>
+        <a href="#asset-library" data-nav-target="asset-library" class="nav-link font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">Creative Studio</a>
+        <a href="#use-cases" data-nav-target="use-cases" class="nav-link font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">Templates</a>
+        <a href="#pricing" data-nav-target="pricing" class="nav-link font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">Pricing</a>
+        <a href="#faq" data-nav-target="faq" class="nav-link font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors">Resources</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a href="../auth/Auth.html" class="hidden sm:inline-flex px-3.5 py-2 rounded border border-outline bg-surface hover:bg-surface-container font-label text-label-lg text-on-surface transition-colors">Sign In</a>
+        <a href="../auth/Auth.html?mode=signup" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-secondary text-on-secondary hover:opacity-90 font-label text-label-lg font-semibold transition-all active:scale-[0.98]">
+          <span>Get Started</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu" class="lg:hidden w-9 h-9 rounded border border-outline bg-surface hover:bg-surface-container flex items-center justify-center text-on-surface transition-colors">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-[20px]">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Responsive Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" hidden class="lg:hidden border-t border-outline bg-surface-container-low px-5 py-4 flex flex-col gap-2">
+      <a href="#product-reveal" onclick="closeMobileMenu()" class="px-3 py-2 rounded hover:bg-surface font-label text-label-lg text-on-surface">Product</a>
+      <a href="#powerhouse" onclick="closeMobileMenu()" class="px-3 py-2 rounded hover:bg-surface font-label text-label-lg text-on-surface">Features</a>
+      <a href="#asset-library" onclick="closeMobileMenu()" class="px-3 py-2 rounded hover:bg-surface font-label text-label-lg text-on-surface">Creative Studio</a>
+      <a href="#use-cases" onclick="closeMobileMenu()" class="px-3 py-2 rounded hover:bg-surface font-label text-label-lg text-on-surface">Templates</a>
+      <a href="#pricing" onclick="closeMobileMenu()" class="px-3 py-2 rounded hover:bg-surface font-label text-label-lg text-on-surface">Pricing</a>
+      <a href="#faq" onclick="closeMobileMenu()" class="px-3 py-2 rounded hover:bg-surface font-label text-label-lg text-on-surface">Resources</a>
+      <div class="pt-2 mt-1 border-t border-outline flex items-center gap-2">
+        <a href="../auth/Auth.html" class="flex-1 py-2 text-center rounded border border-outline bg-surface font-label text-label-md text-on-surface">Sign In</a>
+        <a href="../dashboard/Dashboard.html" class="flex-1 py-2 text-center rounded bg-primary text-on-primary font-label text-label-md font-semibold">Dashboard</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+
+    <!-- 2. CINEMATIC HERO + FLOATING PRODUCT REVEAL -->
+    <section class="relative bg-background overflow-hidden">
+      <!-- Parallax Ocean Horizon Photography + Deep Ocean Scrim -->
+      <div id="hero-parallax" class="pointer-events-none absolute inset-0 overflow-hidden">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCoF6vn1t8F-w-V7Lksrqy36Xw6ZVzt7mXrbFzRSeDoHVH5qUDSdVyPvIEN7eC4MK1wQLyNvXqdoToiJMS2MT7Ip61e4VK09wd1132Kj7ewdbAE18fiNMglJzBV0fE7Sg1Qd-GWc-LEu-D_G4stl1T0TESION1oWmRb514oLkM-yRbCTZKWE135miH5wGzvYb0x-l5PAw8Wv0N5LKAb_5XBtXvojdNQGmecwJwaJ23DLjtEqSV2rL-1RHqAPg" alt class="w-full h-full object-cover opacity-55" data-stitch-original-src="07611570a282822b===../../images/hero_ocean_horizon.jpg">
+        <div class="absolute inset-0 bg-gradient-to-b from-background/90 via-background/70 to-background"></div>
+      </div>
+
+      <div class="relative max-w-[1380px] mx-auto px-5 lg:px-8 pt-14 pb-20 lg:pt-20 lg:pb-24 flex flex-col items-center text-center gap-7">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-surface/90 border border-outline">
+          <span class="material-symbols-outlined text-[14px] text-on-primary-container" aria-hidden="true">auto_awesome</span>
+          <span class="font-mono text-mono-sm text-on-primary-container uppercase tracking-wider">AI-Native Video Editing</span>
+        </div>
+
+        <div class="max-w-4xl flex flex-col gap-4">
+          <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+            Your footage. Your vision.<br>
+            <span style="color:#58B8C0;">AI</span> does the <span style="color:#E47D65;">editing.</span>
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-variant max-w-2xl mx-auto text-pretty">
+            Create professional videos faster with AI-powered editing, cinematic effects, intelligent motion and complete creative control.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="../dashboard/Dashboard.html" class="inline-flex items-center gap-2 px-6 py-3 rounded bg-primary text-on-primary hover:opacity-90 font-label text-label-lg font-semibold transition-all hover:-translate-y-0.5 active:scale-[0.98]">
+            <span>Start Creating</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+          <a href="#product-reveal" onclick="highlightStudioPreview()" class="inline-flex items-center gap-2 px-6 py-3 rounded border border-outline bg-surface/90 hover:bg-surface-container font-label text-label-lg text-on-surface transition-all hover:-translate-y-0.5">
+            <span class="material-symbols-outlined text-[18px] text-on-primary-container" aria-hidden="true">play_circle</span>
+            <span>Explore the Editor</span>
+          </a>
+        </div>
+
+        <!-- Subtle Capability Strip -->
+        <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-label text-label-md text-on-surface-variant">
+          <span class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px] text-on-primary-container">auto_awesome</span>AI-Powered Editing</span>
+          <span class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px] text-on-primary-container">layers</span>Pro Creative Tools</span>
+          <span class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px] text-on-primary-container">bolt</span>Fast Rendering</span>
+          <span class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px] text-on-primary-container">4k</span>Up to 4K Export</span>
+        </div>
+
+        <!-- 3. PRODUCT REVEAL: Floating SeaWhale Studio Interface -->
+        <div id="product-reveal" class="w-full max-w-6xl mt-4 rounded-xl border border-outline bg-studio-bg overflow-hidden text-left shadow-2xl transition-colors duration-300">
+          <!-- Studio Top Bar -->
+          <div class="h-11 bg-surface-container-low border-b border-outline px-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="flex items-center gap-2 pr-3 border-r border-outline shrink-0">
+                <svg viewBox="0 0 32 32" class="w-4 h-4 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M5.5 11.5C7.2 6.8 11.7 4 16.8 4C21.9 4 25.8 6.9 26.8 11.2C23.5 9.3 19.8 9.2 16.5 10.9C13.1 12.6 9.3 12.8 5.5 11.5Z" fill="#3F9299"></path>
+                  <path d="M26.5 20.5C24.8 25.2 20.3 28 15.2 28C10.1 28 6.2 25.1 5.2 20.8C8.5 22.7 12.2 22.8 15.5 21.1C18.9 19.4 22.7 19.2 26.5 20.5Z" fill="#3F9299" fill-opacity="0.82"></path>
+                  <path d="M13.5 13.2L19.8 16L13.5 18.8V13.2Z" fill="#E47D65"></path>
+                </svg>
+                <span class="font-headline text-label-lg text-on-surface">SeaWhale</span>
+              </div>
+              <span class="font-label text-label-md text-on-surface truncate">Mountain Travel Vlog</span>
+              <span class="hidden sm:inline-block px-1.5 py-0.5 rounded-xs bg-success-container text-on-success-container font-mono text-[10px] shrink-0">Auto-Saved</span>
+              <span class="hidden md:inline font-mono text-[10px] text-on-surface-variant">1920×1080 • 24 FPS</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="hidden sm:inline px-2 py-0.5 rounded border border-outline bg-surface font-mono text-[10px] text-on-surface-variant">Proxy: 1080p</span>
+              <a href="../video-editor/VideoEditor.html" class="px-3 py-1 rounded bg-primary text-on-primary hover:opacity-90 font-label text-[11px] font-semibold transition-opacity">Open Live Studio</a>
+            </div>
+          </div>
+
+          <!-- Studio Workspace Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-[52px_252px_minmax(0,1fr)_256px] border-b border-outline">
+            <!-- Far-Left Rail -->
+            <div class="hidden lg:flex bg-surface-container-low border-r border-outline py-2.5 flex-col items-center gap-1.5 text-on-surface-variant">
+              <button type="button" onclick="selectStudioRail(this, &#39;Media Library&#39;, &#39;12 Clips&#39;)" title="Media" class="studio-rail-btn w-8 h-8 rounded hover:bg-surface flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[17px]">perm_media</span></button>
+              <button type="button" onclick="selectStudioRail(this, &#39;Audio &amp; SFX&#39;, &#39;140+ Tracks&#39;)" title="Audio" class="studio-rail-btn w-8 h-8 rounded hover:bg-surface flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[17px]">music_note</span></button>
+              <button type="button" onclick="selectStudioRail(this, &#39;Text &amp; Titles&#39;, &#39;48+ Presets&#39;)" title="Text" class="studio-rail-btn w-8 h-8 rounded hover:bg-surface flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[17px]">title</span></button>
+              <button type="button" onclick="selectStudioRail(this, &#39;Auto Captions&#39;, &#39;Word-Sync&#39;)" title="Captions" class="studio-rail-btn w-8 h-8 rounded hover:bg-surface flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[17px]">subtitles</span></button>
+              <button type="button" onclick="selectStudioRail(this, &#39;Transitions&#39;, &#39;60+ Cuts&#39;)" title="Transitions" class="studio-rail-btn w-8 h-8 rounded hover:bg-surface flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[17px]">compare</span></button>
+              <button type="button" onclick="selectStudioRail(this, &#39;Filters &amp; Color Grade&#39;, &#39;24+ Looks&#39;)" title="Filters" class="studio-rail-btn w-8 h-8 rounded bg-primary-container text-on-primary-container border border-primary/40 flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[17px]">tune</span></button>
+              <button type="button" onclick="selectStudioRail(this, &#39;Overlays &amp; Grain&#39;, &#39;35mm + Leaks&#39;)" title="Overlays" class="studio-rail-btn w-8 h-8 rounded hover:bg-surface flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[17px]">layers</span></button>
+              <button type="button" onclick="selectStudioRail(this, &#39;Motion Presets&#39;, &#39;Keyframes&#39;)" title="Motion" class="studio-rail-btn w-8 h-8 rounded hover:bg-surface flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[17px]">animation</span></button>
+            </div>
+
+            <!-- Docked Filters & Color Grade -->
+            <div class="hidden lg:flex bg-surface border-r border-outline p-3 flex-col gap-2.5">
+              <div class="flex items-center justify-between">
+                <span id="studio-panel-title" class="font-label text-label-md text-on-surface">Filters &amp; Color Grade</span>
+                <span id="studio-panel-count" class="font-mono text-[10px] text-on-primary-container">24+ Looks</span>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" onclick="applyStudioFilter(this, &#39;Cinematic Warm&#39;, &#39;contrast(1.12) sepia(0.12)&#39;)" class="studio-filter-card text-left rounded-xs border border-primary bg-primary-container p-1 transition-colors">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQhteHd_ou-hZpx5D7PGeoEyAuA8PsW1m-BsDNQEzhuOMbKQ9agOGrDquJ_zNj-AaBoHUjDckLwNk38cqPJ1vpZb8VuR-apt7864g3WhS8_-ALu6CDlKmgeNqSQeFJe9FekudPK74uXHGbioY6mQ8vyuBKi_ccJkpfrXBX9yd279ARaLeAA_JRblw0nqH20hVjIS21oxA5V9oG3Gs_4AzXgVZunkMl53KYoFJOYhYXlLJxzVfBt5wR9oIi0YU" alt="Cinematic Warm" class="w-full aspect-video object-cover rounded-xs" style="filter:contrast(1.12) sepia(0.12)" data-stitch-original-src="86143335e98f25a5===../../images/hero_mountain_travel.jpg">
+                  <span class="block font-label text-[10px] text-on-primary-container mt-1 truncate">Cinematic Warm</span>
+                </button>
+                <button type="button" onclick="applyStudioFilter(this, &#39;Film Emulation&#39;, &#39;sepia(0.2) contrast(1.08)&#39;)" class="studio-filter-card text-left rounded-xs border border-outline bg-surface-container-low hover:border-primary/60 p-1 transition-colors">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQhteHd_ou-hZpx5D7PGeoEyAuA8PsW1m-BsDNQEzhuOMbKQ9agOGrDquJ_zNj-AaBoHUjDckLwNk38cqPJ1vpZb8VuR-apt7864g3WhS8_-ALu6CDlKmgeNqSQeFJe9FekudPK74uXHGbioY6mQ8vyuBKi_ccJkpfrXBX9yd279ARaLeAA_JRblw0nqH20hVjIS21oxA5V9oG3Gs_4AzXgVZunkMl53KYoFJOYhYXlLJxzVfBt5wR9oIi0YU" alt="Film Emulation" class="w-full aspect-video object-cover rounded-xs" style="filter:sepia(0.2) contrast(1.08)" data-stitch-original-src="86143335e98f25a5===../../images/hero_mountain_travel.jpg">
+                  <span class="block font-label text-[10px] text-on-surface mt-1 truncate">Film Emulation</span>
+                </button>
+                <button type="button" onclick="applyStudioFilter(this, &#39;Teal &amp; Orange&#39;, &#39;hue-rotate(-8deg) saturate(1.16)&#39;)" class="studio-filter-card text-left rounded-xs border border-outline bg-surface-container-low hover:border-primary/60 p-1 transition-colors">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQhteHd_ou-hZpx5D7PGeoEyAuA8PsW1m-BsDNQEzhuOMbKQ9agOGrDquJ_zNj-AaBoHUjDckLwNk38cqPJ1vpZb8VuR-apt7864g3WhS8_-ALu6CDlKmgeNqSQeFJe9FekudPK74uXHGbioY6mQ8vyuBKi_ccJkpfrXBX9yd279ARaLeAA_JRblw0nqH20hVjIS21oxA5V9oG3Gs_4AzXgVZunkMl53KYoFJOYhYXlLJxzVfBt5wR9oIi0YU" alt="Teal and Orange" class="w-full aspect-video object-cover rounded-xs" style="filter:hue-rotate(-8deg) saturate(1.16)" data-stitch-original-src="86143335e98f25a5===../../images/hero_mountain_travel.jpg">
+                  <span class="block font-label text-[10px] text-on-surface mt-1 truncate">Teal &amp; Orange</span>
+                </button>
+                <button type="button" onclick="applyStudioFilter(this, &#39;Kodak Gold 200&#39;, &#39;sepia(0.16) saturate(1.22)&#39;)" class="studio-filter-card text-left rounded-xs border border-outline bg-surface-container-low hover:border-primary/60 p-1 transition-colors">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQhteHd_ou-hZpx5D7PGeoEyAuA8PsW1m-BsDNQEzhuOMbKQ9agOGrDquJ_zNj-AaBoHUjDckLwNk38cqPJ1vpZb8VuR-apt7864g3WhS8_-ALu6CDlKmgeNqSQeFJe9FekudPK74uXHGbioY6mQ8vyuBKi_ccJkpfrXBX9yd279ARaLeAA_JRblw0nqH20hVjIS21oxA5V9oG3Gs_4AzXgVZunkMl53KYoFJOYhYXlLJxzVfBt5wR9oIi0YU" alt="Kodak Gold 200" class="w-full aspect-video object-cover rounded-xs" style="filter:sepia(0.16) saturate(1.22)" data-stitch-original-src="86143335e98f25a5===../../images/hero_mountain_travel.jpg">
+                  <span class="block font-label text-[10px] text-on-surface mt-1 truncate">Kodak Gold 200</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Center Video Preview -->
+            <div class="bg-studio-bg p-4 flex flex-col items-center justify-center gap-3">
+              <div class="w-full aspect-video rounded border border-outline overflow-hidden relative">
+                <img id="studio-preview-img" src="https://lh3.googleusercontent.com/aida/ALJJyrBQhteHd_ou-hZpx5D7PGeoEyAuA8PsW1m-BsDNQEzhuOMbKQ9agOGrDquJ_zNj-AaBoHUjDckLwNk38cqPJ1vpZb8VuR-apt7864g3WhS8_-ALu6CDlKmgeNqSQeFJe9FekudPK74uXHGbioY6mQ8vyuBKi_ccJkpfrXBX9yd279ARaLeAA_JRblw0nqH20hVjIS21oxA5V9oG3Gs_4AzXgVZunkMl53KYoFJOYhYXlLJxzVfBt5wR9oIi0YU" alt="Mountain Travel Vlog Preview" class="w-full h-full object-cover transition-all duration-300" style="filter:contrast(1.12) sepia(0.12)" data-stitch-original-src="86143335e98f25a5===../../images/hero_mountain_travel.jpg">
+                <div id="studio-grade-badge" class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-xs bg-studio-bg/90 border border-outline font-mono text-[10px] text-on-surface">Grade: Cinematic Warm</div>
+              </div>
+              <div class="w-full flex items-center justify-between font-mono text-mono-sm text-on-surface-variant">
+                <span id="studio-timecode">00:01:24:12 / 08:14:00</span>
+                <div class="flex items-center gap-2 text-on-surface">
+                  <button type="button" onclick="stepStudioTime(-1)" aria-label="Previous frame" class="p-1 rounded hover:bg-surface transition-colors"><span class="material-symbols-outlined text-[16px]">skip_previous</span></button>
+                  <button id="studio-play-btn" type="button" onclick="toggleStudioPlay()" aria-label="Play or pause preview" class="w-7 h-7 rounded-full bg-primary text-on-primary hover:opacity-90 flex items-center justify-center transition-opacity"><span id="studio-play-icon" class="material-symbols-outlined text-[16px]">play_arrow</span></button>
+                  <button type="button" onclick="stepStudioTime(1)" aria-label="Next frame" class="p-1 rounded hover:bg-surface transition-colors"><span class="material-symbols-outlined text-[16px]">skip_next</span></button>
+                </div>
+                <span>-14 dB • 16:9</span>
+              </div>
+            </div>
+
+            <!-- Right AI Assistant -->
+            <div class="hidden lg:flex bg-surface border-l border-outline p-3 flex-col justify-between gap-2.5">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-on-surface">AI Assistant</span>
+                  <span class="px-1.5 py-0.5 rounded-xs bg-primary-container text-on-primary-container font-mono text-[9px]">Active</span>
+                </div>
+                <div class="p-2 rounded bg-surface-container-low border border-outline font-body text-[11px] text-on-surface-variant">
+                  &#34;Make this travel vlog cinematic, add smooth transitions, color grade and animated captions.&#34;
+                </div>
+                <div class="flex flex-col gap-1 font-body text-[11px] text-on-surface">
+                  <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[13px] text-primary">check</span>Analyze key moments</span>
+                  <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[13px] text-primary">check</span>Apply Cinematic Warm LUT</span>
+                  <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[13px] text-primary">check</span>Add 0.6s Cross Dissolves</span>
+                  <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[13px] text-primary">check</span>Generate animated captions</span>
+                </div>
+              </div>
+              <a href="../video-editor/VideoEditor.html" class="w-full py-1.5 rounded bg-secondary text-on-secondary hover:opacity-90 text-center font-label text-label-sm font-semibold transition-opacity">Apply with AI</a>
+            </div>
+          </div>
+
+          <!-- Animated Timeline Strip -->
+          <div class="bg-studio-surface p-3 relative overflow-hidden">
+            <div class="playhead-glide pointer-events-none absolute top-0 bottom-0 left-28 w-px bg-secondary z-0">
+              <div class="w-2 h-2 -ml-1 bg-secondary rotate-45"></div>
+            </div>
+            <div class="relative z-10 flex flex-col gap-1.5 font-mono text-[10px]">
+              <div class="flex items-center gap-2">
+                <span class="w-16 text-on-primary-container">V1 Video</span>
+                <div class="flex-1 flex gap-1.5">
+                  <div class="h-6 w-40 rounded-xs bg-track-video border border-primary/50 px-2 flex items-center text-on-surface">Ridge_Sunrise.mov</div>
+                  <div class="h-6 flex-1 rounded-xs bg-track-video border border-primary px-2 flex items-center text-on-surface">Alpine_Panorama_4K.mov</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-16 text-on-secondary-container">T2 Titles</span>
+                <div class="flex-1 flex gap-2 pl-12">
+                  <div class="h-5 w-36 rounded-xs bg-track-caption border border-secondary/40 px-2 flex items-center text-on-secondary-container">The Himalayas</div>
+                  <div class="h-5 w-40 rounded-xs bg-track-caption border border-secondary/40 px-2 flex items-center text-on-secondary-container">A New Journey</div>
+                  <div class="h-5 w-44 rounded-xs bg-track-caption border border-secondary/40 px-2 flex items-center text-on-secondary-container">Beyond the Clouds</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-16 text-warning">A1 Audio</span>
+                <div class="flex-1 h-5 rounded-xs bg-track-voice border border-warning/40 px-2 flex items-center text-warning">Ambient_Horizon_Score.wav • -14 LUFS</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curved Ocean Wave Divider into Light Editorial Section -->
+    <div class="bg-background leading-none">
+      <svg viewBox="0 0 1440 48" fill="none" class="w-full h-10 lg:h-12 block" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 18C340 46 680 0 1040 24C1220 36 1340 28 1440 16V48H0V18Z" fill="#F4F7F8"></path>
+      </svg>
+    </div>
+
+    <!-- 4. RAW FOOTAGE TO FINAL VIDEO (Light Editorial 4-Stage Horizontal Storytelling) -->
+    <section class="py-14 lg:py-20 reveal-section" style="background-color:#F4F7F8; color:#111B24;">
+      <div class="max-w-[1380px] mx-auto px-5 lg:px-8 flex flex-col gap-10">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div class="max-w-2xl">
+            <span class="font-mono text-mono-sm uppercase tracking-widest" style="color:#2A6E74;">See It In Action</span>
+            <h2 class="font-headline text-headline-lg lg:text-display-lg mt-1.5" style="color:#111B24;">From Raw Footage to a Polished Video in Seconds.</h2>
+          </div>
+          <p class="font-body text-body-md max-w-sm" style="color:#445664;">Let AI handle the heavy lifting while you stay in control. A complete, professional edit from start to finish.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+          <!-- Stage 1 -->
+          <div class="rounded-lg border p-3.5 flex flex-col gap-3" style="background-color:#FFFFFF; border-color:#D5E0E4;">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-xs font-label text-label-sm font-semibold" style="background-color:#E8F2F3; color:#1B3B42;">01 • Raw Footage</span>
+              <span class="font-mono text-mono-sm" style="color:#445664;">00:28</span>
+            </div>
+            <div class="aspect-video rounded overflow-hidden relative bg-studio-bg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQhteHd_ou-hZpx5D7PGeoEyAuA8PsW1m-BsDNQEzhuOMbKQ9agOGrDquJ_zNj-AaBoHUjDckLwNk38cqPJ1vpZb8VuR-apt7864g3WhS8_-ALu6CDlKmgeNqSQeFJe9FekudPK74uXHGbioY6mQ8vyuBKi_ccJkpfrXBX9yd279ARaLeAA_JRblw0nqH20hVjIS21oxA5V9oG3Gs_4AzXgVZunkMl53KYoFJOYhYXlLJxzVfBt5wR9oIi0YU" alt="Raw Footage" class="w-full h-full object-cover" style="filter:saturate(0.65) contrast(0.9)" data-stitch-original-src="86143335e98f25a5===../../images/hero_mountain_travel.jpg">
+              <span class="absolute inset-0 flex items-center justify-center"><span class="w-9 h-9 rounded-full bg-studio-bg/80 text-on-surface flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">play_arrow</span></span></span>
+            </div>
+            <p class="font-body text-body-sm" style="color:#445664;">Unedited log camera clip with ambient pauses.</p>
+          </div>
+
+          <!-- Stage 2 -->
+          <div class="rounded-lg border p-3.5 flex flex-col gap-3" style="background-color:#111B24; border-color:#34434E; color:#E8EEF0;">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-xs bg-primary-container text-on-primary-container font-label text-label-sm font-semibold">02 • AI Editing</span>
+              <span class="material-symbols-outlined text-[16px] text-on-primary-container">auto_awesome</span>
+            </div>
+            <div class="flex-1 rounded bg-surface p-3 flex flex-col justify-center gap-2 font-body text-body-sm text-on-surface">
+              <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[15px] text-primary">check_circle</span>Remove pauses &amp; filler</span>
+              <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[15px] text-primary">check_circle</span>Create smooth cuts</span>
+              <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[15px] text-primary">check_circle</span>Add transitions</span>
+              <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[15px] text-primary">check_circle</span>Generate captions</span>
+            </div>
+          </div>
+
+          <!-- Stage 3 -->
+          <div class="rounded-lg border p-3.5 flex flex-col gap-3" style="background-color:#FFFFFF; border-color:#D5E0E4;">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-xs font-label text-label-sm font-semibold" style="background-color:#FBEAE6; color:#9E3E2A;">03 • Creative Effects</span>
+              <span class="font-mono text-mono-sm" style="color:#445664;">LUT + FX</span>
+            </div>
+            <div class="aspect-video rounded overflow-hidden relative bg-studio-bg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQhteHd_ou-hZpx5D7PGeoEyAuA8PsW1m-BsDNQEzhuOMbKQ9agOGrDquJ_zNj-AaBoHUjDckLwNk38cqPJ1vpZb8VuR-apt7864g3WhS8_-ALu6CDlKmgeNqSQeFJe9FekudPK74uXHGbioY6mQ8vyuBKi_ccJkpfrXBX9yd279ARaLeAA_JRblw0nqH20hVjIS21oxA5V9oG3Gs_4AzXgVZunkMl53KYoFJOYhYXlLJxzVfBt5wR9oIi0YU" alt="Creative Effects" class="w-full h-full object-cover" style="filter:contrast(1.16) saturate(1.18) sepia(0.1)" data-stitch-original-src="86143335e98f25a5===../../images/hero_mountain_travel.jpg">
+            </div>
+            <p class="font-body text-body-sm" style="color:#445664;">Film grade, light leaks, and kinetic titles applied.</p>
+          </div>
+
+          <!-- Stage 4 -->
+          <div class="rounded-lg border p-3.5 flex flex-col gap-3" style="background-color:#FFFFFF; border-color:#D5E0E4;">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-xs font-label text-label-sm font-semibold" style="background-color:#F8F1E1; color:#6D4F19;">04 • Final Export</span>
+              <span class="px-1.5 py-0.5 rounded-xs font-mono text-[10px] font-semibold" style="background-color:#111B24; color:#E8EEF0;">4K UHD</span>
+            </div>
+            <div class="aspect-video rounded overflow-hidden relative bg-studio-bg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBkC7sg8w9sYYIv9LeMg8xPZKNFj182jP2pXaVQ2q-gQ9l1GwuboAS-hhy4M84NlA3pcnD0d5XnqMGg3eyvj2jSI2-O4l9FspQc6oGgYw5lPzDnmXkbvZMAp18L3ULjo_cw-lrzWHP61XAPr1HJuXx3AgJCerBfTIEIBYYhtkZv7d8LM71Vuzz25clc-tzHFJDI-0k0Q3PlAwuISHFu34OX9bqwSWrprpD041kdKaODmbFre8SeuSxi0g" alt="Final 4K Export" class="w-full h-full object-cover" data-stitch-original-src="3cc70a6d02404ebc===../../images/thumb_rajasthan.jpg">
+            </div>
+            <p class="font-body text-body-sm" style="color:#445664;">Mastered at 24 FPS with -14 LUFS broadcast audio.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CREATIVE POWERHOUSE (Deep Ocean Asymmetric Split) -->
+    <section id="powerhouse" class="bg-background border-t border-b border-outline py-16 lg:py-24 reveal-section">
+      <div class="max-w-[1380px] mx-auto px-5 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-4 lg:sticky lg:top-24 flex flex-col gap-4">
+          <span class="font-mono text-mono-sm text-on-primary-container uppercase tracking-widest">Powerful Creative Tools</span>
+          <h2 class="font-headline text-headline-lg lg:text-display-lg text-on-surface">Everything you need to create standout videos.</h2>
+          <p class="font-body text-body-md text-on-surface-variant">AI and professional editing tools, together in one seamless non-destructive workspace.</p>
+          <a href="../video-editor/VideoEditor.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary hover:opacity-90 font-label text-label-lg font-semibold w-fit mt-2 transition-all hover:-translate-y-0.5">
+            <span>Explore All Features</span>
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- AI Editing -->
+          <a href="#ai-experience" class="rounded-lg border border-outline bg-surface hover:border-primary transition-all duration-200 hover:-translate-y-0.5 p-5 flex flex-col gap-3">
+            <span class="font-label text-label-md text-on-primary-container">AI Editing</span>
+            <p class="font-body text-body-sm text-on-surface-variant">Turn ideas into structured timeline edits with natural language.</p>
+            <div class="p-3 rounded bg-studio-bg border border-outline font-mono text-[11px] text-on-surface">&#34;Make this travel video cinematic and add captions.&#34;</div>
+          </a>
+
+          <!-- Professional Timeline -->
+          <a href="../video-editor/VideoEditor.html" class="rounded-lg border border-outline bg-surface hover:border-primary transition-all duration-200 hover:-translate-y-0.5 p-5 flex flex-col gap-3">
+            <span class="font-label text-label-md text-on-primary-container">Professional Timeline</span>
+            <p class="font-body text-body-sm text-on-surface-variant">9-track editing (V1–V3, E1, T1–T2, A1–A3) with magnetic snapping.</p>
+            <div class="p-2.5 rounded bg-studio-bg border border-outline flex flex-col gap-1">
+              <div class="h-3 w-5/6 rounded-xs bg-track-video border border-primary/50"></div>
+              <div class="h-3 w-2/3 rounded-xs bg-track-caption ml-8"></div>
+              <div class="h-3 w-full rounded-xs bg-track-voice"></div>
+            </div>
+          </a>
+
+          <!-- Filters & Color Grading -->
+          <a href="#asset-library" class="rounded-lg border border-outline bg-surface hover:border-primary transition-all duration-200 hover:-translate-y-0.5 p-5 flex flex-col gap-3">
+            <span class="font-label text-label-md text-warning">Filters &amp; Color Grading</span>
+            <p class="font-body text-body-sm text-on-surface-variant">Cinematic filters, .cube LUTs, and exposure/contrast wheels.</p>
+            <div class="grid grid-cols-3 gap-1.5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBkC7sg8w9sYYIv9LeMg8xPZKNFj182jP2pXaVQ2q-gQ9l1GwuboAS-hhy4M84NlA3pcnD0d5XnqMGg3eyvj2jSI2-O4l9FspQc6oGgYw5lPzDnmXkbvZMAp18L3ULjo_cw-lrzWHP61XAPr1HJuXx3AgJCerBfTIEIBYYhtkZv7d8LM71Vuzz25clc-tzHFJDI-0k0Q3PlAwuISHFu34OX9bqwSWrprpD041kdKaODmbFre8SeuSxi0g" alt="Warm LUT" class="aspect-video rounded-xs object-cover" style="filter:sepia(0.2)" data-stitch-original-src="3cc70a6d02404ebc===../../images/thumb_rajasthan.jpg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBkC7sg8w9sYYIv9LeMg8xPZKNFj182jP2pXaVQ2q-gQ9l1GwuboAS-hhy4M84NlA3pcnD0d5XnqMGg3eyvj2jSI2-O4l9FspQc6oGgYw5lPzDnmXkbvZMAp18L3ULjo_cw-lrzWHP61XAPr1HJuXx3AgJCerBfTIEIBYYhtkZv7d8LM71Vuzz25clc-tzHFJDI-0k0Q3PlAwuISHFu34OX9bqwSWrprpD041kdKaODmbFre8SeuSxi0g" alt="Teal Slate" class="aspect-video rounded-xs object-cover" style="filter:hue-rotate(-10deg) contrast(1.15)" data-stitch-original-src="3cc70a6d02404ebc===../../images/thumb_rajasthan.jpg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBkC7sg8w9sYYIv9LeMg8xPZKNFj182jP2pXaVQ2q-gQ9l1GwuboAS-hhy4M84NlA3pcnD0d5XnqMGg3eyvj2jSI2-O4l9FspQc6oGgYw5lPzDnmXkbvZMAp18L3ULjo_cw-lrzWHP61XAPr1HJuXx3AgJCerBfTIEIBYYhtkZv7d8LM71Vuzz25clc-tzHFJDI-0k0Q3PlAwuISHFu34OX9bqwSWrprpD041kdKaODmbFre8SeuSxi0g" alt="Noir" class="aspect-video rounded-xs object-cover" style="filter:grayscale(1) contrast(1.2)" data-stitch-original-src="3cc70a6d02404ebc===../../images/thumb_rajasthan.jpg">
+            </div>
+          </a>
+
+          <!-- Kinetic Typography -->
+          <a href="#asset-library" class="rounded-lg border border-outline bg-surface hover:border-primary transition-all duration-200 hover:-translate-y-0.5 p-5 flex flex-col gap-3">
+            <span class="font-label text-label-md text-on-secondary-container">Kinetic Typography</span>
+            <p class="font-body text-body-sm text-on-surface-variant">Animated titles, lower thirds, and word-by-word captions.</p>
+            <div class="h-16 rounded bg-studio-bg border border-outline flex items-center justify-center">
+              <span class="font-headline text-headline-md tracking-widest text-on-surface border-b-2 border-secondary pb-0.5">TRAVEL DIARIES</span>
+            </div>
+          </a>
+
+          <!-- Transitions & Effects -->
+          <a href="../video-editor/VideoEditor.html" class="rounded-lg border border-outline bg-surface hover:border-primary transition-all duration-200 hover:-translate-y-0.5 p-5 flex flex-col gap-3">
+            <span class="font-label text-label-md text-on-primary-container">Transitions &amp; Effects</span>
+            <p class="font-body text-body-sm text-on-surface-variant">Cross dissolves, whip pans, 35mm grain, and light leaks.</p>
+            <div class="grid grid-cols-3 gap-1.5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCuS4ysEr1EhTJnEglUKCAt5RLns9tgd-J-OGpJL5lcD8SbwQ8sTSerNMxJIdQmJkKEolp_XTYCFyJqNfrWOE_QIsOVID-SUQuJrjaR6wOGkYxGgDq0pNIpslVQdCc1-ka0LKI_ZujkP9iNi6QKip6Q92SF_kcy2SIcmE6HFchhgMRGNOqder7bcDF3eVwA6F2Aew-hV9r0h5pYyX86N9ZbZ9uYMoZoXYH9KBvbxT9cXmMd7LkVa1CZdnS2" alt="Blur FX" class="aspect-video rounded-xs object-cover" style="filter:blur(1px)" data-stitch-original-src="5556d480282396f1===../../images/thumb_broll_studio.jpg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCuS4ysEr1EhTJnEglUKCAt5RLns9tgd-J-OGpJL5lcD8SbwQ8sTSerNMxJIdQmJkKEolp_XTYCFyJqNfrWOE_QIsOVID-SUQuJrjaR6wOGkYxGgDq0pNIpslVQdCc1-ka0LKI_ZujkP9iNi6QKip6Q92SF_kcy2SIcmE6HFchhgMRGNOqder7bcDF3eVwA6F2Aew-hV9r0h5pYyX86N9ZbZ9uYMoZoXYH9KBvbxT9cXmMd7LkVa1CZdnS2" alt="Film Grain" class="aspect-video rounded-xs object-cover" style="filter:contrast(1.2)" data-stitch-original-src="5556d480282396f1===../../images/thumb_broll_studio.jpg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCuS4ysEr1EhTJnEglUKCAt5RLns9tgd-J-OGpJL5lcD8SbwQ8sTSerNMxJIdQmJkKEolp_XTYCFyJqNfrWOE_QIsOVID-SUQuJrjaR6wOGkYxGgDq0pNIpslVQdCc1-ka0LKI_ZujkP9iNi6QKip6Q92SF_kcy2SIcmE6HFchhgMRGNOqder7bcDF3eVwA6F2Aew-hV9r0h5pYyX86N9ZbZ9uYMoZoXYH9KBvbxT9cXmMd7LkVa1CZdnS2" alt="Warm Glow" class="aspect-video rounded-xs object-cover" style="filter:sepia(0.25)" data-stitch-original-src="5556d480282396f1===../../images/thumb_broll_studio.jpg">
+            </div>
+          </a>
+
+          <!-- Motion Presets -->
+          <a href="../video-editor/VideoEditor.html" class="rounded-lg border border-outline bg-surface hover:border-primary transition-all duration-200 hover:-translate-y-0.5 p-5 flex flex-col gap-3">
+            <span class="font-label text-label-md text-on-secondary-container">Motion Presets</span>
+            <p class="font-body text-body-sm text-on-surface-variant">Keyframed zooms, Ken Burns drifts, and Bézier easing curves.</p>
+            <div class="h-16 rounded bg-studio-bg border border-outline flex items-center justify-center px-4">
+              <svg viewBox="0 0 180 44" class="w-full h-11"><path d="M10,36 C56,36 86,8 170,8" fill="none" stroke="#3F9299" stroke-width="2"></path><circle cx="10" cy="36" r="3.5" fill="#E47D65"></circle><circle cx="170" cy="8" r="3.5" fill="#E47D65"></circle></svg>
+            </div>
+          </a>
+
+          <!-- Audio Design -->
+          <div onclick="toggleAudioPreview(this)" role="button" tabindex="0" onkeydown="if(event.key===&#39;Enter&#39;||event.key===&#39; &#39;)toggleAudioPreview(this)" class="rounded-lg border border-outline bg-surface hover:border-primary transition-all duration-200 hover:-translate-y-0.5 p-5 flex flex-col gap-3 cursor-pointer">
+            <span class="font-label text-label-md text-warning">Audio Design</span>
+            <p class="font-body text-body-sm text-on-surface-variant">Background music, SFX, noise reduction, and auto-ducking.</p>
+            <div class="h-14 rounded bg-track-voice border border-warning/30 flex items-center gap-3 px-3">
+              <span class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0"><span class="audio-play-icon material-symbols-outlined text-[15px]">play_arrow</span></span>
+              <svg viewBox="0 0 140 20" class="w-full h-5 text-warning"><path fill="currentColor" d="M0,10 L8,4 L16,16 L24,2 L32,18 L40,5 L48,15 L56,3 L64,17 L72,6 L80,14 L88,4 L96,16 L104,6 L112,13 L120,5 L128,15 L140,10 Z"></path></svg>
+            </div>
+          </div>
+
+          <!-- AI Recommendations -->
+          <a href="../ai-assistant/AiAssistant.html" class="rounded-lg border border-outline bg-surface hover:border-primary transition-all duration-200 hover:-translate-y-0.5 p-5 flex flex-col gap-3">
+            <span class="font-label text-label-md text-on-primary-container">AI Recommendations</span>
+            <p class="font-body text-body-sm text-on-surface-variant">Scene-aware LUT, typography, and music suggestions.</p>
+            <div class="grid grid-cols-3 gap-1.5 font-mono text-[10px]">
+              <div class="h-14 rounded bg-studio-bg border border-outline flex items-center justify-center text-on-primary-container">Warm LUT</div>
+              <div class="h-14 rounded bg-studio-bg border border-outline flex items-center justify-center text-on-surface text-title-md">Aa</div>
+              <div class="h-14 rounded bg-studio-bg border border-outline flex items-center justify-center text-warning">-14 LUFS</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. HORIZONTAL SCROLLING CREATIVE ASSET LIBRARY -->
+    <section id="asset-library" class="bg-surface-container-low border-b border-outline py-16 lg:py-20 reveal-section">
+      <div class="max-w-[1380px] mx-auto px-5 lg:px-8 flex flex-col gap-7">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="font-mono text-mono-sm text-on-primary-container uppercase tracking-widest">Creative Asset Library</span>
+            <h2 class="font-headline text-headline-lg lg:text-display-lg text-on-surface mt-1">Docked inside your editor—never a separate app.</h2>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <a href="../video-editor/VideoEditor.html" class="px-3.5 py-2 rounded border border-outline bg-surface hover:bg-surface-container font-label text-label-md text-on-surface transition-colors">Open Creative Studio</a>
+            <button type="button" onclick="scrollStrip(-320)" class="w-9 h-9 rounded border border-outline bg-surface hover:bg-surface-container flex items-center justify-center text-on-surface transition-colors" aria-label="Scroll left"><span class="material-symbols-outlined text-[18px]">chevron_left</span></button>
+            <button type="button" onclick="scrollStrip(320)" class="w-9 h-9 rounded border border-outline bg-surface hover:bg-surface-container flex items-center justify-center text-on-surface transition-colors" aria-label="Scroll right"><span class="material-symbols-outlined text-[18px]">chevron_right</span></button>
+          </div>
+        </div>
+
+        <div id="asset-strip" class="flex gap-4 overflow-x-auto no-scrollbar snap-x pb-2">
+          <a href="../video-editor/VideoEditor.html" class="w-64 shrink-0 snap-start rounded-lg border border-outline bg-surface hover:border-primary transition-all duration-200 hover:-translate-y-0.5 p-3 flex flex-col gap-2">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBq1lO3qdn28OzzqySEPiaBzO68TDKmXwCkHE4s_WNvBMxlH_FXd1V27odXP-qd9zkp3Z5RdJ_suuTcQ0UWR4t8vcwbrfJ3j_YSEtCMPQgtCZOmojXK5JkYRerAJVivTnTY4lVgm4YrgGl4tc3kziHiKJX0DrICUFdcYCdDR704wpUd-BTb2lA094NlLAI93eMou2GZvMA9AeFrHUhQeLM93wMsEHFDJAkGvqGOoqs-ZCpLx7X4pTdSsL_oKeTTGCuP" alt="Cinematic Filters" class="w-full aspect-video object-cover rounded-xs" style="filter:contrast(1.16) sepia(0.12)" data-stitch-original-src="4dde0cb79b9a572a===../../images/thumb_founder_interview.jpg">
+            <span class="font-title text-title-md text-on-surface">24+ Instant Filters</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Cinematic, Vintage, Moody &amp; B&amp;W</span>
+          </a>
+          <a href="../video-editor/VideoEditor.html" class="w-64 shrink-0 snap-start rounded-lg border border-outline bg-surface hover:border-primary transition-all duration-200 hover:-translate-y-0.5 p-3 flex flex-col gap-2">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBkC7sg8w9sYYIv9LeMg8xPZKNFj182jP2pXaVQ2q-gQ9l1GwuboAS-hhy4M84NlA3pcnD0d5XnqMGg3eyvj2jSI2-O4l9FspQc6oGgYw5lPzDnmXkbvZMAp18L3ULjo_cw-lrzWHP61XAPr1HJuXx3AgJCerBfTIEIBYYhtkZv7d8LM71Vuzz25clc-tzHFJDI-0k0Q3PlAwuISHFu34OX9bqwSWrprpD041kdKaODmbFre8SeuSxi0g" alt="Kodak 2383 LUTs" class="w-full aspect-video object-cover rounded-xs" style="filter:saturate(1.22) contrast(1.1)" data-stitch-original-src="3cc70a6d02404ebc===../../images/thumb_rajasthan.jpg">
+            <span class="font-title text-title-md text-on-surface">Cinematic LUTs</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Rec.709, Kodak &amp; custom .cube</span>
+          </a>
+          <a href="../video-editor/VideoEditor.html" class="w-64 shrink-0 snap-start rounded-lg border border-outline bg-surface hover:border-primary transition-all duration-200 hover:-translate-y-0.5 p-3 flex flex-col gap-2">
+            <div class="w-full aspect-video rounded-xs bg-studio-bg border border-outline flex items-center justify-center">
+              <span class="font-headline text-title-md text-on-primary-container border-l-2 border-primary pl-2">Alex Rivera • Host</span>
+            </div>
+            <span class="font-title text-title-md text-on-surface">Animated Typography</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Lower thirds, hooks &amp; captions</span>
+          </a>
+          <a href="../video-editor/VideoEditor.html" class="w-64 shrink-0 snap-start rounded-lg border border-outline bg-surface hover:border-primary transition-all duration-200 hover:-translate-y-0.5 p-3 flex flex-col gap-2">
+            <div class="w-full aspect-video rounded-xs bg-studio-bg border border-outline flex items-center justify-center gap-3 font-mono text-mono-sm">
+              <span class="px-2 py-1 rounded bg-primary-container text-on-primary-container">A</span>
+              <span class="material-symbols-outlined text-on-secondary-container">compare</span>
+              <span class="px-2 py-1 rounded bg-secondary-container text-on-secondary-container">B</span>
+            </div>
+            <span class="font-title text-title-md text-on-surface">Smooth Transitions</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Dissolve, Whip Pan &amp; Film Burn</span>
+          </a>
+          <a href="../video-editor/VideoEditor.html" class="w-64 shrink-0 snap-start rounded-lg border border-outline bg-surface hover:border-primary transition-all duration-200 hover:-translate-y-0.5 p-3 flex flex-col gap-2">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrANUtnpxYGESUI12h8ieMbXxLLXAGfnM-HfrG-qNBViviOc2vIfz1RDWgxTNnUj26LzetstgyaR-riYzfOJdAk3Zum_BOBxk4gjLjEmur0uSoGbWVbZP9UbUJlrYL90hwlpM34m0QnZoE5Vs0Jr6muJNsoff70pywwGpfVkJEaLexN_ABIzC-RNKbPSfNLc5KOVeaH2uBtGylGtSfNjtiDdOsD2p5Ixk7hGqDSx7ybcf4tzpecrHgYa7SoUUyZ9" alt="Light Leaks and Overlays" class="w-full aspect-video object-cover rounded-xs" style="filter:contrast(1.15) brightness(0.95)" data-stitch-original-src="b7c6d42fb9271d77===../../images/thumb_product_launch.jpg">
+            <span class="font-title text-title-md text-on-surface">Effects &amp; Overlays</span>
+            <span class="font-body text-body-sm text-on-surface-variant">35mm grain, dust &amp; light leaks</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PROFESSIONAL EDITING STUDIO (Light Editorial Contrast) -->
+    <section class="py-16 lg:py-24 border-b border-outline reveal-section" style="background-color:#F4F7F8; color:#111B24;">
+      <div class="max-w-[1380px] mx-auto px-5 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 rounded-xl border p-3 shadow-lg" style="background-color:#111B24; border-color:#34434E;">
+          <div class="grid grid-cols-12 gap-2.5">
+            <div class="col-span-3 hidden sm:flex flex-col gap-1.5 bg-surface p-2 rounded border border-outline">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBkC7sg8w9sYYIv9LeMg8xPZKNFj182jP2pXaVQ2q-gQ9l1GwuboAS-hhy4M84NlA3pcnD0d5XnqMGg3eyvj2jSI2-O4l9FspQc6oGgYw5lPzDnmXkbvZMAp18L3ULjo_cw-lrzWHP61XAPr1HJuXx3AgJCerBfTIEIBYYhtkZv7d8LM71Vuzz25clc-tzHFJDI-0k0Q3PlAwuISHFu34OX9bqwSWrprpD041kdKaODmbFre8SeuSxi0g" alt="Clip 1" class="aspect-video rounded-xs object-cover" data-stitch-original-src="3cc70a6d02404ebc===../../images/thumb_rajasthan.jpg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBq1lO3qdn28OzzqySEPiaBzO68TDKmXwCkHE4s_WNvBMxlH_FXd1V27odXP-qd9zkp3Z5RdJ_suuTcQ0UWR4t8vcwbrfJ3j_YSEtCMPQgtCZOmojXK5JkYRerAJVivTnTY4lVgm4YrgGl4tc3kziHiKJX0DrICUFdcYCdDR704wpUd-BTb2lA094NlLAI93eMou2GZvMA9AeFrHUhQeLM93wMsEHFDJAkGvqGOoqs-ZCpLx7X4pTdSsL_oKeTTGCuP" alt="Clip 2" class="aspect-video rounded-xs object-cover" data-stitch-original-src="4dde0cb79b9a572a===../../images/thumb_founder_interview.jpg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCuS4ysEr1EhTJnEglUKCAt5RLns9tgd-J-OGpJL5lcD8SbwQ8sTSerNMxJIdQmJkKEolp_XTYCFyJqNfrWOE_QIsOVID-SUQuJrjaR6wOGkYxGgDq0pNIpslVQdCc1-ka0LKI_ZujkP9iNi6QKip6Q92SF_kcy2SIcmE6HFchhgMRGNOqder7bcDF3eVwA6F2Aew-hV9r0h5pYyX86N9ZbZ9uYMoZoXYH9KBvbxT9cXmMd7LkVa1CZdnS2" alt="Clip 3" class="aspect-video rounded-xs object-cover" data-stitch-original-src="5556d480282396f1===../../images/thumb_broll_studio.jpg">
+            </div>
+            <div class="col-span-12 sm:col-span-6 bg-studio-bg rounded border border-outline p-2 flex flex-col gap-2">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBkC7sg8w9sYYIv9LeMg8xPZKNFj182jP2pXaVQ2q-gQ9l1GwuboAS-hhy4M84NlA3pcnD0d5XnqMGg3eyvj2jSI2-O4l9FspQc6oGgYw5lPzDnmXkbvZMAp18L3ULjo_cw-lrzWHP61XAPr1HJuXx3AgJCerBfTIEIBYYhtkZv7d8LM71Vuzz25clc-tzHFJDI-0k0Q3PlAwuISHFu34OX9bqwSWrprpD041kdKaODmbFre8SeuSxi0g" alt="Rajasthan Travel Documentary" class="w-full aspect-video object-cover rounded-xs" data-stitch-original-src="3cc70a6d02404ebc===../../images/thumb_rajasthan.jpg">
+              <div class="h-5 rounded-xs bg-track-video border border-primary/50 px-2 flex items-center font-mono text-[10px] text-on-surface">V1 • Rajasthan_Palace_4K.mov</div>
+            </div>
+            <div class="col-span-3 hidden sm:flex flex-col gap-2 bg-surface p-2.5 rounded border border-outline font-mono text-[10px] text-on-surface-variant">
+              <span class="text-on-surface font-semibold">Color Wheels</span>
+              <div class="grid grid-cols-2 gap-1.5 py-1">
+                <div class="aspect-square rounded-full border-2 border-primary"></div>
+                <div class="aspect-square rounded-full border-2 border-secondary"></div>
+              </div>
+              <span>Exp: +0.2</span>
+              <span>Sat: +12%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col gap-4">
+          <span class="font-mono text-mono-sm uppercase tracking-widest" style="color:#2A6E74;">The SeaWhale Editor</span>
+          <h2 class="font-headline text-headline-lg lg:text-display-lg" style="color:#111B24;">A professional editing studio, now powered by AI.</h2>
+          <p class="font-body text-body-md" style="color:#445664;">Edit, enhance, style and export high-quality videos in one focused workspace without juggling five separate tools.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 font-body text-body-sm" style="color:#111B24;">
+            <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px]" style="color:#2A6E74;">check_circle</span>Multi-track timeline</span>
+            <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px]" style="color:#2A6E74;">check_circle</span>Professional color grading</span>
+            <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px]" style="color:#2A6E74;">check_circle</span>AI editing assistant</span>
+            <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px]" style="color:#2A6E74;">check_circle</span>Real-time preview</span>
+            <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px]" style="color:#2A6E74;">check_circle</span>Rich creative asset library</span>
+            <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px]" style="color:#2A6E74;">check_circle</span>Export up to 4K</span>
+          </div>
+          <a href="../video-editor/VideoEditor.html" class="mt-2 inline-flex items-center gap-2 px-5 py-2.5 rounded font-label text-label-lg font-semibold w-fit" style="background-color:#111B24; color:#E8EEF0;">
+            <span>Launch Video Editor</span>
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. AI EDITING EXPERIENCE & CREATOR USE CASES (Dark Deep Ocean) -->
+    <section id="ai-experience" class="bg-background border-b border-outline py-16 lg:py-20 reveal-section">
+      <div class="max-w-[1380px] mx-auto px-5 lg:px-8 flex flex-col gap-14">
+        <!-- Interactive AI Prompt -> Timeline -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <span class="font-mono text-mono-sm text-on-secondary-container uppercase tracking-widest">AI Editing Experience</span>
+            <h2 class="font-headline text-headline-lg lg:text-display-lg text-on-surface">From natural language to editable tracks.</h2>
+            <div class="rounded-lg border border-outline bg-surface p-4 flex flex-col gap-3">
+              <p class="font-body text-body-md text-on-surface italic">&#34;Make this interview cinematic, remove pauses, add smooth transitions, create animated captions and improve the audio.&#34;</p>
+              <a href="../ai-assistant/AiAssistant.html" class="py-2.5 px-4 rounded bg-primary text-on-primary hover:opacity-90 text-center font-label text-label-lg font-semibold transition-opacity">Open AI Assistant</a>
+            </div>
+          </div>
+          <div class="lg:col-span-7 rounded-lg border border-outline bg-surface p-5 flex flex-col gap-2.5 font-mono text-mono-sm">
+            <div class="flex items-center justify-between border-b border-outline pb-2.5 mb-1">
+              <span class="font-title text-title-md text-on-surface">Resulting Non-Destructive Timeline</span>
+              <span class="text-on-success-container">5 Operations Applied</span>
+            </div>
+            <div class="p-2.5 rounded bg-track-video border border-primary/50 text-on-surface">V1 • Trimmed 14 pauses (-18.4s) + 0.6s Cross Dissolves</div>
+            <div class="p-2.5 rounded bg-track-broll border border-outline text-on-surface">V2 • Inserted 4 contextual B-roll cutaways</div>
+            <div class="p-2.5 rounded bg-surface-container border border-outline text-on-primary-container">E1 • Kodak 2383 Warm Grade + 20% 35mm Film Grain</div>
+            <div class="p-2.5 rounded bg-track-caption border border-secondary/40 text-on-secondary-container">T2 • Speaker-tagged word-by-word animated captions</div>
+            <div class="p-2.5 rounded bg-track-voice border border-warning/40 text-warning">A1/A2 • Dialogue normalized to -14 LUFS + Music Auto-Duck</div>
+          </div>
+        </div>
+
+        <!-- Creator Use Cases / Templates -->
+        <div id="use-cases" class="pt-10 border-t border-outline flex flex-col gap-6 scroll-mt-20">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span class="font-mono text-mono-sm text-on-primary-container uppercase tracking-widest">Templates &amp; Creator Workflows</span>
+              <h2 class="font-headline text-headline-lg text-on-surface mt-1">Built for every video workflow.</h2>
+            </div>
+            <a href="../create-project/CreateProject.html" class="font-label text-label-md text-on-primary-container hover:underline">Start from a template →</a>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <a href="../create-project/CreateProject.html" class="rounded-lg border border-outline bg-surface hover:border-primary transition-all duration-200 hover:-translate-y-0.5 p-4 flex flex-col gap-1.5">
+              <h3 class="font-title text-title-md text-on-surface">YouTube Creators</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Fast rough cuts, B-roll pacing, and 4K chaptered exports.</p>
+            </a>
+            <a href="../create-project/CreateProject.html" class="rounded-lg border border-outline bg-surface hover:border-primary transition-all duration-200 hover:-translate-y-0.5 p-4 flex flex-col gap-1.5">
+              <h3 class="font-title text-title-md text-on-surface">Podcasters</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Multi-cam switching and -14 LUFS dialogue clarity.</p>
+            </a>
+            <a href="../create-project/CreateProject.html" class="rounded-lg border border-outline bg-surface hover:border-primary transition-all duration-200 hover:-translate-y-0.5 p-4 flex flex-col gap-1.5">
+              <h3 class="font-title text-title-md text-on-surface">Travel Filmmakers</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Film LUTs, light leaks, and rhythmic music cuts.</p>
+            </a>
+            <a href="../create-project/CreateProject.html" class="rounded-lg border border-outline bg-surface hover:border-primary transition-all duration-200 hover:-translate-y-0.5 p-4 flex flex-col gap-1.5">
+              <h3 class="font-title text-title-md text-on-surface">Marketers</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Campaign variants, kinetic hooks, and brand kits.</p>
+            </a>
+            <a href="../create-project/CreateProject.html" class="rounded-lg border border-outline bg-surface hover:border-primary transition-all duration-200 hover:-translate-y-0.5 p-4 flex flex-col gap-1.5">
+              <h3 class="font-title text-title-md text-on-surface">Production Teams</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Version snapshots, team review, and GPU render queue.</p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. PRICING & FAQ SIDE-BY-SIDE (Light Editorial Contrast) -->
+    <section id="pricing" class="py-16 lg:py-24 reveal-section scroll-mt-16" style="background-color:#F4F7F8; color:#111B24;">
+      <div class="max-w-[1380px] mx-auto px-5 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- Pricing Left (7 cols) -->
+        <div class="lg:col-span-7 flex flex-col gap-6">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 class="font-headline text-headline-lg lg:text-display-lg" style="color:#111B24;">Simple, transparent pricing.</h2>
+              <p class="font-body text-body-md mt-1" style="color:#445664;">Choose the plan that fits your creative journey. Editable placeholder prices shown below.</p>
+            </div>
+            <!-- Billing Cycle Toggle -->
+            <div class="inline-flex items-center gap-1 p-1 rounded-lg border" style="background-color:#FFFFFF; border-color:#D5E0E4;">
+              <button id="bill-monthly-btn" type="button" onclick="setBillingCycle(&#39;monthly&#39;)" class="px-3 py-1 rounded font-label text-label-sm font-semibold transition-colors" style="background-color:#111B24; color:#E8EEF0;">Monthly</button>
+              <button id="bill-annual-btn" type="button" onclick="setBillingCycle(&#39;annual&#39;)" class="px-3 py-1 rounded font-label text-label-sm font-semibold transition-colors" style="color:#445664;">Annual (Save 20%)</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-stretch">
+            <!-- Free -->
+            <div class="rounded-lg border p-5 flex flex-col justify-between gap-5 transition-transform duration-200 hover:-translate-y-0.5" style="background-color:#FFFFFF; border-color:#D5E0E4;">
+              <div class="flex flex-col gap-2">
+                <span class="font-title text-title-md" style="color:#111B24;">Free</span>
+                <p class="font-body text-body-sm" style="color:#445664;">Get started with essential tools.</p>
+                <div class="flex flex-wrap items-center gap-1.5 pt-2">
+                  <span class="font-headline text-headline-lg" style="color:#111B24;">$[0]</span>
+                  <span class="billing-period font-mono text-mono-sm" style="color:#445664;">/ mo (Placeholder)</span>
+                </div>
+                <ul class="flex flex-col gap-1.5 pt-3 border-t font-body text-body-sm" style="border-color:#E5ECEF; color:#111B24;">
+                  <li>• Starter AI edits</li>
+                  <li>• Core filters &amp; titles</li>
+                  <li>• 1080p export</li>
+                </ul>
+              </div>
+              <a href="../auth/Auth.html?mode=signup&amp;plan=free" class="w-full py-2 text-center rounded border font-label text-label-md font-semibold hover:opacity-80 transition-opacity" style="border-color:#B7C7CE; color:#111B24;">Start Free</a>
+            </div>
+
+            <!-- Pro -->
+            <div class="rounded-lg border-2 p-5 flex flex-col justify-between gap-5 transition-transform duration-200 hover:-translate-y-0.5" style="background-color:#111B24; border-color:#3F9299; color:#E8EEF0;">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="font-title text-title-md text-on-surface">Pro</span>
+                  <span class="px-1.5 py-0.5 rounded-xs bg-warning-container text-on-warning-container font-mono text-[9px]">Most Popular</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant">For creators who want more power.</p>
+                <div class="flex flex-wrap items-center gap-1.5 pt-2">
+                  <span class="font-headline text-headline-lg text-on-surface">$[XX]</span>
+                  <span class="billing-period font-mono text-mono-sm text-on-surface-variant">/ mo (Placeholder)</span>
+                </div>
+                <ul class="flex flex-col gap-1.5 pt-3 border-t border-outline font-body text-body-sm text-on-surface">
+                  <li>• Full AI editing plans</li>
+                  <li>• All LUTs, SFX &amp; motion</li>
+                  <li>• 4K UHD export</li>
+                </ul>
+              </div>
+              <a href="../auth/Auth.html?mode=signup&amp;plan=pro" class="w-full py-2 text-center rounded bg-secondary text-on-secondary hover:opacity-90 font-label text-label-md font-semibold transition-opacity">Get Pro</a>
+            </div>
+
+            <!-- Studio -->
+            <div class="rounded-lg border p-5 flex flex-col justify-between gap-5 transition-transform duration-200 hover:-translate-y-0.5" style="background-color:#FFFFFF; border-color:#D5E0E4;">
+              <div class="flex flex-col gap-2">
+                <span class="font-title text-title-md" style="color:#111B24;">Studio</span>
+                <p class="font-body text-body-sm" style="color:#445664;">For teams and production houses.</p>
+                <div class="flex flex-wrap items-center gap-1.5 pt-2">
+                  <span class="font-headline text-headline-lg" style="color:#111B24;">$[XX]</span>
+                  <span class="billing-period font-mono text-mono-sm" style="color:#445664;">/ mo (Placeholder)</span>
+                </div>
+                <ul class="flex flex-col gap-1.5 pt-3 border-t font-body text-body-sm" style="border-color:#E5ECEF; color:#111B24;">
+                  <li>• Team workspaces</li>
+                  <li>• Shared LUT &amp; brand kits</li>
+                  <li>• Priority GPU renders</li>
+                </ul>
+              </div>
+              <a href="../auth/Auth.html?mode=signup&amp;plan=studio" class="w-full py-2 text-center rounded border font-label text-label-md font-semibold hover:opacity-80 transition-opacity" style="border-color:#B7C7CE; color:#111B24;">Get Studio</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Right (5 cols) -->
+        <div id="faq" class="lg:col-span-5 flex flex-col gap-4 scroll-mt-20">
+          <h2 class="font-headline text-headline-lg" style="color:#111B24;">Frequently Asked Questions</h2>
+          <div class="flex flex-col gap-2">
+            <details open class="rounded-lg border p-3.5 transition-colors" style="background-color:#FFFFFF; border-color:#D5E0E4;">
+              <summary class="flex items-center justify-between gap-2 font-title text-label-lg cursor-pointer" style="color:#111B24;">
+                <span>What is SeaWhale?</span>
+                <span class="faq-chevron material-symbols-outlined text-[18px] transition-transform duration-200" style="color:#445664;">expand_more</span>
+              </summary>
+              <p class="font-body text-body-sm mt-2" style="color:#445664;">An AI-native video creation and non-destructive 9-track timeline editor for creators and production teams.</p>
+            </details>
+            <details class="rounded-lg border p-3.5 transition-colors" style="background-color:#FFFFFF; border-color:#D5E0E4;">
+              <summary class="flex items-center justify-between gap-2 font-title text-label-lg cursor-pointer" style="color:#111B24;">
+                <span>How does AI editing work?</span>
+                <span class="faq-chevron material-symbols-outlined text-[18px] transition-transform duration-200" style="color:#445664;">expand_more</span>
+              </summary>
+              <p class="font-body text-body-sm mt-2" style="color:#445664;">Describe your edit in plain English; SeaWhale builds an inspectable edit plan mapped to your timeline.</p>
+            </details>
+            <details class="rounded-lg border p-3.5 transition-colors" style="background-color:#FFFFFF; border-color:#D5E0E4;">
+              <summary class="flex items-center justify-between gap-2 font-title text-label-lg cursor-pointer" style="color:#111B24;">
+                <span>Can I manually edit videos?</span>
+                <span class="faq-chevron material-symbols-outlined text-[18px] transition-transform duration-200" style="color:#445664;">expand_more</span>
+              </summary>
+              <p class="font-body text-body-sm mt-2" style="color:#445664;">Yes—every cut, transition, caption, and keyframe remains 100% editable on the timeline.</p>
+            </details>
+            <details class="rounded-lg border p-3.5 transition-colors" style="background-color:#FFFFFF; border-color:#D5E0E4;">
+              <summary class="flex items-center justify-between gap-2 font-title text-label-lg cursor-pointer" style="color:#111B24;">
+                <span>Does SeaWhale support 4K &amp; custom LUTs?</span>
+                <span class="faq-chevron material-symbols-outlined text-[18px] transition-transform duration-200" style="color:#445664;">expand_more</span>
+              </summary>
+              <p class="font-body text-body-sm mt-2" style="color:#445664;">Yes, you can upload custom .cube LUTs, fonts, and audio stems and export up to 4K UHD.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. FOOTER WITH NEWSLETTER -->
+  <footer class="bg-studio-bg border-t border-outline py-12">
+    <div class="max-w-[1380px] mx-auto px-5 lg:px-8 grid grid-cols-2 md:grid-cols-12 gap-8">
+      <div class="col-span-2 md:col-span-3 flex flex-col gap-3">
+        <a href="#top" class="flex items-center gap-2.5 w-fit">
+          <svg viewBox="0 0 32 32" class="w-7 h-7 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M5.5 11.5C7.2 6.8 11.7 4 16.8 4C21.9 4 25.8 6.9 26.8 11.2C23.5 9.3 19.8 9.2 16.5 10.9C13.1 12.6 9.3 12.8 5.5 11.5Z" fill="#3F9299"></path>
+            <path d="M26.5 20.5C24.8 25.2 20.3 28 15.2 28C10.1 28 6.2 25.1 5.2 20.8C8.5 22.7 12.2 22.8 15.5 21.1C18.9 19.4 22.7 19.2 26.5 20.5Z" fill="#3F9299" fill-opacity="0.82"></path>
+            <path d="M13.5 13.2L19.8 16L13.5 18.8V13.2Z" fill="#E47D65"></path>
+          </svg>
+          <div class="flex flex-col leading-none">
+            <span class="font-headline text-title-md text-on-surface">SeaWhale</span>
+            <span class="font-mono text-[9px] tracking-widest text-on-surface-variant uppercase">AI VIDEO EDITOR</span>
+          </div>
+        </a>
+        <p class="font-body text-body-sm text-on-surface-variant">Create More. Edit Smarter.</p>
+      </div>
+
+      <div class="md:col-span-2 flex flex-col gap-2">
+        <span class="font-label text-label-md text-on-surface">Product</span>
+        <a href="#product-reveal" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">Editor</a>
+        <a href="#asset-library" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">Creative Studio</a>
+        <a href="#use-cases" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">Templates</a>
+        <a href="#pricing" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">Pricing</a>
+      </div>
+
+      <div class="md:col-span-2 flex flex-col gap-2">
+        <span class="font-label text-label-md text-on-surface">Features</span>
+        <a href="#powerhouse" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">AI Editing</a>
+        <a href="#powerhouse" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">Color Grading</a>
+        <a href="#powerhouse" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">Transitions</a>
+      </div>
+
+      <div class="md:col-span-2 flex flex-col gap-2">
+        <span class="font-label text-label-md text-on-surface">Resources</span>
+        <a href="#faq" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">FAQ</a>
+        <a href="../auth/Auth.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">Sign In</a>
+        <a href="../dashboard/Dashboard.html" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">Dashboard</a>
+      </div>
+
+      <div class="col-span-2 md:col-span-3 flex flex-col gap-2.5">
+        <span class="font-label text-label-md text-on-surface">Stay in the loop</span>
+        <p class="font-body text-body-sm text-on-surface-variant">Get product updates, editing tips and creative inspiration.</p>
+        <form id="newsletter-form" onsubmit="handleNewsletterSubmit(event)" class="flex items-center gap-1.5">
+          <input id="newsletter-email" type="email" required placeholder="Enter your email" class="flex-1 min-w-0 rounded border border-outline bg-surface px-3 py-1.5 font-body text-body-sm text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+          <button id="newsletter-btn" type="submit" class="px-3 py-1.5 rounded bg-primary text-on-primary hover:opacity-90 font-label text-label-md font-semibold shrink-0 transition-opacity">Join</button>
+        </form>
+        <p id="newsletter-status" hidden class="font-body text-body-sm text-on-success-container"></p>
+        <span class="font-mono text-[10px] text-on-surface-variant">YouTube • Instagram • X • LinkedIn</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Toast Notification -->
+  <div id="proto-toast" hidden class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-lg border border-primary/50 bg-surface-container text-on-surface font-label text-label-md shadow-xl flex items-center gap-2">
+    <span class="material-symbols-outlined text-[16px] text-on-primary-container">check_circle</span>
+    <span id="proto-toast-msg"></span>
+  </div>
+
+  <script>
+    function scrollStrip(dx) {
+      document.getElementById('asset-strip').scrollBy({ left: dx, behavior: 'smooth' });
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('proto-toast');
+      const msg = document.getElementById('proto-toast-msg');
+      if (!toast || !msg) return;
+      msg.textContent = message;
+      toast.hidden = false;
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.hidden = true;
+      }, 2800);
+    }
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobile-nav-drawer');
+      const btn = document.getElementById('mobile-menu-btn');
+      const icon = document.getElementById('mobile-menu-icon');
+      const isHidden = drawer.hidden;
+      drawer.hidden = !isHidden;
+      btn.setAttribute('aria-expanded', String(isHidden));
+      icon.textContent = isHidden ? 'close' : 'menu';
+    }
+
+    function closeMobileMenu() {
+      const drawer = document.getElementById('mobile-nav-drawer');
+      const btn = document.getElementById('mobile-menu-btn');
+      const icon = document.getElementById('mobile-menu-icon');
+      if (!drawer) return;
+      drawer.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+      icon.textContent = 'menu';
+    }
+
+    function highlightStudioPreview() {
+      const studio = document.getElementById('product-reveal');
+      if (!studio) return;
+      studio.classList.add('border-primary');
+      setTimeout(() => studio.classList.remove('border-primary'), 1400);
+      showToast('Interactive SeaWhale Studio preview ready');
+    }
+
+    function selectStudioRail(btn, title, count) {
+      document.querySelectorAll('.studio-rail-btn').forEach(b => {
+        b.classList.remove('bg-primary-container', 'text-on-primary-container', 'border', 'border-primary/40');
+        b.classList.add('hover:bg-surface');
+      });
+      btn.classList.add('bg-primary-container', 'text-on-primary-container', 'border', 'border-primary/40');
+      btn.classList.remove('hover:bg-surface');
+      document.getElementById('studio-panel-title').textContent = title;
+      document.getElementById('studio-panel-count').textContent = count;
+      showToast('Switched docked browser to ' + title);
+    }
+
+    function applyStudioFilter(card, label, cssFilter) {
+      document.querySelectorAll('.studio-filter-card').forEach(c => {
+        c.classList.remove('border-primary', 'bg-primary-container');
+        c.classList.add('border-outline', 'bg-surface-container-low');
+        const span = c.querySelector('span');
+        if (span) {
+          span.classList.remove('text-on-primary-container');
+          span.classList.add('text-on-surface');
+        }
+      });
+      card.classList.add('border-primary', 'bg-primary-container');
+      card.classList.remove('border-outline', 'bg-surface-container-low');
+      const labelSpan = card.querySelector('span');
+      if (labelSpan) {
+        labelSpan.classList.add('text-on-primary-container');
+        labelSpan.classList.remove('text-on-surface');
+      }
+      const previewImg = document.getElementById('studio-preview-img');
+      const badge = document.getElementById('studio-grade-badge');
+      if (previewImg) previewImg.style.filter = cssFilter;
+      if (badge) badge.textContent = 'Grade: ' + label;
+      showToast('Applied ' + label + ' grade to preview');
+    }
+
+    let studioPlaying = false;
+    let studioSec = 84;
+    let studioTimer = null;
+
+    function formatTimecode(totalSec) {
+      const m = String(Math.floor(totalSec / 60)).padStart(2, '0');
+      const s = String(totalSec % 60).padStart(2, '0');
+      return `00:${m}:${s}:12 / 08:14:00`;
+    }
+
+    function toggleStudioPlay() {
+      studioPlaying = !studioPlaying;
+      const icon = document.getElementById('studio-play-icon');
+      const tc = document.getElementById('studio-timecode');
+      icon.textContent = studioPlaying ? 'pause' : 'play_arrow';
+      if (studioPlaying) {
+        studioTimer = setInterval(() => {
+          studioSec = (studioSec + 1) % 494;
+          if (tc) tc.textContent = formatTimecode(studioSec);
+        }, 1000);
+        showToast('Playing Mountain Travel Vlog preview');
+      } else {
+        clearInterval(studioTimer);
+      }
+    }
+
+    function stepStudioTime(delta) {
+      studioSec = Math.max(0, Math.min(494, studioSec + delta * 5));
+      const tc = document.getElementById('studio-timecode');
+      if (tc) tc.textContent = formatTimecode(studioSec);
+    }
+
+    function toggleAudioPreview(card) {
+      const icon = card.querySelector('.audio-play-icon');
+      const isPlaying = icon.textContent === 'pause';
+      icon.textContent = isPlaying ? 'play_arrow' : 'pause';
+      showToast(isPlaying ? 'Paused audio stem preview' : 'Playing Ambient_Horizon_Score.wav (-14 LUFS)');
+    }
+
+    function setBillingCycle(mode) {
+      const monthlyBtn = document.getElementById('bill-monthly-btn');
+      const annualBtn = document.getElementById('bill-annual-btn');
+      const periods = document.querySelectorAll('.billing-period');
+      if (mode === 'annual') {
+        annualBtn.style.backgroundColor = '#111B24';
+        annualBtn.style.color = '#E8EEF0';
+        monthlyBtn.style.backgroundColor = 'transparent';
+        monthlyBtn.style.color = '#445664';
+        periods.forEach(p => { p.textContent = '/ yr (Save 20% Placeholder)'; });
+        showToast('Switched to annual billing');
+      } else {
+        monthlyBtn.style.backgroundColor = '#111B24';
+        monthlyBtn.style.color = '#E8EEF0';
+        annualBtn.style.backgroundColor = 'transparent';
+        annualBtn.style.color = '#445664';
+        periods.forEach(p => { p.textContent = '/ mo (Placeholder)'; });
+        showToast('Switched to monthly billing');
+      }
+    }
+
+    function handleNewsletterSubmit(event) {
+      event.preventDefault();
+      const input = document.getElementById('newsletter-email');
+      const btn = document.getElementById('newsletter-btn');
+      const status = document.getElementById('newsletter-status');
+      const email = (input.value || '').trim();
+      if (!email || !email.includes('@')) {
+        showToast('Please enter a valid email address');
+        input.focus();
+        return;
+      }
+      btn.textContent = 'Subscribed';
+      btn.disabled = true;
+      btn.classList.add('opacity-75');
+      input.disabled = true;
+      status.textContent = `Subscribed ${email} — welcome to SeaWhale!`;
+      status.hidden = false;
+      showToast('Newsletter subscription confirmed');
+    }
+
+    // Active section highlighting on scroll
+    const navLinks = document.querySelectorAll('.nav-link');
+    const observedSections = ['product-reveal', 'powerhouse', 'asset-library', 'use-cases', 'pricing', 'faq']
+      .map(id => document.getElementById(id))
+      .filter(Boolean);
+
+    if ('IntersectionObserver' in window && observedSections.length) {
+      const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const activeId = entry.target.id;
+            navLinks.forEach(link => {
+              if (link.dataset.navTarget === activeId) {
+                link.classList.add('nav-link-active');
+              } else {
+                link.classList.remove('nav-link-active');
+              }
+            });
+          }
+        });
+      }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+      observedSections.forEach(sec => sectionObserver.observe(sec));
+    }
+
+    // Subtle scroll-linked parallax on hero backdrop
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const el = document.getElementById('hero-parallax');
+          if (el) el.style.transform = `translateY(${Math.min(80, window.scrollY * 0.14)}px)`;
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+  </script>
+
+
+</body></html>

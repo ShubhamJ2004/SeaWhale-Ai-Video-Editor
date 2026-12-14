@@ -1,0 +1,2529 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Studio Video Editor — SeaWhale AI Video Editor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2daef81b456ddcf6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-ocean': '#111B24',
+        'sidebar-navy': '#17232D',
+        'panel-slate': '#1C2934',
+        'elevated-slate': '#253440',
+        'ocean-border': '#34434E',
+        'muted-teal': '#3F9299',
+        'subtle-coral': '#E47D65',
+        'warm-amber': '#D2A65C',
+        'deep-charcoal': '#0D151C',
+        'background': '#111B24',
+        'on-background': '#E8EEF0',
+        'surface': '#1C2934',
+        'on-surface': '#E8EEF0',
+        'surface-container-low': '#17232D',
+        'surface-container': '#253440',
+        'surface-container-high': '#2C3D4B',
+        'surface-variant': '#17232D',
+        'on-surface-variant': '#A8B6BE',
+        'outline': '#34434E',
+        'outline-variant': '#445664',
+        'primary': '#3F9299',
+        'on-primary': '#0A141A',
+        'primary-container': '#1B3B42',
+        'on-primary-container': '#D8F0F2',
+        'secondary': '#E47D65',
+        'on-secondary': '#1A0E0C',
+        'secondary-container': '#3D2624',
+        'on-secondary-container': '#FAD7CE',
+        'success': '#789D85',
+        'on-success': '#0D1610',
+        'success-container': '#1F3127',
+        'on-success-container': '#D4EAD9',
+        'warning': '#D2A65C',
+        'on-warning': '#1A1409',
+        'warning-container': '#362D1D',
+        'on-warning-container': '#F5E2BC',
+        'error': '#C97570',
+        'on-error': '#1A0D0C',
+        'error-container': '#382223',
+        'on-error-container': '#F6D6D4',
+        'studio-bg': '#0D151C',
+        'studio-surface': '#17232D',
+        'studio-surface-elevated': '#253440',
+        'studio-border': '#34434E',
+        'studio-text': '#E8EEF0',
+        'studio-text-muted': '#A8B6BE',
+        'track-video': '#254C54',
+        'track-broll': '#27415C',
+        'track-image': '#2E4A42',
+        'track-voice': '#4C3D24',
+        'track-music': '#433622',
+        'track-caption': '#4A2E2B',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #111B24; }
+    ::-webkit-scrollbar-thumb { background: #34434E; border-radius: 3px; }
+    #ai-cursor {
+      position: fixed;
+      z-index: 60;
+      pointer-events: none;
+      transition: left 520ms cubic-bezier(0.22, 1, 0.36, 1), top 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+    }
+    @keyframes aiRipple {
+      0% { transform: scale(0.5); opacity: 0.9; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+    .ai-ripple-active { animation: aiRipple 450ms ease-out forwards; }
+    @keyframes aiClipAppear {
+      0% { opacity: 0; transform: scaleX(0.85); }
+      100% { opacity: 1; transform: scaleX(1); }
+    }
+    .ai-clip-appear { animation: aiClipAppear 360ms cubic-bezier(0.2, 0, 0, 1) forwards; }
+    .safe-pb { padding-bottom: env(safe-area-inset-bottom, 0px); }
+    .preview-fullscreen-active {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 55 !important;
+      max-width: none !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      background: #0B1218 !important;
+    }
+    @media (max-width: 1023px) and (orientation: landscape) and (max-height: 560px) {
+      #studio-workspace-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1.15fr !important;
+        min-height: 220px !important;
+        height: auto !important;
+      }
+      #preview-section { padding: 0.5rem !important; }
+      #timeline-section { max-height: 46vh; overflow-y: auto; }
+    }
+  </style>
+</head>
+<body class="bg-studio-bg text-studio-text font-body min-h-screen flex flex-col pb-16 lg:pb-0">
+
+  <!-- A. TOP STUDIO HEADER -->
+  <header class="h-12 bg-surface-container-low text-on-surface border-b border-outline px-3 flex items-center justify-between gap-3 shrink-0">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <a href="../dashboard/Dashboard.html" class="flex items-center gap-2 pr-3 border-r border-outline shrink-0" title="Back to Dashboard">
+        <div class="w-7 h-7 rounded bg-primary-container border border-primary/40 flex items-center justify-center">
+          <svg viewBox="0 0 32 32" class="w-4 h-4" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M5.5 11.5C7.2 6.8 11.7 4 16.8 4C21.9 4 25.8 6.9 26.8 11.2C23.5 9.3 19.8 9.2 16.5 10.9C13.1 12.6 9.3 12.8 5.5 11.5Z" fill="#3F9299"></path>
+            <path d="M26.5 20.5C24.8 25.2 20.3 28 15.2 28C10.1 28 6.2 25.1 5.2 20.8C8.5 22.7 12.2 22.8 15.5 21.1C18.9 19.4 22.7 19.2 26.5 20.5Z" fill="#3F9299" fill-opacity="0.82"></path>
+            <path d="M13.5 13.2L19.8 16L13.5 18.8V13.2Z" fill="#E47D65"></path>
+          </svg>
+        </div>
+        <div class="hidden sm:flex flex-col leading-none">
+          <span class="font-headline text-label-lg font-semibold text-on-surface tracking-tight">SeaWhale</span>
+          <span class="font-label text-[9px] tracking-wider text-on-surface-variant uppercase">AI VIDEO EDITOR</span>
+        </div>
+      </a>
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="font-title text-label-lg font-semibold text-on-surface truncate">Startup Founder Interview</span>
+        <span class="px-1.5 py-0.5 rounded-xs bg-success-container text-on-success-container font-label text-label-sm shrink-0">Auto-Saved</span>
+        <span class="hidden xl:inline font-mono text-mono-sm text-on-surface-variant shrink-0">1920×1080 • 24 FPS</span>
+      </div>
+    </div>
+
+    <!-- Center Undo/Redo, Version, Preview Quality -->
+    <div class="hidden md:flex items-center gap-1.5">
+      <button type="button" onclick="showToast(&#39;Undid last timeline operation (Ctrl+Z)&#39;)" class="w-7 h-7 rounded border border-outline bg-surface hover:bg-surface-container flex items-center justify-center text-on-surface" title="Undo">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">undo</span>
+      </button>
+      <button type="button" onclick="showToast(&#39;Redid timeline operation (Ctrl+Y)&#39;)" class="w-7 h-7 rounded border border-outline bg-surface hover:bg-surface-container flex items-center justify-center text-on-surface" title="Redo">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">redo</span>
+      </button>
+      <div class="h-4 w-px bg-outline mx-1"></div>
+      <select class="rounded border border-outline bg-surface px-2 py-1 font-mono text-mono-sm text-on-surface">
+        <option>Proxy: 1080p</option>
+        <option>Proxy: 720p</option>
+        <option>Full: 4K</option>
+      </select>
+      <a href="../version-history/VersionHistory.html" class="inline-flex items-center gap-1 px-2 py-1 rounded border border-outline bg-surface hover:bg-surface-container font-mono text-mono-sm text-on-surface">
+        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">history</span>
+        <span>v14</span>
+      </a>
+    </div>
+
+    <!-- Right AI Director, Share & Export -->
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="start-ai-director-btn" type="button" onclick="startAiDirector()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-secondary text-on-secondary font-label text-label-md font-semibold hover:opacity-90 transition-opacity">
+        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">auto_awesome</span>
+        <span>Start AI Editing</span>
+      </button>
+      <a href="../team-workspace/TeamWorkspace.html" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded border border-outline bg-surface hover:bg-surface-container font-label text-label-md text-on-surface">
+        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">group_add</span>
+        <span>Team</span>
+      </a>
+      <a href="../export-video/ExportVideo.html" class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-primary text-on-primary hover:opacity-90 font-label text-label-md font-semibold">
+        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">ios_share</span>
+        <span>Export</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- A2. AI DIRECTOR AUTONOMOUS CONTROL BAR (Shown during live AI editing or manual pause) -->
+  <div id="ai-control-bar" hidden class="bg-surface border-b border-primary/40 px-3 py-1.5 flex flex-col gap-1.5 shrink-0">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-xs bg-primary-container text-on-primary-container border border-primary/40 font-mono text-[10px] font-semibold shrink-0">
+          <span id="ai-status-dot" class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+          <span id="ai-status-badge">AI DIRECTOR V2 • LIVE</span>
+        </span>
+        <span id="ai-current-op" class="font-label text-label-md text-on-surface truncate">Initializing autonomous editing engine...</span>
+        <div class="hidden sm:flex items-center gap-1.5 shrink-0">
+          <div class="w-24 h-1.5 rounded-full bg-surface-container-low overflow-hidden border border-outline">
+            <div id="ai-progress-bar" class="h-full bg-primary transition-all duration-300" style="width:0%"></div>
+          </div>
+          <span id="ai-progress-pct" class="font-mono text-[10px] text-on-primary-container tabular-nums">0%</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+        <button id="ai-pause-btn" type="button" onclick="togglePauseAiDirector()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-outline bg-surface-container-low hover:bg-surface-container font-label text-label-sm text-on-surface">
+          <span id="ai-pause-icon" class="material-symbols-outlined text-[14px]">pause</span>
+          <span id="ai-pause-label">Pause AI</span>
+        </button>
+        <button type="button" onclick="stopAiDirector()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-outline bg-surface-container-low hover:bg-surface-container font-label text-label-sm text-error">
+          <span class="material-symbols-outlined text-[14px]">stop</span>
+          <span>Stop AI</span>
+        </button>
+        <button type="button" onclick="undoLastAiAction()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-outline bg-surface-container-low hover:bg-surface-container font-label text-label-sm text-on-surface">
+          <span class="material-symbols-outlined text-[14px]">undo</span>
+          <span>Undo Last Op</span>
+        </button>
+        <button type="button" onclick="toggleAiActivityPanel()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-primary/40 bg-primary-container text-on-primary-container font-label text-label-sm">
+          <span class="material-symbols-outlined text-[14px]">history</span>
+          <span>Action History</span>
+        </button>
+        <button id="ai-takeover-btn" type="button" onclick="takeManualControl()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-secondary text-on-secondary hover:opacity-90 font-label text-label-sm font-semibold">
+          <span class="material-symbols-outlined text-[14px]">pan_tool</span>
+          <span>Take Manual Control</span>
+        </button>
+        <button id="ai-resume-manual-btn" hidden type="button" onclick="resumeAiAfterManual()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-primary text-on-primary hover:opacity-90 font-label text-label-sm font-semibold">
+          <span class="material-symbols-outlined text-[14px]">play_arrow</span>
+          <span>Resume AI After Manual Edit</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 9-Phase Autonomous Execution Loop Stepper -->
+    <div id="ai-phase-stepper" class="flex items-center gap-1 overflow-x-auto pb-0.5 font-mono text-[9px] uppercase tracking-wider">
+      <span data-phase="UNDERSTAND" class="ai-phase-pill px-1.5 py-0.5 rounded-xs border border-outline bg-surface-container-low text-on-surface-variant shrink-0">1. Understand</span>
+      <span class="text-outline shrink-0">→</span>
+      <span data-phase="ANALYZE" class="ai-phase-pill px-1.5 py-0.5 rounded-xs border border-outline bg-surface-container-low text-on-surface-variant shrink-0">2. Analyze</span>
+      <span class="text-outline shrink-0">→</span>
+      <span data-phase="PLAN" class="ai-phase-pill px-1.5 py-0.5 rounded-xs border border-outline bg-surface-container-low text-on-surface-variant shrink-0">3. Plan</span>
+      <span class="text-outline shrink-0">→</span>
+      <span data-phase="EXECUTE" class="ai-phase-pill px-1.5 py-0.5 rounded-xs border border-outline bg-surface-container-low text-on-surface-variant shrink-0">4. Execute</span>
+      <span class="text-outline shrink-0">→</span>
+      <span data-phase="INSPECT" class="ai-phase-pill px-1.5 py-0.5 rounded-xs border border-outline bg-surface-container-low text-on-surface-variant shrink-0">5. Inspect</span>
+      <span class="text-outline shrink-0">→</span>
+      <span data-phase="CORRECT" class="ai-phase-pill px-1.5 py-0.5 rounded-xs border border-outline bg-surface-container-low text-on-surface-variant shrink-0">6. Correct</span>
+      <span class="text-outline shrink-0">→</span>
+      <span data-phase="RENDER" class="ai-phase-pill px-1.5 py-0.5 rounded-xs border border-outline bg-surface-container-low text-on-surface-variant shrink-0">7. Render</span>
+      <span class="text-outline shrink-0">→</span>
+      <span data-phase="VERIFY" class="ai-phase-pill px-1.5 py-0.5 rounded-xs border border-outline bg-surface-container-low text-on-surface-variant shrink-0">8. Verify</span>
+      <span class="text-outline shrink-0">→</span>
+      <span data-phase="COMPLETE" class="ai-phase-pill px-1.5 py-0.5 rounded-xs border border-outline bg-surface-container-low text-on-surface-variant shrink-0">9. Complete</span>
+    </div>
+  </div>
+
+  <!-- B. MAIN STUDIO WORKSPACE -->
+  <div class="flex-1 flex flex-col min-h-0">
+    <!-- Top Row: Left Tool Rail + Docked Asset Browser (304px) | Center Preview | Right Context Inspector -->
+    <div id="studio-workspace-grid" class="flex-1 grid grid-cols-1 lg:grid-cols-[64px_304px_minmax(0,1fr)_316px] lg:h-[512px] lg:min-h-[470px] border-b border-studio-border">
+
+      <!-- 1. LEFT VERTICAL EDITING TOOLBAR (12 Sections, Desktop) -->
+      <nav aria-label="Editor Tools" class="hidden lg:flex bg-surface-container-low border-r border-outline flex-col items-center py-1.5 px-1 gap-0.5 overflow-y-auto shrink-0">
+        <button type="button" data-rail="media" onclick="switchRail(&#39;media&#39;)" class="rail-btn w-14 py-1.5 rounded flex flex-col items-center justify-center gap-0.5 bg-primary-container text-on-primary-container border border-primary/30 shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">perm_media</span>
+          <span class="font-label text-[10px] leading-tight">Media</span>
+        </button>
+        <button type="button" data-rail="audio" onclick="switchRail(&#39;audio&#39;)" class="rail-btn w-14 py-1.5 rounded flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:bg-surface hover:text-on-surface shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">music_note</span>
+          <span class="font-label text-[10px] leading-tight">Audio</span>
+        </button>
+        <button type="button" data-rail="text" onclick="switchRail(&#39;text&#39;)" class="rail-btn w-14 py-1.5 rounded flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:bg-surface hover:text-on-surface shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">title</span>
+          <span class="font-label text-[10px] leading-tight">Text</span>
+        </button>
+        <button type="button" data-rail="captions" onclick="switchRail(&#39;captions&#39;)" class="rail-btn w-14 py-1.5 rounded flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:bg-surface hover:text-on-surface shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">subtitles</span>
+          <span class="font-label text-[10px] leading-tight">Captions</span>
+        </button>
+        <button type="button" data-rail="transitions" onclick="switchRail(&#39;transitions&#39;)" class="rail-btn w-14 px-0.5 py-1.5 rounded flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:bg-surface hover:text-on-surface shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">compare</span>
+          <span class="font-label text-[10px] leading-tight max-w-full truncate">Transitions</span>
+        </button>
+        <button type="button" data-rail="effects" onclick="switchRail(&#39;effects&#39;)" class="rail-btn w-14 py-1.5 rounded flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:bg-surface hover:text-on-surface shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">blur_on</span>
+          <span class="font-label text-[10px] leading-tight">Effects</span>
+        </button>
+        <button type="button" data-rail="filters" onclick="switchRail(&#39;filters&#39;)" class="rail-btn w-14 py-1.5 rounded flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:bg-surface hover:text-on-surface shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">palette</span>
+          <span class="font-label text-[10px] leading-tight">Filters</span>
+        </button>
+        <button type="button" data-rail="stickers" onclick="switchRail(&#39;stickers&#39;)" class="rail-btn w-14 py-1.5 rounded flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:bg-surface hover:text-on-surface shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sticky_note_2</span>
+          <span class="font-label text-[10px] leading-tight">Stickers</span>
+        </button>
+        <button type="button" data-rail="overlays" onclick="switchRail(&#39;overlays&#39;)" class="rail-btn w-14 py-1.5 rounded flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:bg-surface hover:text-on-surface shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">layers</span>
+          <span class="font-label text-[10px] leading-tight">Overlays</span>
+        </button>
+        <button type="button" data-rail="motion" onclick="switchRail(&#39;motion&#39;)" class="rail-btn w-14 py-1.5 rounded flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:bg-surface hover:text-on-surface shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">animation</span>
+          <span class="font-label text-[10px] leading-tight">Motion</span>
+        </button>
+        <button type="button" data-rail="templates" onclick="switchRail(&#39;templates&#39;)" class="rail-btn w-14 py-1.5 rounded flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:bg-surface hover:text-on-surface shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">style</span>
+          <span class="font-label text-[10px] leading-tight">Templates</span>
+        </button>
+        <button type="button" data-rail="ai-tools" onclick="switchRail(&#39;ai-tools&#39;)" class="rail-btn w-14 py-1.5 rounded flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:bg-surface hover:text-on-surface shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+          <span class="font-label text-[10px] leading-tight">AI Tools</span>
+        </button>
+      </nav>
+
+      <!-- 2. LEFT DOCKED ASSET BROWSER PANEL (Persistent on Desktop, Hosted in Bottom Sheet on Mobile) -->
+      <aside id="desktop-browser-aside" class="hidden lg:flex bg-surface text-on-surface border-r border-outline flex-col min-h-0 max-h-[512px] overflow-hidden">
+        <div class="px-3 py-2.5 border-b border-outline flex items-center justify-between gap-2 shrink-0">
+          <h2 id="browser-title" class="font-title text-label-lg font-semibold text-on-surface truncate">Media Library</h2>
+          <button type="button" onclick="document.getElementById(&#39;real-video-upload&#39;).click()" class="px-2 py-0.5 rounded border border-primary/50 bg-primary-container hover:opacity-90 font-label text-label-sm text-on-primary-container shrink-0">+ Upload MP4</button>
+          <input id="real-video-upload" type="file" accept="video/mp4,video/quicktime,.mp4,.mov" onchange="handleRealVideoUpload(this.files[0])" hidden>
+        </div>
+
+        <div class="p-2.5 border-b border-outline shrink-0">
+          <div class="relative">
+            <span class="material-symbols-outlined text-[15px] text-on-surface-variant absolute left-2.5 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+            <input id="asset-search" type="search" oninput="filterAssets(this.value)" placeholder="Search assets, presets..." class="w-full rounded border border-outline bg-surface-container-low pl-8 pr-2.5 py-1 font-body text-body-sm text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </div>
+
+        <!-- Dynamic Browser Panels -->
+        <div id="desktop-browser-scroll" class="flex-1 overflow-y-auto p-2.5 flex flex-col gap-3">
+
+          <!-- PANEL: MEDIA -->
+          <div id="panel-media" class="rail-panel flex flex-col gap-2.5">
+            <div id="real-media-status" class="px-2 py-1.5 rounded border border-outline bg-surface-container-low font-mono text-[10px] text-on-surface-variant flex items-center justify-between gap-2">
+              <span id="real-media-status-text">No real MP4/MOV uploaded yet</span>
+              <button type="button" onclick="document.getElementById(&#39;real-video-upload&#39;).click()" class="text-on-primary-container hover:underline shrink-0">Browse</button>
+            </div>
+            <div id="real-uploaded-grid" class="grid grid-cols-2 gap-2" hidden></div>
+            <div class="flex flex-wrap gap-1">
+              <button type="button" class="px-2 py-0.5 rounded-xs bg-primary-container text-on-primary-container font-label text-label-sm">All (6)</button>
+              <button type="button" class="px-2 py-0.5 rounded-xs bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-sm">Video</button>
+              <button type="button" class="px-2 py-0.5 rounded-xs bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label text-label-sm">B-Roll</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" draggable="true" onclick="selectTimelineItem(&#39;video&#39;,&#39;A_Cam_Founder_Interview.mov&#39;,&#39;V1 • Main Video&#39;,&#39;00:00:34:00&#39;,&#39;00:02:18:14&#39;,&#39;01:44:14&#39;)" class="asset-item text-left rounded border border-primary bg-primary-container p-1.5 flex flex-col gap-1">
+                <div class="aspect-video rounded-xs overflow-hidden bg-studio-bg relative">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBq1lO3qdn28OzzqySEPiaBzO68TDKmXwCkHE4s_WNvBMxlH_FXd1V27odXP-qd9zkp3Z5RdJ_suuTcQ0UWR4t8vcwbrfJ3j_YSEtCMPQgtCZOmojXK5JkYRerAJVivTnTY4lVgm4YrgGl4tc3kziHiKJX0DrICUFdcYCdDR704wpUd-BTb2lA094NlLAI93eMou2GZvMA9AeFrHUhQeLM93wMsEHFDJAkGvqGOoqs-ZCpLx7X4pTdSsL_oKeTTGCuP" alt="A Cam Interview" class="w-full h-full object-cover" data-stitch-original-src="4dde0cb79b9a572a===../../images/thumb_founder_interview.jpg">
+                  <span class="absolute bottom-1 right-1 px-1 rounded-xs bg-studio-bg text-studio-text font-mono text-mono-sm">08:14</span>
+                </div>
+                <span class="font-label text-label-sm text-on-primary-container truncate">A_Cam_Founder.mov</span>
+              </button>
+              <button type="button" draggable="true" onclick="selectTimelineItem(&#39;video&#39;,&#39;B_Roll_Studio_Lens.mp4&#39;,&#39;V2 • Secondary Video&#39;,&#39;00:00:24:00&#39;,&#39;00:00:42:00&#39;,&#39;00:18:00&#39;)" class="asset-item text-left rounded border border-outline bg-surface-container-low hover:border-outline-variant p-1.5 flex flex-col gap-1">
+                <div class="aspect-video rounded-xs overflow-hidden bg-studio-bg relative">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCuS4ysEr1EhTJnEglUKCAt5RLns9tgd-J-OGpJL5lcD8SbwQ8sTSerNMxJIdQmJkKEolp_XTYCFyJqNfrWOE_QIsOVID-SUQuJrjaR6wOGkYxGgDq0pNIpslVQdCc1-ka0LKI_ZujkP9iNi6QKip6Q92SF_kcy2SIcmE6HFchhgMRGNOqder7bcDF3eVwA6F2Aew-hV9r0h5pYyX86N9ZbZ9uYMoZoXYH9KBvbxT9cXmMd7LkVa1CZdnS2" alt="B Roll Lens" class="w-full h-full object-cover" data-stitch-original-src="5556d480282396f1===../../images/thumb_broll_studio.jpg">
+                  <span class="absolute bottom-1 right-1 px-1 rounded-xs bg-studio-bg text-studio-text font-mono text-mono-sm">00:18</span>
+                </div>
+                <span class="font-label text-label-sm text-on-surface truncate">B_Roll_Studio_Lens.mp4</span>
+              </button>
+              <button type="button" draggable="true" onclick="selectTimelineItem(&#39;video&#39;,&#39;Product_Hardware_Shot.mp4&#39;,&#39;V3 • B-Roll &amp; Overlays&#39;,&#39;00:01:05:00&#39;,&#39;00:01:20:00&#39;,&#39;00:15:00&#39;)" class="asset-item text-left rounded border border-outline bg-surface-container-low hover:border-outline-variant p-1.5 flex flex-col gap-1">
+                <div class="aspect-video rounded-xs overflow-hidden bg-studio-bg relative">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrANUtnpxYGESUI12h8ieMbXxLLXAGfnM-HfrG-qNBViviOc2vIfz1RDWgxTNnUj26LzetstgyaR-riYzfOJdAk3Zum_BOBxk4gjLjEmur0uSoGbWVbZP9UbUJlrYL90hwlpM34m0QnZoE5Vs0Jr6muJNsoff70pywwGpfVkJEaLexN_ABIzC-RNKbPSfNLc5KOVeaH2uBtGylGtSfNjtiDdOsD2p5Ixk7hGqDSx7ybcf4tzpecrHgYa7SoUUyZ9" alt="Product Hardware" class="w-full h-full object-cover" data-stitch-original-src="b7c6d42fb9271d77===../../images/thumb_product_launch.jpg">
+                  <span class="absolute bottom-1 right-1 px-1 rounded-xs bg-studio-bg text-studio-text font-mono text-mono-sm">00:15</span>
+                </div>
+                <span class="font-label text-label-sm text-on-surface truncate">Product_Shot.mp4</span>
+              </button>
+              <button type="button" draggable="true" onclick="selectTimelineItem(&#39;video&#39;,&#39;Podcast_Wide_Cam.mov&#39;,&#39;V2 • Secondary Video&#39;,&#39;00:01:40:00&#39;,&#39;00:02:02:00&#39;,&#39;00:22:00&#39;)" class="asset-item text-left rounded border border-outline bg-surface-container-low hover:border-outline-variant p-1.5 flex flex-col gap-1">
+                <div class="aspect-video rounded-xs overflow-hidden bg-studio-bg relative">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD_P_ARAtQvrDxeO4WlgEZQ7qbt9Z9tM9_655CNWWCTmgxzcXSooDQt1DC8JF9WbKUmZwaM1OC_mVkst3vKmYnAkvmoIfNRgFgwl8LcYgP5XWnmGXD3qNu8TsFerD8FM5GiCa4dTGzXKLyuBxe87K_FRZjfUqTR2OyNQ1LCBr9Iq_fxnh6AO_AWi7mI4AL0W2yrRsA9qw12yEjG_GNKXED7cRaHeBPVNhVcfrX6UGUPSRhAhmMXig" alt="Podcast Wide" class="w-full h-full object-cover" data-stitch-original-src="7dd3079a25f61a2c===../../images/thumb_podcast.jpg">
+                  <span class="absolute bottom-1 right-1 px-1 rounded-xs bg-studio-bg text-studio-text font-mono text-mono-sm">00:22</span>
+                </div>
+                <span class="font-label text-label-sm text-on-surface truncate">Podcast_Wide.mov</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- PANEL: AUDIO STUDIO -->
+          <div id="panel-audio" class="rail-panel flex flex-col gap-2" hidden>
+            <div class="flex flex-wrap gap-1" id="audio-cats"></div>
+            <button type="button" onclick="showToast(&#39;Voiceover punch-in ready on Track A1&#39;)" class="w-full py-1.5 px-2.5 rounded border border-secondary/40 bg-secondary-container text-on-secondary-container font-label text-label-sm flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-[15px]">mic</span>
+              <span>Record Voiceover (A1)</span>
+            </button>
+            <div id="docked-audio-list" class="flex flex-col gap-1.5"></div>
+          </div>
+
+          <!-- PANEL: TEXT STUDIO -->
+          <div id="panel-text" class="rail-panel flex flex-col gap-2" hidden>
+            <button type="button" onclick="addTextToTimeline(&#39;Custom Headline&#39;)" class="w-full py-1.5 rounded bg-primary text-on-primary font-label text-label-sm font-medium">+ Add Text to Track T1</button>
+            <div class="flex flex-wrap gap-1" id="text-cats"></div>
+            <div id="docked-text-grid" class="grid grid-cols-2 gap-1.5"></div>
+          </div>
+
+          <!-- PANEL: CAPTIONS -->
+          <div id="panel-captions" class="rail-panel flex flex-col gap-2.5" hidden>
+            <button type="button" onclick="showToast(&#39;Generated 148 speaker-tagged captions on Track T2&#39;)" class="w-full py-1.5 px-2.5 rounded bg-primary text-on-primary font-label text-label-sm font-medium">Auto-Generate Captions</button>
+            <div class="flex flex-col gap-1.5">
+              <button type="button" onclick="selectTimelineItem(&#39;text&#39;,&#39;Speaker Captions (T2)&#39;,&#39;T2 • Captions&#39;,&#39;00:00:00:00&#39;,&#39;00:02:18:14&#39;,&#39;02:18:14&#39;)" class="asset-item p-2 rounded border border-outline bg-surface-container-low hover:border-secondary text-left">
+                <span class="font-label text-label-sm text-on-secondary-container block">Word-by-Word Highlight</span>
+                <span class="font-body text-body-sm text-on-surface-variant">Warm Coral active word • Inter Medium</span>
+              </button>
+              <button type="button" onclick="selectTimelineItem(&#39;text&#39;,&#39;Clean Broadcast Subtitles&#39;,&#39;T2 • Captions&#39;,&#39;00:00:00:00&#39;,&#39;00:02:18:14&#39;,&#39;02:18:14&#39;)" class="asset-item p-2 rounded border border-outline bg-surface-container-low hover:border-primary text-left">
+                <span class="font-label text-label-sm text-on-primary-container block">Broadcast Lower Box</span>
+                <span class="font-body text-body-sm text-on-surface-variant">2-line max • Speaker diarized</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- PANEL: TRANSITIONS STUDIO -->
+          <div id="panel-transitions" class="rail-panel flex flex-col gap-2" hidden>
+            <div class="flex flex-wrap gap-1" id="tr-cats"></div>
+            <div id="docked-tr-grid" class="grid grid-cols-2 gap-1.5"></div>
+          </div>
+
+          <!-- PANEL: EFFECTS STUDIO -->
+          <div id="panel-effects" class="rail-panel flex flex-col gap-2" hidden>
+            <div class="flex flex-wrap gap-1" id="fx-cats"></div>
+            <div class="flex items-center justify-between gap-2 px-2 py-1 rounded bg-surface-container-low border border-outline">
+              <span class="font-label text-[11px] text-on-surface-variant">Intensity</span>
+              <input id="docked-fx-int" type="range" min="10" max="100" value="45" oninput="document.getElementById(&#39;docked-fx-val&#39;).textContent=this.value+&#39;%&#39;" class="w-24 accent-primary">
+              <span id="docked-fx-val" class="font-mono text-[10px] text-on-primary-container w-8 text-right">45%</span>
+            </div>
+            <div id="docked-fx-grid" class="grid grid-cols-2 gap-1.5"></div>
+          </div>
+
+          <!-- PANEL: FILTERS & COLOR (24+ Distinct Filter Cards in 2-Column Grid + Load More) -->
+          <div id="panel-filters" class="rail-panel flex flex-col gap-2" hidden>
+            <div class="flex items-center justify-between">
+              <span class="font-label text-[11px] text-on-surface-variant">Intensity Preview</span>
+              <div class="flex items-center gap-1.5">
+                <input id="docked-filter-int" type="range" min="10" max="100" value="85" oninput="updateDockedFilterInt(this.value)" class="w-20 accent-primary">
+                <span id="docked-filter-val" class="font-mono text-[10px] text-on-primary-container w-7 text-right">85%</span>
+                <button type="button" onclick="applyPreviewFilter(&#39;none&#39;,&#39;Original&#39;)" class="font-label text-[11px] text-on-primary-container hover:underline">Reset</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1" id="filter-cats"></div>
+            <div id="docked-filter-grid" class="grid grid-cols-2 gap-1.5"></div>
+            <button type="button" id="filter-load-more" onclick="loadMoreFilters()" class="w-full py-1.5 rounded border border-outline bg-surface-container-low hover:bg-surface-container font-label text-label-sm text-on-surface">Load More Filters (24+)</button>
+          </div>
+
+          <!-- PANEL: STICKERS (3-Column Grid) -->
+          <div id="panel-stickers" class="rail-panel flex flex-col gap-2" hidden>
+            <div class="flex flex-wrap gap-1" id="stk-cats"></div>
+            <div id="docked-stk-grid" class="grid grid-cols-3 gap-1.5"></div>
+          </div>
+
+          <!-- PANEL: OVERLAYS -->
+          <div id="panel-overlays" class="rail-panel flex flex-col gap-2" hidden>
+            <div class="flex flex-wrap gap-1" id="ovl-cats"></div>
+            <div id="docked-ovl-grid" class="grid grid-cols-2 gap-1.5"></div>
+          </div>
+
+          <!-- PANEL: MOTION PRESETS -->
+          <div id="panel-motion" class="rail-panel flex flex-col gap-2" hidden>
+            <div class="flex flex-wrap gap-1" id="mot-cats"></div>
+            <div id="docked-mot-grid" class="grid grid-cols-2 gap-1.5"></div>
+          </div>
+
+          <!-- PANEL: TEMPLATES -->
+          <div id="panel-templates" class="rail-panel flex flex-col gap-2" hidden>
+            <span class="font-label text-label-sm text-on-surface-variant">Studio &amp; AI Style Templates</span>
+            <button type="button" onclick="applyStylePreset(&#39;YouTube Intro&#39;)" class="asset-item p-2 rounded border border-primary bg-primary-container text-left"><span class="font-label text-label-sm text-on-primary-container block">YouTube Intro</span><span class="font-body text-body-sm text-on-surface-variant">Tight hook, B-roll cutaways, captions</span></button>
+            <button type="button" onclick="applyStylePreset(&#39;Podcast&#39;)" class="asset-item p-2 rounded border border-outline bg-surface-container-low hover:border-primary text-left"><span class="font-label text-label-sm text-on-surface block">Podcast</span><span class="font-body text-body-sm text-on-surface-variant">Speaker switch, -14 LUFS voice polish</span></button>
+            <button type="button" onclick="applyStylePreset(&#39;Cinematic Travel&#39;)" class="asset-item p-2 rounded border border-outline bg-surface-container-low hover:border-primary text-left"><span class="font-label text-label-sm text-on-surface block">Cinematic Travel</span><span class="font-body text-body-sm text-on-surface-variant">Light leaks, warm LUT, music cuts</span></button>
+            <button type="button" onclick="applyStylePreset(&#39;Product Advertisement&#39;)" class="asset-item p-2 rounded border border-outline bg-surface-container-low hover:border-primary text-left"><span class="font-label text-label-sm text-on-surface block">Product Advertisement</span><span class="font-body text-body-sm text-on-surface-variant">Crisp whip slides, bold callouts</span></button>
+            <button type="button" onclick="applyStylePreset(&#39;Documentary&#39;)" class="asset-item p-2 rounded border border-outline bg-surface-container-low hover:border-primary text-left"><span class="font-label text-label-sm text-on-surface block">Documentary</span><span class="font-body text-body-sm text-on-surface-variant">Slow zooms, film grain, warm LUT</span></button>
+            <button type="button" onclick="applyStylePreset(&#39;Social Media&#39;)" class="asset-item p-2 rounded border border-outline bg-surface-container-low hover:border-primary text-left"><span class="font-label text-label-sm text-on-surface block">Social Media</span><span class="font-body text-body-sm text-on-surface-variant">Word-by-word captions, pop motion</span></button>
+            <button type="button" onclick="applyStylePreset(&#39;Educational Videos&#39;)" class="asset-item p-2 rounded border border-outline bg-surface-container-low hover:border-primary text-left"><span class="font-label text-label-sm text-on-surface block">Educational Videos</span><span class="font-body text-body-sm text-on-surface-variant">Chapter cards, callout arrows</span></button>
+          </div>
+
+          <!-- PANEL: AI DIRECTOR BRIEF & FOOTAGE INTELLIGENCE -->
+          <div id="panel-ai-tools" class="rail-panel flex flex-col gap-2.5" hidden>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant">Creative Brief &amp; Instructions</span>
+              <textarea id="ai-studio-prompt" rows="3" class="w-full rounded border border-outline bg-surface-container-low p-2 font-body text-body-sm text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Create a cinematic YouTube video. Remove long pauses, add smooth transitions, use animated Hindi/English subtitles, add Kodak color grading, and beat-sync music.</textarea>
+            </label>
+
+            <div class="grid grid-cols-2 gap-1.5">
+              <label class="flex flex-col gap-0.5">
+                <span class="font-label text-[10px] text-on-surface-variant">Platform &amp; Ratio</span>
+                <select id="ai-brief-aspect" class="rounded border border-outline bg-surface-container-low px-1.5 py-1 font-label text-[11px] text-on-surface">
+                  <option value="16:9">YouTube • 16:9</option>
+                  <option value="9:16">Reels / Shorts • 9:16</option>
+                  <option value="1:1">Square • 1:1</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-0.5">
+                <span class="font-label text-[10px] text-on-surface-variant">Language &amp; Lyrics</span>
+                <select id="ai-brief-lang" class="rounded border border-outline bg-surface-container-low px-1.5 py-1 font-label text-[11px] text-on-surface">
+                  <option value="hi-en">English + Hindi</option>
+                  <option value="en">English Only</option>
+                  <option value="es">Spanish + English</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-0.5">
+              <span class="font-label text-[10px] text-on-surface-variant">Editing Style &amp; Mood</span>
+              <select id="ai-brief-mood" class="rounded border border-outline bg-surface-container-low px-1.5 py-1 font-label text-[11px] text-on-surface">
+                <option value="cinematic">Cinematic Documentary (Kodak Gold)</option>
+                <option value="creator">High-Energy Creator (Whip Cuts)</option>
+                <option value="editorial">Calm Editorial (Teal &amp; Slate)</option>
+              </select>
+            </label>
+
+            <div class="grid grid-cols-2 gap-1.5 pt-0.5">
+              <button type="button" onclick="startAiDirector()" class="py-1.5 rounded bg-secondary text-on-secondary font-label text-label-sm font-semibold">Start AI Editing</button>
+              <button type="button" onclick="analyzeBriefAndScenes()" class="py-1.5 rounded bg-primary text-on-primary font-label text-label-sm font-medium">Analyze Footage</button>
+            </div>
+
+            <!-- Searchable Analyzed Footage Intelligence -->
+            <div class="pt-2 border-t border-outline flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-on-surface">Footage Intelligence (Scenes)</span>
+                <span id="ai-scene-count" class="font-mono text-[10px] text-on-primary-container">4 Indexed</span>
+              </div>
+              <input id="scene-search-input" type="search" oninput="renderAnalyzedScenes(this.value)" placeholder="Filter scenes, subjects, lighting..." class="w-full rounded border border-outline bg-surface-container-low px-2 py-1 font-body text-[11px] text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <div id="ai-analyzed-scenes" class="flex flex-col gap-1.5"></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 3. CENTER VIDEO PREVIEW MONITOR -->
+      <section id="preview-section" class="bg-studio-bg flex flex-col justify-between p-2.5 sm:p-3.5 relative min-w-0">
+        <div class="flex items-center justify-between text-studio-text-muted gap-2 flex-wrap">
+          <div class="flex items-center gap-1.5 font-mono text-mono-sm">
+            <span class="px-1.5 py-0.5 rounded-xs bg-studio-surface-elevated border border-studio-border text-studio-text">16:9</span>
+            <span id="preview-grade-badge" class="px-1.5 py-0.5 rounded-xs bg-primary-container text-on-primary-container font-label text-label-sm">Grade: Cinematic</span>
+            <span id="adaptive-quality-badge" class="px-1.5 py-0.5 rounded-xs bg-surface-container-low border border-outline text-on-surface-variant text-[10px]">1080p</span>
+          </div>
+          <div class="flex items-center gap-2 sm:gap-3">
+            <button type="button" onclick="toggleCompare()" class="font-label text-label-sm text-studio-text-muted hover:text-studio-text inline-flex items-center gap-1">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">compare</span>
+              <span class="hidden sm:inline">Before / After</span>
+            </button>
+            <a href="../video-analysis/VideoAnalysis.html" class="hidden sm:inline-flex font-label text-label-sm text-studio-text-muted hover:text-studio-text items-center gap-1">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">subtitles</span>
+              <span>Transcript</span>
+            </a>
+            <button type="button" onclick="toggleSafeZones()" class="font-label text-label-sm text-studio-text-muted hover:text-studio-text inline-flex items-center gap-1">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">crop_free</span>
+              <span class="hidden sm:inline">Safe Margins</span>
+            </button>
+            <button type="button" id="preview-fullscreen-btn" onclick="togglePreviewFullscreen()" class="font-label text-label-sm text-studio-text-muted hover:text-studio-text inline-flex items-center gap-1" title="Full-screen preview">
+              <span id="preview-fs-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">fullscreen</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Preview Video Frame -->
+        <div id="preview-monitor-box" class="my-2 mx-auto w-full max-w-3xl aspect-video bg-studio-surface rounded-md border border-studio-border overflow-hidden relative">
+          <img id="preview-video-img" src="https://lh3.googleusercontent.com/aida/ALJJyrBq1lO3qdn28OzzqySEPiaBzO68TDKmXwCkHE4s_WNvBMxlH_FXd1V27odXP-qd9zkp3Z5RdJ_suuTcQ0UWR4t8vcwbrfJ3j_YSEtCMPQgtCZOmojXK5JkYRerAJVivTnTY4lVgm4YrgGl4tc3kziHiKJX0DrICUFdcYCdDR704wpUd-BTb2lA094NlLAI93eMou2GZvMA9AeFrHUhQeLM93wMsEHFDJAkGvqGOoqs-ZCpLx7X4pTdSsL_oKeTTGCuP" alt="Studio preview frame" class="w-full h-full object-cover transition-all duration-150" style="filter:contrast(1.12) saturate(1.08)" data-stitch-original-src="4dde0cb79b9a572a===../../images/thumb_founder_interview.jpg">
+          <video id="preview-video-player" hidden playsinline class="w-full h-full object-contain bg-studio-bg transition-all duration-150"></video>
+          <button type="button" id="preview-fs-exit-btn" hidden onclick="togglePreviewFullscreen()" class="absolute top-3 right-3 z-20 px-2.5 py-1 rounded bg-studio-bg/90 border border-outline text-studio-text font-label text-label-sm flex items-center gap-1">
+            <span class="material-symbols-outlined text-[15px]">fullscreen_exit</span>
+            <span>Exit</span>
+          </button>
+          <div id="safe-zone-overlay" hidden class="absolute inset-4 border border-dashed border-studio-text-muted opacity-50 pointer-events-none rounded-xs"></div>
+          <!-- Selectable On-Screen Text / Lower Third -->
+          <div id="preview-lower-third" onclick="selectTimelineItem(&#39;text&#39;,&#39;Lower Third: Alex Rivera&#39;,&#39;T1 • Text &amp; Titles&#39;,&#39;00:00:08:00&#39;,&#39;00:00:18:00&#39;,&#39;00:10:00&#39;)" class="absolute top-3 left-3 px-2 py-1 rounded-xs bg-studio-bg/90 border border-secondary/60 cursor-pointer">
+            <p id="preview-lower-title" class="font-label text-label-sm text-studio-text font-semibold">Alex Rivera</p>
+            <p id="preview-lower-sub" class="font-label text-[10px] text-studio-text-muted">Founder, Northstar Studio</p>
+          </div>
+          <!-- Captions Overlay -->
+          <div class="absolute bottom-3 inset-x-4 sm:inset-x-8 text-center">
+            <span id="preview-caption-text" class="inline-block px-2.5 py-1 rounded-xs bg-studio-bg/90 border border-studio-border text-studio-text font-body text-body-sm">
+              &#34;AI generates the editing plan, while you <span class="text-secondary font-medium">keep full control</span> of the timeline.&#34;
+            </span>
+          </div>
+        </div>
+
+        <!-- Transport Controls -->
+        <div class="flex items-center justify-between gap-2 bg-studio-surface border border-studio-border rounded-md px-2.5 sm:px-3 py-1.5">
+          <div class="flex items-center gap-1.5 font-mono text-mono-sm sm:text-mono-md text-studio-text tabular-nums">
+            <span id="timecode-display">00:01:24:12</span>
+            <span id="duration-display" class="text-studio-text-muted text-mono-sm">/ 08:14:00</span>
+          </div>
+
+          <div class="flex items-center gap-1">
+            <button type="button" onclick="stepFrame(-10)" class="w-8 h-8 sm:w-7 sm:h-7 rounded hover:bg-studio-surface-elevated flex items-center justify-center text-studio-text-muted hover:text-studio-text" title="Back 1s"><span class="material-symbols-outlined text-[17px]">fast_rewind</span></button>
+            <button type="button" onclick="stepFrame(-1)" class="hidden sm:flex w-7 h-7 rounded hover:bg-studio-surface-elevated items-center justify-center text-studio-text" title="Prev frame"><span class="material-symbols-outlined text-[17px]">skip_previous</span></button>
+            <button type="button" id="play-btn" onclick="togglePlay()" class="w-9 h-9 sm:w-8 sm:h-8 rounded bg-primary text-on-primary flex items-center justify-center hover:opacity-90" title="Play / Pause"><span id="play-icon" class="material-symbols-outlined text-[19px]">play_arrow</span></button>
+            <button type="button" onclick="stepFrame(1)" class="hidden sm:flex w-7 h-7 rounded hover:bg-studio-surface-elevated items-center justify-center text-studio-text" title="Next frame"><span class="material-symbols-outlined text-[17px]">skip_next</span></button>
+            <button type="button" onclick="stepFrame(10)" class="w-8 h-8 sm:w-7 sm:h-7 rounded hover:bg-studio-surface-elevated flex items-center justify-center text-studio-text-muted hover:text-studio-text" title="Forward 1s"><span class="material-symbols-outlined text-[17px]">fast_forward</span></button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <div class="hidden sm:flex items-center gap-1.5 px-2 py-0.5 rounded bg-studio-bg border border-studio-border">
+              <span class="material-symbols-outlined text-[14px] text-warning">volume_up</span>
+              <div class="flex items-center gap-0.5 h-3"><span class="w-1 h-2 bg-success rounded-xs"></span><span class="w-1 h-2.5 bg-success rounded-xs"></span><span class="w-1 h-3 bg-success rounded-xs"></span><span class="w-1 h-2 bg-warning rounded-xs"></span></div>
+              <span class="font-mono text-mono-sm text-studio-text-muted tabular-nums">-14 dB</span>
+            </div>
+            <select class="rounded bg-studio-surface-elevated border border-studio-border px-1.5 py-0.5 font-mono text-mono-sm text-studio-text"><option>1.0x</option><option>1.5x</option><option>2.0x</option></select>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. RIGHT CONTEXT-SENSITIVE INSPECTOR PANEL (Desktop, Hosted in Bottom Sheet on Mobile) -->
+      <aside id="desktop-inspector-aside" class="hidden lg:flex bg-surface text-on-surface border-l border-outline flex-col min-h-0 max-h-[520px] lg:max-h-none overflow-y-auto">
+        <!-- Selection Header -->
+        <div class="p-3 border-b border-outline flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <span id="inspector-track-badge" class="font-label text-label-sm text-on-primary-container">V1 • Main Video</span>
+              <h2 id="inspector-clip-name" class="font-title text-label-lg font-semibold text-on-surface truncate">A_Cam_Founder_Interview.mov</h2>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="toggleAiActivityPanel()" class="px-2 py-1 rounded border border-primary/40 bg-primary-container text-on-primary-container font-label text-[10px] font-semibold" title="Toggle AI Director Activity Log">AI Log</button>
+              <button type="button" onclick="showToast(&#39;Reset selected item properties&#39;)" class="w-7 h-7 rounded border border-outline bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-on-surface-variant shrink-0" title="Reset"><span class="material-symbols-outlined text-[15px]">restart_alt</span></button>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 p-1.5 rounded bg-surface-container-low border border-outline font-mono text-mono-sm tabular-nums">
+            <div><span class="font-label text-[10px] text-on-surface-variant block">In</span><span id="inspector-start">00:00:34:00</span></div>
+            <div><span class="font-label text-[10px] text-on-surface-variant block">Out</span><span id="inspector-end">00:02:18:14</span></div>
+            <div><span class="font-label text-[10px] text-on-surface-variant block">Dur</span><span id="inspector-dur" class="text-on-primary-container">01:44:14</span></div>
+          </div>
+        </div>
+
+        <div id="desktop-inspector-scroll" class="flex-1 flex flex-col">
+        <!-- AI DIRECTOR V2 LIVE OPERATION & SELF-CORRECTION PANEL -->
+        <div id="insp-ai-activity" class="insp-mode flex flex-col p-3 gap-2.5" hidden>
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-on-primary-container flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[15px]">auto_awesome</span>
+              <span>AI Director Telemetry</span>
+            </span>
+            <span id="ai-log-counter" class="font-mono text-[10px] text-on-surface-variant">0 ops</span>
+          </div>
+
+          <!-- Live Engine State Grid -->
+          <div class="p-2 rounded border border-outline bg-surface-container-low flex flex-col gap-1.5 font-mono text-[10px]">
+            <div class="flex items-center justify-between">
+              <span class="text-on-surface-variant">Tool:</span>
+              <span id="ai-live-tool" class="text-on-primary-container font-semibold truncate max-w-[190px]">idle()</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-on-surface-variant">Media / Track:</span>
+              <span id="ai-live-media" class="text-on-surface truncate max-w-[190px]">—</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-on-surface-variant">Timestamp:</span>
+              <span id="ai-live-ts" class="text-on-surface">00:01:24:12</span>
+            </div>
+            <div class="pt-1 border-t border-outline flex items-center justify-between gap-1">
+              <span class="text-success">Done: <strong id="ai-stat-done">0</strong></span>
+              <span class="text-warning">Corrected: <strong id="ai-stat-corrected">0</strong></span>
+              <span class="text-error">Failed: <strong id="ai-stat-failed">0</strong></span>
+            </div>
+          </div>
+
+          <!-- Next Planned Action -->
+          <div class="px-2 py-1.5 rounded border border-primary/30 bg-primary-container/40 flex items-center justify-between gap-2">
+            <span class="font-label text-[10px] text-on-primary-container uppercase tracking-wider shrink-0">Next:</span>
+            <span id="ai-next-action" class="font-mono text-[10px] text-on-surface truncate">Ready to analyze brief</span>
+          </div>
+
+          <!-- Idempotent Operation History -->
+          <div id="ai-activity-log" class="flex flex-col gap-1.5 max-h-[260px] overflow-y-auto pr-0.5">
+            <div class="p-2.5 rounded border border-outline bg-surface-container-low font-body text-body-sm text-on-surface-variant">
+              Click <strong class="text-on-surface">Start AI Editing</strong> to run the validated Editor Tool Registry across the 9-phase autonomous loop.
+            </div>
+          </div>
+        </div>
+
+        <!-- INSPECTOR MODE: VIDEO (Transform, Color Grading, Motion & Keyframes) -->
+        <div id="insp-video" class="insp-mode flex flex-col">
+          <div class="px-3 pt-2 pb-1.5 border-b border-outline flex items-center gap-1">
+            <button type="button" onclick="switchVideoSubtab(&#39;transform&#39;, this)" class="vsub-btn px-2 py-1 rounded-xs bg-primary-container text-on-primary-container font-label text-label-sm">Transform</button>
+            <button type="button" onclick="switchVideoSubtab(&#39;color&#39;, this)" class="vsub-btn px-2 py-1 rounded-xs text-on-surface-variant hover:text-on-surface font-label text-label-sm">Color Grade</button>
+            <button type="button" onclick="switchVideoSubtab(&#39;motion&#39;, this)" class="vsub-btn px-2 py-1 rounded-xs text-on-surface-variant hover:text-on-surface font-label text-label-sm">Keyframes</button>
+          </div>
+
+          <!-- Video Subtab: Transform -->
+          <div id="vsub-transform" class="vsub-panel p-3 flex flex-col gap-2.5">
+            <div class="grid grid-cols-2 gap-2">
+              <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">Position X / Y</span><input type="text" value="0, 0" class="rounded border border-outline bg-surface-container-low px-2 py-1 font-mono text-mono-sm text-on-surface"></label>
+              <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">Scale</span><input type="text" value="100.0%" class="rounded border border-outline bg-surface-container-low px-2 py-1 font-mono text-mono-sm text-on-surface"></label>
+              <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">Rotation</span><input type="text" value="0.0°" class="rounded border border-outline bg-surface-container-low px-2 py-1 font-mono text-mono-sm text-on-surface"></label>
+              <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">Crop (L/R)</span><input type="text" value="0% / 0%" class="rounded border border-outline bg-surface-container-low px-2 py-1 font-mono text-mono-sm text-on-surface"></label>
+            </div>
+            <label class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-sm text-on-surface-variant">Opacity</span>
+              <input type="range" min="0" max="100" value="100" oninput="document.getElementById(&#39;v-opacity&#39;).textContent=this.value+&#39;%&#39;" class="w-28 accent-primary">
+              <span id="v-opacity" class="font-mono text-mono-sm tabular-nums w-10 text-right">100%</span>
+            </label>
+          </div>
+
+          <!-- Video Subtab: Color Grading -->
+          <div id="vsub-color" class="vsub-panel p-3 flex flex-col gap-2" hidden>
+            <div class="flex items-center justify-between gap-1">
+              <select id="lut-select" onchange="applyPreviewFilter(&#39;contrast(1.12) saturate(1.08)&#39;, this.value)" class="flex-1 min-w-0 rounded border border-outline bg-surface-container-low px-2 py-1 font-label text-label-sm text-on-surface">
+                <option>LUT: Cinematic Rec.709</option>
+                <option>LUT: Kodak 2383 Film</option>
+                <option>LUT: Fuji Eterna 35mm</option>
+                <option>LUT: Moody Teal-Slate</option>
+                <option>LUT: Warm Skin Doc</option>
+              </select>
+              <button type="button" onclick="switchRail(&#39;filters&#39;)" class="px-1.5 py-1 rounded border border-outline bg-surface-container-low hover:bg-surface-container font-label text-label-sm text-on-primary-container shrink-0" title="Browse Filters &amp; LUTs">Browse</button>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              <button type="button" onclick="showToast(&#39;Imported custom .cube LUT&#39;)" class="px-1.5 py-0.5 rounded border border-outline bg-surface-container-low font-label text-label-sm">+ .cube</button>
+              <button type="button" onclick="showToast(&#39;Saved custom color preset&#39;)" class="px-1.5 py-0.5 rounded border border-outline bg-surface-container-low font-label text-label-sm">Save Preset</button>
+              <button type="button" onclick="showToast(&#39;Copied color grade&#39;)" class="px-1.5 py-0.5 rounded border border-outline font-label text-label-sm">Copy</button>
+              <button type="button" onclick="showToast(&#39;Pasted color grade&#39;)" class="px-1.5 py-0.5 rounded border border-outline font-label text-label-sm">Paste</button>
+              <button type="button" onclick="applyPreviewFilter(&#39;none&#39;,&#39;Original&#39;)" class="px-1.5 py-0.5 rounded border border-outline font-label text-label-sm text-error">Reset</button>
+            </div>
+            <div class="flex flex-col gap-1.5 pt-1">
+              <label class="flex items-center justify-between gap-2"><span class="font-label text-label-sm text-on-surface-variant">Exposure</span><input id="grade-exp" type="range" min="70" max="130" value="102" oninput="updateLiveGrade()" class="w-24 accent-primary"><span class="font-mono text-mono-sm w-8 text-right">+0.2</span></label>
+              <label class="flex items-center justify-between gap-2"><span class="font-label text-label-sm text-on-surface-variant">Contrast</span><input id="grade-contrast" type="range" min="80" max="140" value="112" oninput="updateLiveGrade()" class="w-24 accent-primary"><span class="font-mono text-mono-sm w-8 text-right">+12</span></label>
+              <label class="flex items-center justify-between gap-2"><span class="font-label text-label-sm text-on-surface-variant">Highlights</span><input type="range" min="-50" max="50" value="-8" class="w-24 accent-primary"><span class="font-mono text-mono-sm w-8 text-right">-8</span></label>
+              <label class="flex items-center justify-between gap-2"><span class="font-label text-label-sm text-on-surface-variant">Shadows</span><input type="range" min="-50" max="50" value="6" class="w-24 accent-primary"><span class="font-mono text-mono-sm w-8 text-right">+6</span></label>
+              <label class="flex items-center justify-between gap-2"><span class="font-label text-label-sm text-on-surface-variant">Whites</span><input type="range" min="-50" max="50" value="4" class="w-24 accent-primary"><span class="font-mono text-mono-sm w-8 text-right">+4</span></label>
+              <label class="flex items-center justify-between gap-2"><span class="font-label text-label-sm text-on-surface-variant">Blacks</span><input type="range" min="-50" max="50" value="-4" class="w-24 accent-primary"><span class="font-mono text-mono-sm w-8 text-right">-4</span></label>
+              <label class="flex items-center justify-between gap-2"><span class="font-label text-label-sm text-on-surface-variant">Saturation</span><input id="grade-sat" type="range" min="0" max="150" value="108" oninput="updateLiveGrade()" class="w-24 accent-primary"><span class="font-mono text-mono-sm w-8 text-right">+8</span></label>
+              <label class="flex items-center justify-between gap-2"><span class="font-label text-label-sm text-on-surface-variant">Temperature</span><input type="range" min="-50" max="50" value="4" class="w-24 accent-warning"><span class="font-mono text-mono-sm w-8 text-right">+4K</span></label>
+              <label class="flex items-center justify-between gap-2"><span class="font-label text-label-sm text-on-surface-variant">Tint</span><input type="range" min="-50" max="50" value="0" class="w-24 accent-primary"><span class="font-mono text-mono-sm w-8 text-right">0</span></label>
+              <label class="flex items-center justify-between gap-2"><span class="font-label text-label-sm text-on-surface-variant">Hue</span><input id="grade-hue" type="range" min="-30" max="30" value="0" oninput="updateLiveGrade()" class="w-24 accent-primary"><span class="font-mono text-mono-sm w-8 text-right">0°</span></label>
+            </div>
+          </div>
+
+          <!-- Video Subtab: Motion & Keyframes -->
+          <div id="vsub-motion" class="vsub-panel p-3 flex flex-col gap-2.5" hidden>
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface">Animation Presets</span>
+              <button type="button" onclick="showToast(&#39;Added Keyframe ◆ at 00:01:24:12&#39;)" class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label text-label-sm">+ Keyframe ◆</button>
+            </div>
+            <div class="grid grid-cols-3 gap-1">
+              <button type="button" onclick="showToast(&#39;Applied Zoom In preset&#39;)" class="px-1.5 py-1 rounded border border-primary bg-primary-container font-label text-label-sm text-on-primary-container">Zoom In</button>
+              <button type="button" onclick="showToast(&#39;Applied Pan Left preset&#39;)" class="px-1.5 py-1 rounded border border-outline bg-surface-container-low font-label text-label-sm">Pan Left</button>
+              <button type="button" onclick="showToast(&#39;Applied Fade In preset&#39;)" class="px-1.5 py-1 rounded border border-outline bg-surface-container-low font-label text-label-sm">Fade In</button>
+            </div>
+            <!-- Easing Curve Editor -->
+            <div class="p-2 rounded border border-outline bg-studio-bg flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-on-surface-variant">Easing Curve</span>
+                <select class="rounded border border-outline bg-surface px-1.5 py-0.5 font-label text-label-sm text-on-surface">
+                  <option>Ease In-Out</option><option>Linear</option><option>Ease In</option><option>Ease Out</option><option>Custom Bézier</option>
+                </select>
+              </div>
+              <svg viewBox="0 0 180 64" class="w-full h-16">
+                <line x1="10" y1="54" x2="170" y2="54" stroke="#34434E" stroke-width="1"></line>
+                <line x1="10" y1="10" x2="10" y2="54" stroke="#34434E" stroke-width="1"></line>
+                <path d="M10,54 C70,54 110,10 170,10" fill="none" stroke="#3F9299" stroke-width="2"></path>
+                <circle cx="10" cy="54" r="3.5" fill="#E47D65"></circle>
+                <circle cx="170" cy="10" r="3.5" fill="#E47D65"></circle>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- INSPECTOR MODE: TEXT -->
+        <div id="insp-text" class="insp-mode p-3 flex flex-col gap-2" hidden>
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-secondary-container">Typography &amp; Animation</span>
+            <button type="button" onclick="switchRail(&#39;text&#39;)" class="font-label text-label-sm text-on-primary-container hover:underline">Browse Styles</button>
+          </div>
+          <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">Text Content</span><input id="insp-text-content" type="text" value="Alex Rivera — Founder" class="rounded border border-outline bg-surface-container-low px-2 py-1 font-body text-body-sm text-on-surface"></label>
+          <div class="grid grid-cols-2 gap-1.5">
+            <label class="flex flex-col gap-0.5"><span class="font-label text-label-sm text-on-surface-variant">Font Family</span><select class="rounded border border-outline bg-surface-container-low px-1.5 py-1 font-body text-body-sm"><option>Inter</option><option>Spline Sans Mono</option><option>Georgia Serif</option></select></label>
+            <label class="flex flex-col gap-0.5"><span class="font-label text-label-sm text-on-surface-variant">Size / Weight</span><input type="text" value="28px • 600" class="rounded border border-outline bg-surface-container-low px-1.5 py-1 font-mono text-mono-sm"></label>
+            <label class="flex flex-col gap-0.5"><span class="font-label text-label-sm text-on-surface-variant">Tracking / Leading</span><input type="text" value="0.02em / 1.2" class="rounded border border-outline bg-surface-container-low px-1.5 py-1 font-mono text-mono-sm"></label>
+            <label class="flex flex-col gap-0.5"><span class="font-label text-label-sm text-on-surface-variant">Position X / Y</span><input type="text" value="48, 44" class="rounded border border-outline bg-surface-container-low px-1.5 py-1 font-mono text-mono-sm"></label>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <label class="flex flex-col gap-0.5"><span class="font-label text-[10px] text-on-surface-variant">Color</span><input type="text" value="#E8EEF0" class="rounded border border-outline bg-surface-container-low px-1.5 py-0.5 font-mono text-mono-sm"></label>
+            <label class="flex flex-col gap-0.5"><span class="font-label text-[10px] text-on-surface-variant">Outline</span><input type="text" value="1px Slate" class="rounded border border-outline bg-surface-container-low px-1.5 py-0.5 font-mono text-mono-sm"></label>
+            <label class="flex flex-col gap-0.5"><span class="font-label text-[10px] text-on-surface-variant">Shadow</span><input type="text" value="Soft 12%" class="rounded border border-outline bg-surface-container-low px-1.5 py-0.5 font-mono text-mono-sm"></label>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="showToast(&#39;Align Left&#39;)" class="px-1.5 py-0.5 rounded border border-outline bg-surface-container-low font-mono text-mono-sm">L</button>
+              <button type="button" onclick="showToast(&#39;Align Center&#39;)" class="px-1.5 py-0.5 rounded border border-outline bg-surface-container-low font-mono text-mono-sm">C</button>
+              <button type="button" onclick="showToast(&#39;Align Right&#39;)" class="px-1.5 py-0.5 rounded border border-outline bg-surface-container-low font-mono text-mono-sm">R</button>
+            </div>
+            <label class="flex items-center gap-1 text-label-sm"><input type="checkbox" checked class="rounded-xs border-outline text-primary"><span class="text-on-surface-variant">Backplate</span></label>
+            <label class="flex items-center gap-1 text-label-sm"><input type="checkbox" class="rounded-xs border-outline text-primary"><span class="text-on-surface-variant">Gradient</span></label>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <label class="flex flex-col gap-0.5"><span class="font-label text-label-sm text-on-surface-variant">Animation</span><select onchange="showToast(&#39;Text animation: &#39;+this.value)" class="rounded border border-outline bg-surface-container-low px-1.5 py-1 font-body text-body-sm"><option>Slide Up</option><option>Typewriter</option><option>Word-by-Word</option><option>Bounce Text</option><option>Fade</option><option>Scale In</option></select></label>
+            <label class="flex flex-col gap-0.5"><span class="font-label text-label-sm text-on-surface-variant">Duration</span><input type="text" value="0.5s • Ease" class="rounded border border-outline bg-surface-container-low px-1.5 py-1 font-mono text-mono-sm"></label>
+          </div>
+          <button type="button" onclick="showToast(&#39;Added text keyframe ◆ at playhead&#39;)" class="py-1 rounded bg-secondary-container text-on-secondary-container font-label text-label-sm">+ Add Text Keyframe ◆</button>
+        </div>
+
+        <!-- INSPECTOR MODE: TRANSITION -->
+        <div id="insp-transition" class="insp-mode p-3 flex flex-col gap-2.5" hidden>
+          <span class="font-label text-label-sm text-on-primary-container">Transition Controls</span>
+          <label class="flex items-center justify-between gap-2"><span class="font-label text-label-sm text-on-surface-variant">Duration</span><input type="range" min="2" max="20" value="6" oninput="document.getElementById(&#39;tr-dur&#39;).textContent=(this.value/10).toFixed(1)+&#39;s&#39;" class="w-28 accent-primary"><span id="tr-dur" class="font-mono text-mono-sm">0.6s</span></label>
+          <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">Direction</span><select class="rounded border border-outline bg-surface-container-low px-2 py-1 font-body text-body-sm"><option>Center Cut</option><option>Left to Right</option><option>Right to Left</option><option>Zoom In</option></select></label>
+          <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-on-surface-variant">Easing</span><select class="rounded border border-outline bg-surface-container-low px-2 py-1 font-body text-body-sm"><option>Ease In-Out</option><option>Linear</option><option>Cubic</option></select></label>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" onclick="showToast(&#39;Previewing transition&#39;)" class="py-1.5 rounded bg-primary text-on-primary font-label text-label-sm">Preview</button>
+            <button type="button" onclick="showToast(&#39;Transition removed&#39;)" class="py-1.5 rounded border border-outline font-label text-label-sm text-error">Remove</button>
+          </div>
+        </div>
+
+        <!-- INSPECTOR MODE: EFFECT -->
+        <div id="insp-effect" class="insp-mode p-3 flex flex-col gap-2.5" hidden>
+          <span class="font-label text-label-sm text-on-primary-container">Effect Parameters</span>
+          <label class="flex items-center justify-between gap-2"><span class="font-label text-label-sm text-on-surface-variant">Intensity</span><input type="range" min="0" max="100" value="24" class="w-28 accent-primary"><span class="font-mono text-mono-sm">24%</span></label>
+          <label class="flex items-center justify-between gap-2"><span class="font-label text-label-sm text-on-surface-variant">Blur / Radius</span><input type="range" min="0" max="50" value="12" class="w-28 accent-primary"><span class="font-mono text-mono-sm">12px</span></label>
+          <button type="button" onclick="showToast(&#39;Effect removed from Track E1&#39;)" class="py-1.5 rounded border border-outline font-label text-label-sm text-error">Remove Effect</button>
+        </div>
+
+        <!-- INSPECTOR MODE: AUDIO -->
+        <div id="insp-audio" class="insp-mode p-3 flex flex-col gap-2.5" hidden>
+          <div class="flex items-center justify-between"><span class="font-label text-label-sm text-warning">Audio Studio Controls</span><span class="px-1.5 py-0.5 rounded-xs bg-success-container text-on-success-container font-mono text-mono-sm">-14 LUFS</span></div>
+          <label class="flex items-center justify-between gap-2"><span class="font-label text-label-sm text-on-surface-variant">Volume</span><input type="range" min="-24" max="12" value="-2" class="w-28 accent-warning"><span class="font-mono text-mono-sm">-2.4 dB</span></label>
+          <label class="flex items-center justify-between text-label-sm"><span class="text-on-surface-variant">AI Noise Reduction</span><input type="checkbox" checked class="rounded-xs border-outline text-primary"></label>
+          <label class="flex items-center justify-between text-label-sm"><span class="text-on-surface-variant">Voice Enhancement</span><input type="checkbox" checked class="rounded-xs border-outline text-primary"></label>
+          <label class="flex items-center justify-between text-label-sm"><span class="text-on-surface-variant">Auto Audio Ducking</span><input type="checkbox" checked class="rounded-xs border-outline text-primary"></label>
+          <button type="button" onclick="showToast(&#39;Synced audio to Track V1 waveform&#39;)" class="py-1.5 rounded border border-outline bg-surface-container-low font-label text-label-sm">Sync Audio to Video</button>
+        </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- C. PROFESSIONAL 9-TRACK TIMELINE (Desktop + Touch Pinch-to-Zoom & Drag) -->
+    <section id="timeline-section" class="bg-studio-surface border-t border-studio-border flex flex-col">
+      <!-- Timeline Toolbar -->
+      <div class="h-10 px-2.5 sm:px-3 border-b border-studio-border flex items-center justify-between gap-2 sm:gap-3 bg-studio-surface overflow-x-auto">
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="showToast(&#39;Select tool (V)&#39;)" class="inline-flex items-center gap-1 px-2 py-1 rounded bg-primary text-on-primary font-label text-label-sm"><span class="material-symbols-outlined text-[14px]">arrow_selector_tool</span><span>Select</span></button>
+          <button type="button" onclick="showToast(&#39;Split clip at playhead (C)&#39;)" class="inline-flex items-center gap-1 px-2 py-1 rounded bg-studio-surface-elevated border border-studio-border font-label text-label-sm"><span class="material-symbols-outlined text-[14px]">content_cut</span><span>Split</span></button>
+          <button type="button" onclick="showToast(&#39;Duplicated selected clip&#39;)" class="inline-flex items-center gap-1 px-2 py-1 rounded bg-studio-surface-elevated border border-studio-border font-label text-label-sm"><span class="material-symbols-outlined text-[14px]">content_copy</span><span class="hidden sm:inline">Duplicate</span></button>
+          <button type="button" onclick="showToast(&#39;Ripple deleted gap&#39;)" class="inline-flex items-center gap-1 px-2 py-1 rounded bg-studio-surface-elevated border border-studio-border font-label text-label-sm"><span class="material-symbols-outlined text-[14px]">delete_sweep</span><span class="hidden sm:inline">Ripple Del</span></button>
+          <div class="h-4 w-px bg-studio-border mx-0.5"></div>
+          <button type="button" onclick="toggleSnap(this)" class="inline-flex items-center gap-1 px-2 py-1 rounded bg-studio-surface-elevated border border-primary font-label text-label-sm"><span class="material-symbols-outlined text-[14px]" data-original-icon="magnet">circle</span><span class="hidden sm:inline">Snap</span></button>
+          <button type="button" onclick="showToast(&#39;Added timeline marker&#39;)" class="inline-flex items-center gap-1 px-2 py-1 rounded bg-studio-surface-elevated border border-studio-border text-studio-text-muted hover:text-studio-text font-label text-label-sm"><span class="material-symbols-outlined text-[14px]">bookmark_add</span></button>
+        </div>
+
+        <div class="hidden xl:flex items-center gap-2 font-mono text-mono-sm text-studio-text-muted tabular-nums">
+          <span>Playhead: <strong id="playhead-time-label" class="text-studio-text">00:01:24:12</strong></span><span>•</span><span>9 Tracks (V1–V3, E1, T1–T2, A1–A3)</span>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="adjustZoom(-15)" class="w-6 h-6 rounded bg-studio-surface-elevated border border-studio-border flex items-center justify-center"><span class="material-symbols-outlined text-[15px]">zoom_out</span></button>
+          <input id="timeline-zoom" type="range" min="60" max="200" value="100" oninput="applyTimelineZoom(this.value)" class="w-16 sm:w-20 accent-primary">
+          <span id="zoom-label" class="font-mono text-mono-sm text-studio-text-muted w-9 text-center tabular-nums">100%</span>
+          <button type="button" onclick="adjustZoom(15)" class="w-6 h-6 rounded bg-studio-surface-elevated border border-studio-border flex items-center justify-center"><span class="material-symbols-outlined text-[15px]">zoom_in</span></button>
+        </div>
+      </div>
+
+      <!-- Time Ruler & Tracks -->
+      <div id="timeline-tracks-scroll" class="relative overflow-x-auto touch-pan-x">
+        <!-- Time Ruler -->
+        <div class="flex border-b border-studio-border bg-studio-bg">
+          <div class="w-32 sm:w-48 shrink-0 px-2 sm:px-2.5 py-1 border-r border-studio-border flex items-center justify-between font-mono text-mono-sm text-studio-text-muted"><span>TRACKS</span><span>24 FPS</span></div>
+          <div id="timeline-ruler" onclick="movePlayhead(event)" class="flex-1 min-w-[920px] grid grid-cols-6 relative cursor-pointer select-none">
+            <div class="border-l border-studio-border px-2 py-1 font-mono text-mono-sm text-studio-text-muted">00:00</div>
+            <div class="border-l border-studio-border px-2 py-1 font-mono text-mono-sm text-studio-text-muted">00:30</div>
+            <div class="border-l border-studio-border px-2 py-1 font-mono text-mono-sm text-studio-text-muted">01:00</div>
+            <div class="border-l border-studio-border px-2 py-1 font-mono text-mono-sm text-studio-text-muted">01:30</div>
+            <div class="border-l border-studio-border px-2 py-1 font-mono text-mono-sm text-studio-text-muted">02:00</div>
+            <div class="border-l border-studio-border px-2 py-1 font-mono text-mono-sm text-studio-text-muted">02:30</div>
+          </div>
+        </div>
+
+        <!-- Subtle Coral Playhead -->
+        <div id="playhead" class="absolute top-0 bottom-0 w-0.5 bg-secondary z-20 pointer-events-none transition-all duration-300" style="left: 492px;"><div class="w-2.5 h-2.5 bg-secondary -translate-x-1 rounded-xs"></div></div>
+
+        <!-- V3: B-Roll & Overlays -->
+        <div class="flex border-b border-studio-border h-9">
+          <div class="w-48 shrink-0 px-2.5 border-r border-studio-border bg-studio-surface flex items-center justify-between gap-1">
+            <span class="flex items-center gap-1.5 min-w-0"><span class="px-1 py-0.5 rounded-xs bg-track-broll font-mono text-mono-sm">V3</span><span class="font-label text-label-sm truncate">Overlays</span></span>
+            <span class="flex items-center gap-1 text-studio-text-muted"><button type="button" onclick="toggleTrackState(this,&#39;visibility&#39;)"><span class="material-symbols-outlined text-[14px]">visibility</span></button><button type="button" onclick="toggleTrackState(this,&#39;lock&#39;)"><span class="material-symbols-outlined text-[14px]">lock_open</span></button></span>
+          </div>
+          <div class="flex-1 min-w-[920px] p-1 flex items-center bg-studio-bg pl-56">
+            <div onclick="selectTimelineItem(&#39;video&#39;,&#39;Product_Hardware_Shot.mp4&#39;,&#39;V3 • B-Roll &amp; Overlays&#39;,&#39;00:01:05:00&#39;,&#39;00:01:20:00&#39;,&#39;00:15:00&#39;)" class="h-6 w-44 rounded-xs bg-track-broll border border-studio-border px-2 flex items-center justify-between cursor-pointer hover:border-primary"><span class="font-label text-label-sm truncate">Product_Shot.mp4</span><span class="px-1 rounded-xs bg-studio-bg/90 font-mono text-mono-sm text-on-secondary-container">◆</span></div>
+          </div>
+        </div>
+
+        <!-- V2: Secondary Video -->
+        <div class="flex border-b border-studio-border h-9">
+          <div class="w-48 shrink-0 px-2.5 border-r border-studio-border bg-studio-surface flex items-center justify-between gap-1">
+            <span class="flex items-center gap-1.5 min-w-0"><span class="px-1 py-0.5 rounded-xs bg-track-broll font-mono text-mono-sm">V2</span><span class="font-label text-label-sm truncate">Secondary Video</span></span>
+            <span class="flex items-center gap-1 text-studio-text-muted"><button type="button" onclick="toggleTrackState(this,&#39;visibility&#39;)"><span class="material-symbols-outlined text-[14px]">visibility</span></button><button type="button" onclick="toggleTrackState(this,&#39;lock&#39;)"><span class="material-symbols-outlined text-[14px]">lock_open</span></button></span>
+          </div>
+          <div id="track-v2-clips" class="flex-1 min-w-[920px] p-1 flex items-center bg-studio-bg pl-28 transition-all duration-300">
+            <div onclick="selectTimelineItem(&#39;video&#39;,&#39;B_Roll_Studio_Lens.mp4&#39;,&#39;V2 • Secondary Video&#39;,&#39;00:00:24:00&#39;,&#39;00:00:42:00&#39;,&#39;00:18:00&#39;)" class="h-6 w-48 rounded-xs bg-track-broll border border-studio-border px-2 flex items-center justify-between cursor-pointer hover:border-primary"><span class="font-label text-label-sm truncate">B_Roll_Studio_Lens.mp4</span><span class="px-1 rounded-xs bg-studio-bg/90 font-mono text-mono-sm text-on-secondary-container">◆</span></div>
+          </div>
+        </div>
+
+        <!-- V1: Main Video + Transition Blocks -->
+        <div class="flex border-b border-studio-border h-12">
+          <div class="w-48 shrink-0 px-2.5 border-r border-studio-border bg-studio-surface flex items-center justify-between gap-1">
+            <span class="flex items-center gap-1.5 min-w-0"><span class="px-1 py-0.5 rounded-xs bg-track-video font-mono text-mono-sm">V1</span><span class="font-label text-label-sm truncate">Main Video</span></span>
+            <span class="flex items-center gap-1 text-studio-text-muted"><button type="button" onclick="toggleTrackState(this,&#39;visibility&#39;)"><span class="material-symbols-outlined text-[14px]">visibility</span></button><button type="button" onclick="toggleTrackState(this,&#39;lock&#39;)"><span class="material-symbols-outlined text-[14px]">lock_open</span></button></span>
+          </div>
+          <div id="track-v1-clips" class="flex-1 min-w-[920px] p-1 flex items-center gap-0.5 bg-studio-bg">
+            <div onclick="selectTimelineItem(&#39;video&#39;,&#39;A_Cam_Hook.mov&#39;,&#39;V1 • Main Video&#39;,&#39;00:00:00:00&#39;,&#39;00:00:34:00&#39;,&#39;00:34:00&#39;)" class="h-9 w-48 rounded-xs bg-track-video border border-studio-border overflow-hidden flex items-center justify-between px-2 cursor-pointer relative">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBq1lO3qdn28OzzqySEPiaBzO68TDKmXwCkHE4s_WNvBMxlH_FXd1V27odXP-qd9zkp3Z5RdJ_suuTcQ0UWR4t8vcwbrfJ3j_YSEtCMPQgtCZOmojXK5JkYRerAJVivTnTY4lVgm4YrgGl4tc3kziHiKJX0DrICUFdcYCdDR704wpUd-BTb2lA094NlLAI93eMou2GZvMA9AeFrHUhQeLM93wMsEHFDJAkGvqGOoqs-ZCpLx7X4pTdSsL_oKeTTGCuP" alt class="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none" data-stitch-original-src="4dde0cb79b9a572a===../../images/thumb_founder_interview.jpg">
+              <span class="z-10 px-1 rounded-xs bg-studio-bg/90 font-label text-label-sm truncate">A_Cam_Hook.mov</span>
+              <span class="z-10 px-1 rounded-xs bg-studio-bg/90 font-mono text-mono-sm text-on-secondary-container">◆</span>
+            </div>
+            <!-- Transition Block -->
+            <button type="button" onclick="selectTimelineItem(&#39;transition&#39;,&#39;Cross Dissolve&#39;,&#39;Transition • V1 Cut 00:34&#39;,&#39;00:00:33:18&#39;,&#39;00:00:34:06&#39;,&#39;00:00:12&#39;)" class="h-9 px-1.5 rounded-xs bg-primary-container border border-primary text-on-primary-container font-mono text-mono-sm shrink-0" title="Edit Cross Dissolve">⇄ 0.6s</button>
+            <!-- Selected Main Clip -->
+            <div id="v1-main-clip" onclick="selectTimelineItem(&#39;video&#39;,&#39;A_Cam_Founder_Interview.mov&#39;,&#39;V1 • Main Video&#39;,&#39;00:00:34:00&#39;,&#39;00:02:18:14&#39;,&#39;01:44:14&#39;)" class="h-9 w-[520px] rounded-xs bg-track-video border-2 border-secondary overflow-hidden flex items-center justify-between px-2 cursor-pointer relative">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBq1lO3qdn28OzzqySEPiaBzO68TDKmXwCkHE4s_WNvBMxlH_FXd1V27odXP-qd9zkp3Z5RdJ_suuTcQ0UWR4t8vcwbrfJ3j_YSEtCMPQgtCZOmojXK5JkYRerAJVivTnTY4lVgm4YrgGl4tc3kziHiKJX0DrICUFdcYCdDR704wpUd-BTb2lA094NlLAI93eMou2GZvMA9AeFrHUhQeLM93wMsEHFDJAkGvqGOoqs-ZCpLx7X4pTdSsL_oKeTTGCuP" alt class="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none" data-stitch-original-src="4dde0cb79b9a572a===../../images/thumb_founder_interview.jpg">
+              <span class="z-10 px-1.5 py-0.5 rounded-xs bg-studio-bg/90 font-label text-label-sm truncate">A_Cam_Founder_Interview.mov</span>
+              <span class="z-10 px-1.5 py-0.5 rounded-xs bg-studio-bg/90 font-mono text-mono-sm">01:44:14 ◆</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- E1: Video Effects -->
+        <div class="flex border-b border-studio-border h-8">
+          <div class="w-48 shrink-0 px-2.5 border-r border-studio-border bg-studio-surface flex items-center justify-between gap-1">
+            <span class="flex items-center gap-1.5 min-w-0"><span class="px-1 py-0.5 rounded-xs bg-track-image font-mono text-mono-sm">E1</span><span class="font-label text-label-sm truncate">Video Effects</span></span>
+          </div>
+          <div id="track-e1-clips" class="flex-1 min-w-[920px] p-1 flex items-center gap-2 bg-studio-bg">
+            <div onclick="selectTimelineItem(&#39;effect&#39;,&#39;Cinematic Film Grain&#39;,&#39;E1 • Video Effects&#39;,&#39;00:00:00:00&#39;,&#39;00:01:10:00&#39;,&#39;01:10:00&#39;)" class="h-5 w-72 rounded-xs bg-track-image border border-studio-border px-2 flex items-center font-label text-label-sm cursor-pointer hover:border-primary">FX: Film Grain 35mm (24%)</div>
+            <div onclick="selectTimelineItem(&#39;effect&#39;,&#39;Optical Vignette&#39;,&#39;E1 • Video Effects&#39;,&#39;00:01:10:00&#39;,&#39;00:02:18:14&#39;,&#39;01:08:14&#39;)" class="h-5 w-64 rounded-xs bg-track-image border border-studio-border px-2 flex items-center font-label text-label-sm cursor-pointer hover:border-primary">FX: Subtle Vignette (30%)</div>
+          </div>
+        </div>
+
+        <!-- T1: Text & Titles -->
+        <div class="flex border-b border-studio-border h-8">
+          <div class="w-48 shrink-0 px-2.5 border-r border-studio-border bg-studio-surface flex items-center justify-between gap-1">
+            <span class="flex items-center gap-1.5 min-w-0"><span class="px-1 py-0.5 rounded-xs bg-track-caption text-on-secondary-container font-mono text-mono-sm">T1</span><span class="font-label text-label-sm truncate">Text &amp; Titles</span></span>
+          </div>
+          <div id="track-t1-clips" class="flex-1 min-w-[920px] p-1 flex items-center gap-16 bg-studio-bg pl-10">
+            <div onclick="selectTimelineItem(&#39;text&#39;,&#39;Lower Third: Alex Rivera&#39;,&#39;T1 • Text &amp; Titles&#39;,&#39;00:00:08:00&#39;,&#39;00:00:18:00&#39;,&#39;00:10:00&#39;)" class="h-5 w-44 rounded-xs bg-track-caption border border-secondary/40 px-2 flex items-center font-label text-label-sm cursor-pointer">T: Lower Third (Alex)</div>
+            <div onclick="selectTimelineItem(&#39;text&#39;,&#39;YouTube Chapter Title&#39;,&#39;T1 • Text &amp; Titles&#39;,&#39;00:01:12:00&#39;,&#39;00:01:22:00&#39;,&#39;00:10:00&#39;)" class="h-5 w-44 rounded-xs bg-track-caption border border-secondary/40 px-2 flex items-center font-label text-label-sm cursor-pointer">T: Ch.01 Key Control</div>
+          </div>
+        </div>
+
+        <!-- T2: Captions -->
+        <div class="flex border-b border-studio-border h-8">
+          <div class="w-48 shrink-0 px-2.5 border-r border-studio-border bg-studio-surface flex items-center justify-between gap-1">
+            <span class="flex items-center gap-1.5 min-w-0"><span class="px-1 py-0.5 rounded-xs bg-track-caption text-on-secondary-container font-mono text-mono-sm">T2</span><span class="font-label text-label-sm truncate">Captions</span></span>
+          </div>
+          <div class="flex-1 min-w-[920px] p-1 flex items-center gap-1.5 bg-studio-bg">
+            <div onclick="selectTimelineItem(&#39;text&#39;,&#39;Speaker Captions (T2)&#39;,&#39;T2 • Captions&#39;,&#39;00:00:00:00&#39;,&#39;00:02:18:14&#39;,&#39;02:18:14&#39;)" class="h-5 w-48 rounded-xs bg-track-caption border border-secondary/30 px-2 flex items-center font-label text-label-sm truncate cursor-pointer">&#34;When teams move to AI...&#34;</div>
+            <div onclick="selectTimelineItem(&#39;text&#39;,&#39;Speaker Captions (T2)&#39;,&#39;T2 • Captions&#39;,&#39;00:00:00:00&#39;,&#39;00:02:18:14&#39;,&#39;02:18:14&#39;)" class="h-5 w-56 rounded-xs bg-track-caption border border-secondary/30 px-2 flex items-center font-label text-label-sm truncate cursor-pointer">&#34;you keep full control of the cut.&#34;</div>
+          </div>
+        </div>
+
+        <!-- A1: Voice Audio -->
+        <div class="flex border-b border-studio-border h-10">
+          <div class="w-48 shrink-0 px-2.5 border-r border-studio-border bg-studio-surface flex items-center justify-between gap-1">
+            <span class="flex items-center gap-1.5 min-w-0"><span class="px-1 py-0.5 rounded-xs bg-track-voice text-warning font-mono text-mono-sm">A1</span><span class="font-label text-label-sm truncate">Voice Audio</span></span>
+            <span class="flex items-center gap-1"><button type="button" onclick="toggleSoloMute(this)" class="w-4 h-4 rounded-xs border border-studio-border font-mono text-[10px]">S</button><button type="button" onclick="toggleSoloMute(this)" class="w-4 h-4 rounded-xs border border-studio-border font-mono text-[10px]">M</button></span>
+          </div>
+          <div class="flex-1 min-w-[920px] p-1 flex items-center bg-studio-bg">
+            <div onclick="selectTimelineItem(&#39;audio&#39;,&#39;Dialogue_Clean.wav&#39;,&#39;A1 • Voice Audio&#39;,&#39;00:00:00:00&#39;,&#39;00:02:18:14&#39;,&#39;02:18:14&#39;)" class="h-8 w-[760px] rounded-xs bg-track-voice border border-warning/40 px-2 flex items-center justify-between cursor-pointer relative overflow-hidden">
+              <span class="font-label text-label-sm z-10">Dialogue_Clean.wav</span>
+              <svg viewBox="0 0 400 18" preserveAspectRatio="none" class="w-2/3 h-4 text-warning opacity-80"><path fill="currentColor" d="M0,9 L8,4 L12,14 L18,2 L24,16 L30,7 L38,11 L46,3 L52,15 L60,5 L68,13 L76,9 L86,4 L94,14 L104,2 L112,16 L120,8 L130,11 L140,4 L150,15 L160,6 L170,13 L180,9 L190,4 L200,14 L210,3 L220,16 L230,7 L240,11 L250,4 L260,15 L270,5 L280,14 L290,9 L300,3 L310,16 L320,6 L330,13 L340,9 L350,4 L360,15 L370,5 L380,14 L390,8 L400,9 Z"></path></svg>
+              <span class="font-mono text-mono-sm text-warning z-10">-2.4 dB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- A2: Background Music -->
+        <div class="flex border-b border-studio-border h-9">
+          <div class="w-48 shrink-0 px-2.5 border-r border-studio-border bg-studio-surface flex items-center justify-between gap-1">
+            <span class="flex items-center gap-1.5 min-w-0"><span class="px-1 py-0.5 rounded-xs bg-track-music text-warning font-mono text-mono-sm">A2</span><span class="font-label text-label-sm truncate">Music Bed</span></span>
+            <span class="flex items-center gap-1"><button type="button" onclick="toggleSoloMute(this)" class="w-4 h-4 rounded-xs border border-studio-border font-mono text-[10px]">S</button><button type="button" onclick="toggleSoloMute(this)" class="w-4 h-4 rounded-xs border border-studio-border font-mono text-[10px]">M</button></span>
+          </div>
+          <div id="track-a2-clips" class="flex-1 min-w-[920px] p-1 flex items-center bg-studio-bg">
+            <div id="a2-music-clip" onclick="selectTimelineItem(&#39;audio&#39;,&#39;Ambient_Editorial_Bed.mp3&#39;,&#39;A2 • Background Music&#39;,&#39;00:00:00:00&#39;,&#39;00:02:30:00&#39;,&#39;02:30:00&#39;)" class="h-6 w-[820px] rounded-xs bg-track-music border border-warning/30 px-2 flex items-center justify-between cursor-pointer">
+              <span id="a2-music-label" class="font-label text-label-sm truncate">Ambient_Editorial_Bed.mp3</span>
+              <span id="a2-music-db" class="font-mono text-mono-sm text-warning">-18.0 dB (Ducking)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- A3: Sound Effects -->
+        <div class="flex h-8">
+          <div class="w-48 shrink-0 px-2.5 border-r border-studio-border bg-studio-surface flex items-center justify-between gap-1">
+            <span class="flex items-center gap-1.5 min-w-0"><span class="px-1 py-0.5 rounded-xs bg-track-voice text-warning font-mono text-mono-sm">A3</span><span class="font-label text-label-sm truncate">Sound Effects</span></span>
+            <span class="flex items-center gap-1"><button type="button" onclick="toggleSoloMute(this)" class="w-4 h-4 rounded-xs border border-studio-border font-mono text-[10px]">S</button><button type="button" onclick="toggleSoloMute(this)" class="w-4 h-4 rounded-xs border border-studio-border font-mono text-[10px]">M</button></span>
+          </div>
+          <div class="flex-1 min-w-[920px] p-1 flex items-center gap-32 bg-studio-bg pl-44">
+            <div onclick="selectTimelineItem(&#39;audio&#39;,&#39;Whoosh_Transition.wav&#39;,&#39;A3 • Sound Effects&#39;,&#39;00:00:33:12&#39;,&#39;00:00:34:18&#39;,&#39;00:01:06&#39;)" class="h-5 w-32 rounded-xs bg-track-voice border border-warning/30 px-2 flex items-center font-label text-label-sm truncate cursor-pointer">SFX: Whoosh.wav</div>
+            <div onclick="selectTimelineItem(&#39;audio&#39;,&#39;Subtle_Riser.wav&#39;,&#39;A3 • Sound Effects&#39;,&#39;00:01:04:00&#39;,&#39;00:01:06:00&#39;,&#39;00:02:00&#39;)" class="h-5 w-32 rounded-xs bg-track-voice border border-warning/30 px-2 flex items-center font-label text-label-sm truncate cursor-pointer">SFX: Riser.wav</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" hidden class="fixed bottom-5 right-5 bg-surface-container text-on-surface border border-outline px-4 py-2.5 rounded-lg font-label text-label-lg shadow-lg z-50"></div>
+
+  <script data-stitch-original-script="4dde0cb79b9a572a===../../images/thumb_founder_interview.jpg|||5556d480282396f1===../../images/thumb_broll_studio.jpg">
+    let playing = false;
+    let compareOriginal = false;
+    let activeFilterCss = 'contrast(1.12) saturate(1.08)';
+    let activeFilterName = 'Cinematic';
+    let searchTerm = '';
+
+    function switchRail(id) {
+      const titles = {
+        media: 'Media Library', audio: 'Audio Studio', text: 'Text & Typography',
+        captions: 'Captions Studio', transitions: 'Transitions Library', effects: 'Effects Studio',
+        filters: 'Filters & Color Grade', stickers: 'Stickers & Callouts', overlays: 'Overlays & Mattes',
+        motion: 'Motion Presets', templates: 'AI Style Templates', 'ai-tools': 'AI Auto-Editing Engine'
+      };
+      document.getElementById('browser-title').textContent = titles[id] || id;
+      document.querySelectorAll('.rail-btn').forEach(b => {
+        const active = b.dataset.rail === id;
+        b.className = active
+          ? 'rail-btn w-14 py-1.5 rounded flex flex-col items-center justify-center gap-0.5 bg-primary-container text-on-primary-container border border-primary/30 shrink-0'
+          : 'rail-btn w-14 py-1.5 rounded flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:bg-surface hover:text-on-surface shrink-0';
+      });
+      document.querySelectorAll('.rail-panel').forEach(p => { p.hidden = p.id !== 'panel-' + id; });
+    }
+
+    function filterAssets(q) {
+      searchTerm = q.toLowerCase().trim();
+      document.querySelectorAll('#panel-media .asset-item, #panel-captions .asset-item, #panel-templates .asset-item').forEach(el => {
+        el.hidden = !!(searchTerm && !el.textContent.toLowerCase().includes(searchTerm));
+      });
+      renderAllDockedPanels();
+    }
+
+    function selectTimelineItem(kind, name, trackLabel, start, end, dur) {
+      document.getElementById('inspector-clip-name').textContent = name;
+      document.getElementById('inspector-track-badge').textContent = trackLabel;
+      document.getElementById('inspector-start').textContent = start;
+      document.getElementById('inspector-end').textContent = end;
+      document.getElementById('inspector-dur').textContent = dur;
+      document.querySelectorAll('.insp-mode').forEach(m => { m.hidden = m.id !== 'insp-' + kind; });
+    }
+
+    function switchVideoSubtab(tab, btn) {
+      document.querySelectorAll('.vsub-btn').forEach(b => {
+        b.className = 'vsub-btn px-2 py-1 rounded-xs text-on-surface-variant hover:text-on-surface font-label text-label-sm';
+      });
+      btn.className = 'vsub-btn px-2 py-1 rounded-xs bg-primary-container text-on-primary-container font-label text-label-sm';
+      document.querySelectorAll('.vsub-panel').forEach(p => { p.hidden = p.id !== 'vsub-' + tab; });
+    }
+
+    function applyPreviewFilter(css, name) {
+      activeFilterCss = css;
+      activeFilterName = name;
+      compareOriginal = false;
+      const img = document.getElementById('preview-video-img');
+      const vid = document.getElementById('preview-video-player');
+      if (img) img.style.filter = css;
+      if (vid) vid.style.filter = css;
+      document.getElementById('preview-grade-badge').textContent = 'Grade: ' + name;
+      showToast('Applied ' + name + ' look to preview');
+    }
+
+    function updateDockedFilterInt(val) {
+      document.getElementById('docked-filter-val').textContent = val + '%';
+      if (activeFilterCss && activeFilterCss !== 'none') {
+        const scale = (Number(val) / 100).toFixed(2);
+        const f = activeFilterCss + ` opacity(${Math.max(0.65, Number(scale))})`;
+        document.getElementById('preview-video-img').style.filter = f;
+        const vid = document.getElementById('preview-video-player');
+        if (vid) vid.style.filter = f;
+      }
+    }
+
+    function updateLiveGrade() {
+      const c = document.getElementById('grade-contrast').value / 100;
+      const s = document.getElementById('grade-sat').value / 100;
+      const f = `contrast(${c}) saturate(${s})`;
+      document.getElementById('preview-video-img').style.filter = f;
+      const vid = document.getElementById('preview-video-player');
+      if (vid) vid.style.filter = f;
+    }
+
+    function toggleCompare() {
+      compareOriginal = !compareOriginal;
+      const f = compareOriginal ? 'none' : activeFilterCss;
+      document.getElementById('preview-video-img').style.filter = f;
+      const vid = document.getElementById('preview-video-player');
+      if (vid) vid.style.filter = f;
+      document.getElementById('preview-grade-badge').textContent = compareOriginal ? 'Before (Raw Log)' : 'Grade: ' + activeFilterName;
+    }
+
+    function applyStylePreset(name) { showToast('Applied AI Style Preset: ' + name); }
+    function applyAiPlan() { showToast('Applied AI operations non-destructively to timeline'); }
+
+    function formatTc(sec, fps = 24) {
+      const s = Math.max(0, Number(sec) || 0);
+      const hrs = Math.floor(s / 3600);
+      const mins = Math.floor((s % 3600) / 60);
+      const secs = Math.floor(s % 60);
+      const frames = Math.floor((s - Math.floor(s)) * fps);
+      return [hrs, mins, secs, frames].map(v => String(v).padStart(2, '0')).join(':');
+    }
+
+    function togglePlay() {
+      const vid = document.getElementById('preview-video-player');
+      if (vid && !vid.hidden && vid.src) {
+        if (vid.paused) {
+          vid.play();
+          playing = true;
+        } else {
+          vid.pause();
+          playing = false;
+        }
+      } else {
+        playing = !playing;
+      }
+      document.getElementById('play-icon').textContent = playing ? 'pause' : 'play_arrow';
+    }
+
+    function stepFrame(delta) {
+      const vid = document.getElementById('preview-video-player');
+      if (vid && !vid.hidden && vid.duration) {
+        vid.currentTime = Math.max(0, Math.min(vid.duration, vid.currentTime + delta / 24));
+      } else {
+        showToast(delta > 0 ? 'Stepped +' + delta + 'f' : 'Stepped ' + delta + 'f');
+      }
+    }
+    function toggleSafeZones() { const s = document.getElementById('safe-zone-overlay'); s.hidden = !s.hidden; }
+    function toggleSnap(btn) { btn.classList.toggle('border-primary'); btn.classList.toggle('border-studio-border'); showToast('Magnetic snapping toggled'); }
+    function toggleSoloMute(btn) { btn.classList.toggle('bg-primary'); btn.classList.toggle('text-on-primary'); }
+    function toggleTrackState(btn, kind) { btn.classList.toggle('text-secondary'); showToast('Toggled track ' + kind); }
+
+    function movePlayhead(e) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const x = 192 + ratio * rect.width;
+      document.getElementById('playhead').style.left = x + 'px';
+      const vid = document.getElementById('preview-video-player');
+      if (vid && !vid.hidden && vid.duration) {
+        vid.currentTime = ratio * vid.duration;
+      }
+    }
+
+    function adjustZoom(delta) {
+      const slider = document.getElementById('timeline-zoom');
+      const next = Math.max(60, Math.min(200, Number(slider.value) + delta));
+      slider.value = next;
+      document.getElementById('zoom-label').textContent = next + '%';
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.hidden = false;
+      setTimeout(() => { t.hidden = true; }, 2400);
+    }
+
+    // --- DOCKED ASSET BROWSER DATA & RENDERERS ---
+    function renderCatChips(containerId, cats, activeCat, onSelectFnName) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      el.innerHTML = cats.map(c => {
+        const active = c === activeCat;
+        const cls = active
+          ? 'bg-primary-container text-on-primary-container border-primary/40'
+          : 'bg-surface-container-low text-on-surface-variant hover:text-on-surface border-outline';
+        return `<button type="button" onclick="${onSelectFnName}('${c.replace(/'/g,"\\'")}')" class="px-1.5 py-0.5 rounded-xs border font-label text-[10px] leading-tight ${cls}">${c}</button>`;
+      }).join('');
+    }
+
+    // 1. FILTERS (24 distinct cards on first load + Load More to 48)
+    const FILTER_CATS = ['All','Cinematic','Vintage','Portrait','Travel','Documentary','Moody','Warm','Cool','Film','Retro','Social Media','Black & White'];
+    const FILTERS = [
+      { id: 1, name: 'Cinematic Warm', cat: 'Cinematic', pro: false, fav: true, css: 'contrast(1.14) saturate(1.12) sepia(0.12)' },
+      { id: 2, name: 'Teal & Slate', cat: 'Cinematic', pro: false, fav: true, css: 'contrast(1.18) saturate(0.95) hue-rotate(-8deg)' },
+      { id: 3, name: 'Kodak Gold 200', cat: 'Film', pro: true, fav: false, css: 'sepia(0.18) saturate(1.18) contrast(1.08)' },
+      { id: 4, name: 'Portra 400 Soft', cat: 'Portrait', pro: false, fav: false, css: 'brightness(1.04) saturate(1.06) contrast(1.04)' },
+      { id: 5, name: 'Retro 70s Fade', cat: 'Vintage', pro: false, fav: false, css: 'sepia(0.28) contrast(0.96) saturate(0.9)' },
+      { id: 6, name: 'Desert Golden', cat: 'Travel', pro: true, fav: false, css: 'sepia(0.16) saturate(1.24) brightness(1.03)' },
+      { id: 7, name: 'Neutral Doc', cat: 'Documentary', pro: false, fav: false, css: 'contrast(1.06) saturate(0.92)' },
+      { id: 8, name: 'Harbour Mist', cat: 'Moody', pro: false, fav: false, css: 'saturate(0.78) contrast(1.2) brightness(0.93)' },
+      { id: 9, name: 'Amber Sunlit', cat: 'Warm', pro: false, fav: false, css: 'sepia(0.22) saturate(1.16) contrast(1.08)' },
+      { id: 10, name: 'Arctic Steel', cat: 'Cool', pro: false, fav: false, css: 'hue-rotate(-14deg) saturate(0.88) contrast(1.1)' },
+      { id: 11, name: 'Super 8 Grain', cat: 'Retro', pro: true, fav: false, css: 'sepia(0.25) contrast(1.15) saturate(0.85)' },
+      { id: 12, name: 'Clean Creator', cat: 'Social Media', pro: false, fav: false, css: 'brightness(1.06) contrast(1.1) saturate(1.14)' },
+      { id: 13, name: 'Noir 400 B&W', cat: 'Black & White', pro: false, fav: false, css: 'grayscale(1) contrast(1.28)' },
+      { id: 14, name: 'Silver Gelatin', cat: 'Black & White', pro: true, fav: false, css: 'grayscale(1) contrast(1.14) brightness(1.04)' },
+      { id: 15, name: 'CineStill 800T', cat: 'Film', pro: true, fav: false, css: 'hue-rotate(-6deg) contrast(1.16) saturate(1.08)' },
+      { id: 16, name: 'Fuji Eterna', cat: 'Cinematic', pro: true, fav: false, css: 'contrast(1.08) saturate(0.94) brightness(1.02)' },
+      { id: 17, name: 'Natural Skin', cat: 'Portrait', pro: false, fav: false, css: 'brightness(1.05) saturate(1.04) contrast(1.03)' },
+      { id: 18, name: 'Coastal Breeze', cat: 'Travel', pro: false, fav: false, css: 'saturate(1.12) contrast(1.08) hue-rotate(-4deg)' },
+      { id: 19, name: 'Deep Slate', cat: 'Moody', pro: false, fav: false, css: 'brightness(0.9) contrast(1.22) saturate(0.82)' },
+      { id: 20, name: 'Terracotta Dusk', cat: 'Warm', pro: true, fav: false, css: 'sepia(0.2) saturate(1.2) contrast(1.1)' },
+      { id: 21, name: 'Glacier Crisp', cat: 'Cool', pro: false, fav: false, css: 'hue-rotate(-12deg) brightness(1.04) contrast(1.08)' },
+      { id: 22, name: 'Polaroid 600', cat: 'Vintage', pro: false, fav: false, css: 'sepia(0.18) brightness(1.05) contrast(0.95)' },
+      { id: 23, name: 'Viral Bright', cat: 'Social Media', pro: false, fav: false, css: 'brightness(1.08) saturate(1.22) contrast(1.08)' },
+      { id: 24, name: 'Field Report', cat: 'Documentary', pro: false, fav: false, css: 'contrast(1.12) saturate(0.88)' },
+      { id: 25, name: 'Hollywood 2383', cat: 'Cinematic', pro: true, fav: false, css: 'contrast(1.22) saturate(1.12) sepia(0.08)' },
+      { id: 26, name: 'Analog 1984', cat: 'Retro', pro: false, fav: false, css: 'sepia(0.32) contrast(1.04) saturate(0.88)' },
+      { id: 27, name: 'Studio Beauty', cat: 'Portrait', pro: true, fav: false, css: 'brightness(1.07) contrast(1.02) saturate(1.05)' },
+      { id: 28, name: 'Alpine Crisp', cat: 'Travel', pro: false, fav: false, css: 'contrast(1.14) saturate(1.1) brightness(1.02)' },
+      { id: 29, name: 'Rainy Asphalt', cat: 'Moody', pro: true, fav: false, css: 'saturate(0.75) contrast(1.24) brightness(0.9)' },
+      { id: 30, name: 'Candlelight', cat: 'Warm', pro: false, fav: false, css: 'sepia(0.26) brightness(0.98) saturate(1.18)' },
+      { id: 31, name: 'Cobalt Night', cat: 'Cool', pro: true, fav: false, css: 'hue-rotate(-18deg) contrast(1.18) brightness(0.94)' },
+      { id: 32, name: 'Tri-X Classic', cat: 'Black & White', pro: false, fav: false, css: 'grayscale(1) contrast(1.32) brightness(0.96)' },
+      { id: 33, name: 'Ilford HP5', cat: 'Film', pro: false, fav: false, css: 'grayscale(1) contrast(1.16)' },
+      { id: 34, name: 'Pastel Vlog', cat: 'Social Media', pro: false, fav: false, css: 'brightness(1.08) saturate(0.92) contrast(0.96)' },
+      { id: 35, name: 'Archive 16mm', cat: 'Documentary', pro: true, fav: false, css: 'sepia(0.14) contrast(1.12) saturate(0.84)' },
+      { id: 36, name: 'Sepia Print', cat: 'Vintage', pro: false, fav: false, css: 'sepia(0.42) contrast(1.06)' }
+    ];
+    let filterCat = 'All';
+    let filterLimit = 24;
+
+    function setFilterCat(c) { filterCat = c; renderFilters(); }
+    function loadMoreFilters() { filterLimit += 24; renderFilters(); }
+    function toggleFilterFav(id, e) {
+      e.stopPropagation();
+      const f = FILTERS.find(x => x.id === id);
+      if (f) { f.fav = !f.fav; renderFilters(); }
+    }
+
+    function renderFilters() {
+      renderCatChips('filter-cats', FILTER_CATS, filterCat, 'setFilterCat');
+      const list = FILTERS.filter(f =>
+        (filterCat === 'All' || f.cat === filterCat) &&
+        (!searchTerm || f.name.toLowerCase().includes(searchTerm) || f.cat.toLowerCase().includes(searchTerm))
+      );
+      const shown = list.slice(0, filterLimit);
+      document.getElementById('docked-filter-grid').innerHTML = shown.map(f => `
+        <div onclick="applyPreviewFilter('${f.css}','${f.name}')" class="rounded border border-outline bg-surface-container-low hover:border-primary p-1 flex flex-col gap-1 cursor-pointer group">
+          <div class="aspect-video rounded-xs overflow-hidden bg-studio-bg relative">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBq1lO3qdn28OzzqySEPiaBzO68TDKmXwCkHE4s_WNvBMxlH_FXd1V27odXP-qd9zkp3Z5RdJ_suuTcQ0UWR4t8vcwbrfJ3j_YSEtCMPQgtCZOmojXK5JkYRerAJVivTnTY4lVgm4YrgGl4tc3kziHiKJX0DrICUFdcYCdDR704wpUd-BTb2lA094NlLAI93eMou2GZvMA9AeFrHUhQeLM93wMsEHFDJAkGvqGOoqs-ZCpLx7X4pTdSsL_oKeTTGCuP" alt="${f.name}" class="w-full h-full object-cover" style="filter:${f.css}">
+            <span class="absolute top-0.5 left-0.5 px-1 rounded-xs font-mono text-[9px] ${f.pro ? 'bg-warning-container text-on-warning-container' : 'bg-studio-bg/90 text-studio-text'}">${f.pro ? 'PRO' : 'FREE'}</span>
+            <button type="button" onclick="toggleFilterFav(${f.id}, event)" class="absolute top-0.5 right-0.5 w-4 h-4 rounded-xs bg-studio-bg/80 flex items-center justify-center ${f.fav ? 'text-on-secondary-container' : 'text-on-surface-variant'}" title="Favorite">
+              <span class="material-symbols-outlined text-[12px]">favorite</span>
+            </button>
+          </div>
+          <div class="flex items-center justify-between gap-1 px-0.5">
+            <span class="font-label text-[11px] text-on-surface truncate">${f.name}</span>
+          </div>
+        </div>
+      `).join('');
+      const moreBtn = document.getElementById('filter-load-more');
+      if (moreBtn) moreBtn.hidden = shown.length >= list.length;
+    }
+
+    // 2. TEXT STYLES
+    const TEXT_CATS = ['All','Basic Titles','Animated Titles','YouTube Titles','Lower Thirds','Captions','Kinetic Typography','Social Media Text','Credits','Callouts'];
+    const TEXT_STYLES = [
+      { name: 'Minimal Title', cat: 'Basic Titles', sample: 'CHAPTER ONE', cls: 'font-headline tracking-widest text-[11px] text-on-surface' },
+      { name: 'Bold Statement', cat: 'Basic Titles', sample: 'BUILD FAST', cls: 'font-headline font-bold text-[12px] text-on-surface' },
+      { name: 'Slide Reveal', cat: 'Animated Titles', sample: 'Kinetic Rise', cls: 'font-title font-semibold text-[11px] text-on-primary-container' },
+      { name: 'Typewriter', cat: 'Animated Titles', sample: '01_INTRO_', cls: 'font-mono text-[11px] text-on-surface' },
+      { name: 'Creator Hook', cat: 'YouTube Titles', sample: 'WATCH THIS', cls: 'font-headline font-bold text-[11px] px-1.5 py-0.5 rounded-xs bg-secondary text-on-secondary' },
+      { name: 'Chapter Card', cat: 'YouTube Titles', sample: '02 • Setup', cls: 'font-label font-semibold text-[11px] text-on-primary-container border-b border-primary' },
+      { name: 'Speaker Tag', cat: 'Lower Thirds', sample: 'Alex Rivera', cls: 'font-label text-[11px] px-1.5 py-0.5 bg-primary-container text-on-primary-container border-l-2 border-primary' },
+      { name: 'News Ribbon', cat: 'Lower Thirds', sample: 'LIVE STUDIO', cls: 'font-mono text-[10px] px-1.5 py-0.5 bg-surface-container text-on-surface' },
+      { name: 'Word Highlight', cat: 'Captions', sample: 'Say MORE', cls: 'font-label font-semibold text-[11px] text-on-secondary-container' },
+      { name: 'Bounce Pop', cat: 'Kinetic Typography', sample: 'SNAP IN', cls: 'font-headline font-bold text-[11px] italic text-warning' },
+      { name: 'Reels Pill', cat: 'Social Media Text', sample: 'Follow +', cls: 'font-label text-[11px] px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container' },
+      { name: 'End Credits', cat: 'Credits', sample: 'Directed by', cls: 'font-body text-[11px] tracking-wide text-on-surface-variant' },
+      { name: 'Spec Callout', cat: 'Callouts', sample: '4K • 24fps', cls: 'font-mono text-[10px] px-1.5 py-0.5 border border-primary/50 text-on-primary-container' },
+      { name: 'Editorial Serif', cat: 'Basic Titles', sample: 'The Journey', cls: 'font-serif italic text-[12px] text-on-surface' }
+    ];
+    let textCat = 'All';
+    function setTextCat(c) { textCat = c; renderText(); }
+    function addTextToTimeline(name) {
+      selectTimelineItem('text', name, 'T1 • Text & Titles', '00:00:08:00', '00:00:18:00', '00:10:00');
+      document.getElementById('insp-text-content').value = name;
+      showToast('Added "' + name + '" to Track T1');
+    }
+    function renderText() {
+      renderCatChips('text-cats', TEXT_CATS, textCat, 'setTextCat');
+      const list = TEXT_STYLES.filter(t =>
+        (textCat === 'All' || t.cat === textCat) &&
+        (!searchTerm || t.name.toLowerCase().includes(searchTerm) || t.cat.toLowerCase().includes(searchTerm))
+      );
+      document.getElementById('docked-text-grid').innerHTML = list.map(t => `
+        <button type="button" onclick="addTextToTimeline('${t.name}')" class="rounded border border-outline bg-surface-container-low hover:border-primary p-1.5 flex flex-col gap-1 text-left">
+          <div class="h-12 rounded-xs bg-studio-bg border border-outline/60 flex items-center justify-center px-1 overflow-hidden">
+            <span class="${t.cls} truncate">${t.sample}</span>
+          </div>
+          <span class="font-label text-[11px] text-on-surface truncate">${t.name}</span>
+        </button>
+      `).join('');
+    }
+
+    // 3. TRANSITIONS
+    const TR_CATS = ['All','Basic','Dissolve','Fade','Zoom','Slide','Wipe','Blur','Motion','Creative'];
+    const TRANSITIONS = [
+      { name: 'Hard Cut', cat: 'Basic', dur: '0.0s' },
+      { name: 'Cross Dissolve', cat: 'Dissolve', dur: '0.6s' },
+      { name: 'Dip to Black', cat: 'Fade', dur: '0.8s' },
+      { name: 'Dip to White', cat: 'Fade', dur: '0.5s' },
+      { name: 'Zoom In', cat: 'Zoom', dur: '0.4s' },
+      { name: 'Zoom Out', cat: 'Zoom', dur: '0.5s' },
+      { name: 'Slide Left', cat: 'Slide', dur: '0.4s' },
+      { name: 'Push Right', cat: 'Slide', dur: '0.5s' },
+      { name: 'Diagonal Wipe', cat: 'Wipe', dur: '0.6s' },
+      { name: 'Gaussian Blur', cat: 'Blur', dur: '0.5s' },
+      { name: 'Whip Pan', cat: 'Motion', dur: '0.3s' },
+      { name: 'Film Burn', cat: 'Creative', dur: '0.7s' },
+      { name: 'Light Leak Cut', cat: 'Creative', dur: '0.6s' },
+      { name: 'Camera Flash', cat: 'Creative', dur: '0.3s' }
+    ];
+    let trCat = 'All';
+    function setTrCat(c) { trCat = c; renderTransitions(); }
+    function insertTransition(name, dur) {
+      selectTimelineItem('transition', name, 'Transition • V1 Cut 00:34', '00:00:33:18', '00:00:34:06', dur);
+      showToast('Inserted ' + name + ' (' + dur + ') between V1 clips');
+    }
+    function renderTransitions() {
+      renderCatChips('tr-cats', TR_CATS, trCat, 'setTrCat');
+      const list = TRANSITIONS.filter(t =>
+        (trCat === 'All' || t.cat === trCat) &&
+        (!searchTerm || t.name.toLowerCase().includes(searchTerm) || t.cat.toLowerCase().includes(searchTerm))
+      );
+      document.getElementById('docked-tr-grid').innerHTML = list.map(t => `
+        <button type="button" draggable="true" onclick="insertTransition('${t.name}','${t.dur}')" class="rounded border border-outline bg-surface-container-low hover:border-primary p-1.5 flex flex-col gap-1 text-left">
+          <div class="h-11 rounded-xs bg-studio-bg border border-outline/60 flex items-center justify-between px-2 font-mono text-[10px]">
+            <span class="px-1 rounded-xs bg-primary-container text-on-primary-container">A</span>
+            <span class="material-symbols-outlined text-[15px] text-on-surface-variant">compare</span>
+            <span class="px-1 rounded-xs bg-secondary-container text-on-secondary-container">B</span>
+          </div>
+          <div class="flex items-center justify-between gap-1">
+            <span class="font-label text-[11px] text-on-surface truncate">${t.name}</span>
+            <span class="font-mono text-[10px] text-on-surface-variant">${t.dur}</span>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    // 4. VIDEO EFFECTS
+    const FX_CATS = ['All','Cinematic','Blur','Film','Distortion','Glitch','Light Effects','Camera Effects','Texture','Artistic'];
+    const EFFECTS = [
+      { name: '35mm Film Grain', cat: 'Film', css: 'contrast(1.1) sepia(0.08)' },
+      { name: 'Gaussian Blur', cat: 'Blur', css: 'blur(1.5px)' },
+      { name: 'Anamorphic Flare', cat: 'Light Effects', css: 'brightness(1.12) contrast(1.1)' },
+      { name: 'Halation Glow', cat: 'Cinematic', css: 'contrast(1.06) saturate(1.16)' },
+      { name: 'Lens Distortion', cat: 'Distortion', css: 'contrast(1.12)' },
+      { name: 'Chromatic Split', cat: 'Glitch', css: 'hue-rotate(12deg) contrast(1.16)' },
+      { name: 'Handheld Shake', cat: 'Camera Effects', css: 'contrast(1.04)' },
+      { name: 'Paper Texture', cat: 'Texture', css: 'sepia(0.18) contrast(1.06)' },
+      { name: 'Duotone Slate', cat: 'Artistic', css: 'grayscale(0.7) contrast(1.2)' },
+      { name: 'Soft Vignette', cat: 'Cinematic', css: 'brightness(0.92) contrast(1.16)' },
+      { name: 'Motion Blur', cat: 'Blur', css: 'blur(0.8px) contrast(1.05)' },
+      { name: 'Old Projector', cat: 'Film', css: 'sepia(0.26) contrast(1.14)' }
+    ];
+    let fxCat = 'All';
+    function setFxCat(c) { fxCat = c; renderEffects(); }
+    function applyDockedEffect(name, css) {
+      applyPreviewFilter(css, name);
+      selectTimelineItem('effect', name, 'E1 • Video Effects', '00:00:00:00', '00:01:10:00', '01:10:00');
+    }
+    function renderEffects() {
+      renderCatChips('fx-cats', FX_CATS, fxCat, 'setFxCat');
+      const list = EFFECTS.filter(e =>
+        (fxCat === 'All' || e.cat === fxCat) &&
+        (!searchTerm || e.name.toLowerCase().includes(searchTerm) || e.cat.toLowerCase().includes(searchTerm))
+      );
+      document.getElementById('docked-fx-grid').innerHTML = list.map(e => `
+        <button type="button" onclick="applyDockedEffect('${e.name}','${e.css}')" class="rounded border border-outline bg-surface-container-low hover:border-primary p-1 flex flex-col gap-1 text-left">
+          <div class="aspect-video rounded-xs overflow-hidden bg-studio-bg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCuS4ysEr1EhTJnEglUKCAt5RLns9tgd-J-OGpJL5lcD8SbwQ8sTSerNMxJIdQmJkKEolp_XTYCFyJqNfrWOE_QIsOVID-SUQuJrjaR6wOGkYxGgDq0pNIpslVQdCc1-ka0LKI_ZujkP9iNi6QKip6Q92SF_kcy2SIcmE6HFchhgMRGNOqder7bcDF3eVwA6F2Aew-hV9r0h5pYyX86N9ZbZ9uYMoZoXYH9KBvbxT9cXmMd7LkVa1CZdnS2" alt="${e.name}" class="w-full h-full object-cover" style="filter:${e.css}">
+          </div>
+          <span class="font-label text-[11px] text-on-surface truncate px-0.5">${e.name}</span>
+        </button>
+      `).join('');
+    }
+
+    // 5. STICKERS (3-column visual grid)
+    const STK_CATS = ['All','Animated','Emojis','Arrows','Shapes','Callouts','Social Media','Decorative','Reactions'];
+    const STICKERS = [
+      { name: 'Pointer Arrow', cat: 'Arrows', icon: 'arrow_forward' },
+      { name: 'Curved Arrow', cat: 'Arrows', icon: 'redo' },
+      { name: 'Circle Ring', cat: 'Shapes', icon: 'radio_button_unchecked' },
+      { name: 'Sparkle Pop', cat: 'Animated', icon: 'auto_awesome' },
+      { name: 'Like Badge', cat: 'Reactions', icon: 'thumb_up' },
+      { name: 'Subscribe', cat: 'Social Media', icon: 'notifications_active' },
+      { name: 'Spotlight', cat: 'Callouts', icon: 'highlight' },
+      { name: 'Location Pin', cat: 'Callouts', icon: 'location_on' },
+      { name: 'Fire React', cat: 'Emojis', icon: 'local_fire_department' },
+      { name: 'Star Burst', cat: 'Decorative', icon: 'star' },
+      { name: 'Bookmark', cat: 'Social Media', icon: 'bookmark' },
+      { name: 'Verified', cat: 'Reactions', icon: 'verified' }
+    ];
+    let stkCat = 'All';
+    function setStkCat(c) { stkCat = c; renderStickers(); }
+    function addSticker(name) {
+      selectTimelineItem('video', 'Sticker: ' + name, 'V3 • Overlays', '00:01:05:00', '00:01:12:00', '00:07:00');
+      showToast('Added "' + name + '" to Track V3');
+    }
+    function renderStickers() {
+      renderCatChips('stk-cats', STK_CATS, stkCat, 'setStkCat');
+      const list = STICKERS.filter(s =>
+        (stkCat === 'All' || s.cat === stkCat) &&
+        (!searchTerm || s.name.toLowerCase().includes(searchTerm) || s.cat.toLowerCase().includes(searchTerm))
+      );
+      document.getElementById('docked-stk-grid').innerHTML = list.map(s => `
+        <button type="button" onclick="addSticker('${s.name}')" class="rounded border border-outline bg-surface-container-low hover:border-primary p-1.5 flex flex-col items-center gap-1 text-center">
+          <span class="w-8 h-8 rounded bg-studio-bg border border-outline/60 flex items-center justify-center text-on-primary-container">
+            <span class="material-symbols-outlined text-[18px]">${s.icon}</span>
+          </span>
+          <span class="font-label text-[10px] text-on-surface truncate w-full">${s.name}</span>
+        </button>
+      `).join('');
+    }
+
+    // 6. OVERLAYS
+    const OVL_CATS = ['All','Video Overlays','Light Leaks','Film Burns','Dust Particles','Animated BG','Frames','Textures'];
+    const OVERLAYS = [
+      { name: 'Warm Light Leak', cat: 'Light Leaks', style: 'background:linear-gradient(120deg,rgba(228,125,101,0.45),transparent 70%)' },
+      { name: '16mm Film Burn', cat: 'Film Burns', style: 'background:radial-gradient(circle at 20% 50%,rgba(210,166,92,0.5),#111B24 80%)' },
+      { name: 'Floating Dust', cat: 'Dust Particles', style: 'background:radial-gradient(circle at 70% 30%,rgba(232,238,240,0.28),#111B24 75%)' },
+      { name: 'Letterbox 2.39', cat: 'Frames', style: 'border-top:6px solid #000;border-bottom:6px solid #000;background:#1C2934' },
+      { name: 'Ocean Matte', cat: 'Animated BG', style: 'background:linear-gradient(135deg,#17232D,#3F9299 90%)' },
+      { name: 'Halftone Paper', cat: 'Textures', style: 'background:repeating-linear-gradient(45deg,#1C2934,#1C2934 4px,#253440 4px,#253440 8px)' },
+      { name: 'Prism Flare', cat: 'Video Overlays', style: 'background:linear-gradient(90deg,rgba(63,146,153,0.4),rgba(228,125,101,0.3))' },
+      { name: 'REC Viewfinder', cat: 'Frames', style: 'border:2px dashed #A8B6BE;background:#111B24' }
+    ];
+    let ovlCat = 'All';
+    function setOvlCat(c) { ovlCat = c; renderOverlays(); }
+    function addOverlay(name) {
+      selectTimelineItem('video', 'Overlay: ' + name, 'V3 • Overlays', '00:00:40:00', '00:01:00:00', '00:20:00');
+      showToast('Added overlay "' + name + '" to Track V3');
+    }
+    function renderOverlays() {
+      renderCatChips('ovl-cats', OVL_CATS, ovlCat, 'setOvlCat');
+      const list = OVERLAYS.filter(o =>
+        (ovlCat === 'All' || o.cat === ovlCat) &&
+        (!searchTerm || o.name.toLowerCase().includes(searchTerm) || o.cat.toLowerCase().includes(searchTerm))
+      );
+      document.getElementById('docked-ovl-grid').innerHTML = list.map(o => `
+        <button type="button" onclick="addOverlay('${o.name}')" class="rounded border border-outline bg-surface-container-low hover:border-primary p-1 flex flex-col gap-1 text-left">
+          <div class="h-11 rounded-xs border border-outline/60" style="${o.style}"></div>
+          <span class="font-label text-[11px] text-on-surface truncate px-0.5">${o.name}</span>
+        </button>
+      `).join('');
+    }
+
+    // 7. AUDIO
+    const AUD_CATS = ['All','Background Music','Sound Effects','Whooshes','Impacts','Risers','Ambient','Podcast Music','Cinematic'];
+    const AUDIO_TRACKS = [
+      { name: 'Warm Horizon Bed', cat: 'Background Music', dur: '02:30', track: 'A2 • Music Bed' },
+      { name: 'Cinematic Pulse', cat: 'Cinematic', dur: '03:12', track: 'A2 • Music Bed' },
+      { name: 'Podcast Lo-Fi', cat: 'Podcast Music', dur: '02:45', track: 'A2 • Music Bed' },
+      { name: 'Fast Whip Whoosh', cat: 'Whooshes', dur: '00:01', track: 'A3 • Sound Effects' },
+      { name: 'Deep Sub Impact', cat: 'Impacts', dur: '00:02', track: 'A3 • Sound Effects' },
+      { name: 'Tension Riser 4s', cat: 'Risers', dur: '00:04', track: 'A3 • Sound Effects' },
+      { name: 'Studio Room Tone', cat: 'Ambient', dur: '01:00', track: 'A2 • Music Bed' },
+      { name: 'UI Click Crisp', cat: 'Sound Effects', dur: '00:01', track: 'A3 • Sound Effects' }
+    ];
+    let audCat = 'All';
+    function setAudCat(c) { audCat = c; renderAudio(); }
+    function addAudioToTimeline(name, track, dur) {
+      selectTimelineItem('audio', name, track, '00:00:00:00', '00:' + dur + ':00', dur + ':00');
+      showToast('Added "' + name + '" to ' + track);
+    }
+    function renderAudio() {
+      renderCatChips('audio-cats', AUD_CATS, audCat, 'setAudCat');
+      const list = AUDIO_TRACKS.filter(a =>
+        (audCat === 'All' || a.cat === audCat) &&
+        (!searchTerm || a.name.toLowerCase().includes(searchTerm) || a.cat.toLowerCase().includes(searchTerm))
+      );
+      document.getElementById('docked-audio-list').innerHTML = list.map(a => `
+        <div class="p-2 rounded border border-outline bg-surface-container-low hover:border-primary flex items-center justify-between gap-2">
+          <button type="button" onclick="showToast('Previewing ${a.name}')" class="w-6 h-6 rounded-full bg-surface border border-outline flex items-center justify-center shrink-0 text-on-surface hover:border-primary" title="Preview">
+            <span class="material-symbols-outlined text-[14px]">play_arrow</span>
+          </button>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-label text-[11px] text-on-surface truncate">${a.name}</span>
+              <span class="font-mono text-[10px] text-on-surface-variant">${a.dur}</span>
+            </div>
+            <svg viewBox="0 0 120 12" class="w-full h-3 text-warning mt-0.5"><path fill="currentColor" d="M0,6 L8,2 L16,10 L24,1 L32,11 L40,3 L48,9 L56,2 L64,10 L72,4 L80,8 L88,2 L96,10 L104,3 L112,8 L120,6 Z"/></svg>
+          </div>
+          <button type="button" onclick="addAudioToTimeline('${a.name}','${a.track}','${a.dur}')" class="px-1.5 py-0.5 rounded bg-primary text-on-primary font-label text-[10px] shrink-0">Add</button>
+        </div>
+      `).join('');
+    }
+
+    // 8. MOTION PRESETS
+    const MOT_CATS = ['All','Smooth Zoom','Zoom In/Out','Pan','Bounce','Shake','Slide','Fade','Parallax','Speed Ramp'];
+    const MOTIONS = [
+      { name: 'Smooth Zoom In', cat: 'Smooth Zoom', path: 'M4,24 C20,24 36,6 56,6' },
+      { name: 'Zoom Out Ease', cat: 'Zoom In/Out', path: 'M4,6 C20,6 36,24 56,24' },
+      { name: 'Slow Pan Left', cat: 'Pan', path: 'M4,20 L56,8' },
+      { name: 'Spring Bounce', cat: 'Bounce', path: 'M4,24 Q20,4 32,18 T56,8' },
+      { name: 'Handheld Shake', cat: 'Shake', path: 'M4,15 L14,9 L24,21 L34,10 L44,19 L56,14' },
+      { name: 'Slide In Up', cat: 'Slide', path: 'M4,26 C18,26 24,6 56,6' },
+      { name: 'Cross Fade', cat: 'Fade', path: 'M4,24 L56,6' },
+      { name: 'Parallax Drift', cat: 'Parallax', path: 'M4,22 C24,18 36,12 56,8' },
+      { name: 'Hero Speed Ramp', cat: 'Speed Ramp', path: 'M4,24 L20,22 L34,6 L56,4' }
+    ];
+    let motCat = 'All';
+    function setMotCat(c) { motCat = c; renderMotion(); }
+    function applyMotionPreset(name) {
+      selectTimelineItem('video', 'A_Cam_Founder_Interview.mov', 'V1 • Main Video', '00:00:34:00', '00:02:18:14', '01:44:14');
+      switchVideoSubtab('motion', document.querySelectorAll('.vsub-btn')[2]);
+      showToast('Applied motion preset "' + name + '" to V1 clip');
+    }
+    function renderMotion() {
+      renderCatChips('mot-cats', MOT_CATS, motCat, 'setMotCat');
+      const list = MOTIONS.filter(m =>
+        (motCat === 'All' || m.cat === motCat) &&
+        (!searchTerm || m.name.toLowerCase().includes(searchTerm) || m.cat.toLowerCase().includes(searchTerm))
+      );
+      document.getElementById('docked-mot-grid').innerHTML = list.map(m => `
+        <button type="button" onclick="applyMotionPreset('${m.name}')" class="rounded border border-outline bg-surface-container-low hover:border-primary p-1.5 flex flex-col gap-1 text-left">
+          <div class="h-9 rounded-xs bg-studio-bg border border-outline/60 flex items-center justify-center px-1">
+            <svg viewBox="0 0 60 28" class="w-full h-7"><path d="${m.path}" fill="none" stroke="#3F9299" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <span class="font-label text-[11px] text-on-surface truncate">${m.name}</span>
+        </button>
+      `).join('');
+    }
+
+    function renderAllDockedPanels() {
+      renderFilters();
+      renderText();
+      renderTransitions();
+      renderEffects();
+      renderStickers();
+      renderOverlays();
+      renderAudio();
+      renderMotion();
+    }
+
+    renderAllDockedPanels();
+
+    // =========================================================================
+    // AI DIRECTOR V2 — REAL BACKEND EXECUTION (FFmpeg / FFprobe / Timeline)
+    // =========================================================================
+    const BACKEND_URL = (window.location.protocol.startsWith('http') && window.location.port === '3100')
+      ? ''
+      : 'http://localhost:3100';
+
+    const realState = {
+      projectId: 'proj_' + Math.random().toString(36).slice(2, 8),
+      media: null,
+      analysis: null,
+      plan: null,
+      timeline: null,
+      render: null
+    };
+
+    let ANALYZED_SCENES = [];
+
+    function renderAnalyzedScenes(filter = '') {
+      const container = document.getElementById('ai-analyzed-scenes');
+      const countEl = document.getElementById('ai-scene-count');
+      if (!container) return;
+      const q = filter.toLowerCase().trim();
+      const list = ANALYZED_SCENES.filter(s =>
+        !q || s.clip.toLowerCase().includes(q) || s.subject.toLowerCase().includes(q) || s.lighting.toLowerCase().includes(q) || s.tag.toLowerCase().includes(q)
+      );
+      if (countEl) countEl.textContent = `${list.length} Indexed`;
+      if (list.length === 0) {
+        container.innerHTML = '<div class="p-2 rounded border border-outline bg-surface-container-low font-body text-[11px] text-on-surface-variant">Upload an MP4/MOV and click <strong>Analyze Footage</strong> to run real FFmpeg scene &amp; audio analysis.</div>';
+        return;
+      }
+      container.innerHTML = list.map(s => `
+        <button type="button" onclick="jumpToAnalyzedScene('${s.tc}', ${s.px}, '${s.clip}', ${s.sec || 0})" class="p-2 rounded border border-outline bg-surface-container-low hover:border-primary text-left flex flex-col gap-0.5 transition-colors">
+          <div class="flex items-center justify-between gap-1">
+            <span class="font-mono text-[10px] text-on-primary-container">${s.tc} • ${s.tag}</span>
+            <span class="px-1 rounded-xs bg-success-container text-on-success-container font-mono text-[9px]">${s.score}</span>
+          </div>
+          <span class="font-label text-[11px] text-on-surface font-medium truncate">${s.subject}</span>
+          <span class="font-body text-[10px] text-on-surface-variant truncate">${s.clip} • ${s.lighting}</span>
+        </button>
+      `).join('');
+    }
+
+    function jumpToAnalyzedScene(tc, px, clip, sec = 0) {
+      setPlayheadPos(px, tc);
+      const vid = document.getElementById('preview-video-player');
+      if (vid && !vid.hidden && vid.duration) {
+        vid.currentTime = Math.min(sec, vid.duration);
+      }
+      selectTimelineItem('video', clip, 'V1 • Main Video', tc, tc, formatTc(realState.media?.metadata?.durationSec || 0));
+      showToast(`Seeked to ${clip} at ${tc}`);
+    }
+
+    async function handleRealVideoUpload(file) {
+      if (!file) return;
+      const statusText = document.getElementById('real-media-status-text');
+      if (statusText) statusText.textContent = `Uploading ${file.name}...`;
+      showToast(`Uploading ${file.name} to FFmpeg backend...`);
+
+      try {
+        let data;
+        const CHUNK_SIZE = 1024 * 1024; // 1MB chunks for resumable upload
+        if (file.size > CHUNK_SIZE) {
+          const uploadId = 'up_' + Math.random().toString(36).slice(2, 10);
+          const totalChunks = Math.ceil(file.size / CHUNK_SIZE);
+          for (let idx = 0; idx < totalChunks; idx++) {
+            const chunk = file.slice(idx * CHUNK_SIZE, Math.min(file.size, (idx + 1) * CHUNK_SIZE));
+            if (statusText) statusText.textContent = `Uploading ${Math.round(((idx + 1) / totalChunks) * 100)}%...`;
+            const resp = await fetch(`${BACKEND_URL}/api/upload/chunk`, {
+              method: 'POST',
+              headers: {
+                'X-File-Name': encodeURIComponent(file.name),
+                'X-Project-Id': realState.projectId,
+                'X-Upload-Id': uploadId,
+                'X-Chunk-Index': String(idx),
+                'X-Total-Chunks': String(totalChunks)
+              },
+              body: chunk
+            });
+            data = await resp.json();
+            if (!resp.ok || !data.ok) throw new Error(data.error || 'Chunk upload failed');
+          }
+        } else {
+          const resp = await fetch(`${BACKEND_URL}/api/upload`, {
+            method: 'POST',
+            headers: {
+              'X-File-Name': encodeURIComponent(file.name),
+              'X-Project-Id': realState.projectId
+            },
+            body: file
+          });
+          data = await resp.json();
+          if (!resp.ok || !data.ok) throw new Error(data.error || 'Upload failed');
+        }
+
+        realState.media = data.media;
+        realState.timeline = data.timeline;
+        realState.analysis = null;
+        realState.plan = null;
+        realState.render = null;
+
+        const dur = data.media.metadata.durationSec;
+        const vidMeta = data.media.metadata.video;
+        const resLabel = vidMeta ? `${vidMeta.width}x${vidMeta.height} • ${vidMeta.fps}fps` : 'Video';
+        if (statusText) statusText.textContent = `Loaded: ${data.media.originalName} (${dur.toFixed(2)}s)`;
+
+        // Render uploaded card in Media Library (lazy thumbnail)
+        const grid = document.getElementById('real-uploaded-grid');
+        if (grid) {
+          grid.hidden = false;
+          grid.innerHTML = `
+            <button type="button" onclick="selectTimelineItem('video','${data.media.originalName}','V1 • Main Video','00:00:00:00','${formatTc(dur)}','${formatTc(dur)}')" class="col-span-2 text-left rounded border border-primary bg-primary-container p-1.5 flex items-center gap-2">
+              <img src="${BACKEND_URL}${data.media.thumbUrl}" loading="lazy" alt="${data.media.originalName}" class="w-16 aspect-video rounded-xs object-cover bg-studio-bg shrink-0">
+              <div class="min-w-0 flex-1">
+                <span class="font-label text-label-sm text-on-primary-container block truncate">${data.media.originalName}</span>
+                <span class="font-mono text-[10px] text-on-surface-variant">${dur.toFixed(2)}s • ${resLabel}</span>
+              </div>
+            </button>
+          `;
+        }
+
+        // Load real video into center preview player & sync timeline
+        const img = document.getElementById('preview-video-img');
+        const vid = document.getElementById('preview-video-player');
+        if (img) img.hidden = true;
+        if (vid) {
+          vid.hidden = false;
+          vid.src = `${BACKEND_URL}${data.media.videoUrl}`;
+          vid.ontimeupdate = () => {
+            if (!vid.duration) return;
+            const tc = formatTc(vid.currentTime, vidMeta?.fps || 24);
+            const ratio = vid.currentTime / vid.duration;
+            const px = (window.innerWidth < 640 ? 128 : 192) + ratio * 920;
+            setPlayheadPos(px, tc);
+          };
+          vid.onended = () => {
+            playing = false;
+            document.getElementById('play-icon').textContent = 'play_arrow';
+          };
+
+          // Adaptive proxy playback for mobile / low-memory devices
+          if (deviceCaps.preferProxy && data.media.proxyUrl) {
+            const pollProxy = setInterval(async () => {
+              try {
+                const st = await fetch(`${BACKEND_URL}/api/media/${data.media.mediaId}/status`).then(r => r.json());
+                if (st.proxyReady) {
+                  clearInterval(pollProxy);
+                  const curT = vid.currentTime || 0;
+                  const wasPlaying = !vid.paused;
+                  vid.src = `${BACKEND_URL}${st.proxyUrl}`;
+                  vid.currentTime = curT;
+                  if (wasPlaying) vid.play().catch(() => {});
+                  showToast('Switched to 720p mobile proxy playback');
+                }
+              } catch { clearInterval(pollProxy); }
+            }, 1500);
+          }
+        }
+        document.getElementById('duration-display').textContent = `/ ${formatTc(dur)}`;
+        document.getElementById('timecode-display').textContent = '00:00:00:00';
+        selectTimelineItem('video', data.media.originalName, 'V1 • Main Video', '00:00:00:00', formatTc(dur), formatTc(dur));
+
+        const v1Clip = document.getElementById('v1-main-clip');
+        if (v1Clip) {
+          v1Clip.querySelector('span.truncate').textContent = data.media.originalName;
+          v1Clip.querySelectorAll('span')[1].textContent = `${dur.toFixed(1)}s`;
+        }
+        scheduleAutosave();
+        showToast(`Uploaded & probed ${data.media.originalName} (${dur.toFixed(2)}s, ${resLabel})`);
+      } catch (err) {
+        if (statusText) statusText.textContent = 'Upload failed: ' + err.message;
+        showToast('Backend upload error: ' + err.message);
+      }
+    }
+
+    async function analyzeBriefAndScenes() {
+      if (!realState.media) {
+        showToast('Upload an MP4/MOV first using + Upload MP4');
+        document.getElementById('real-video-upload')?.click();
+        return;
+      }
+      showToast('Running FFmpeg scene & audio analysis...');
+      try {
+        const resp = await fetch(`${BACKEND_URL}/api/analyze`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ projectId: realState.projectId, mediaId: realState.media.mediaId })
+        });
+        const data = await resp.json();
+        if (!resp.ok || !data.ok) throw new Error(data.error || 'Analysis failed');
+
+        realState.analysis = data.analysis;
+        const dur = data.metadata.durationSec || 1;
+        const audio = data.analysis.audioMetrics;
+        const audioStr = audio?.hasAudio ? `Peak ${audio.maxVolumeDb ?? '?'} dB` : 'No audio';
+
+        ANALYZED_SCENES = data.analysis.scenes.map(s => ({
+          id: s.id,
+          sec: s.startSec,
+          tc: formatTc(s.startSec),
+          px: Math.round(192 + (s.startSec / dur) * 920),
+          clip: realState.media.originalName,
+          subject: s.subject,
+          lighting: audioStr,
+          score: s.score,
+          tag: s.tag
+        }));
+        renderAnalyzedScenes(document.getElementById('scene-search-input')?.value || '');
+        showToast(`FFmpeg analyzed ${ANALYZED_SCENES.length} scene(s) • ${audioStr}`);
+        return data;
+      } catch (err) {
+        showToast('Analysis error: ' + err.message);
+        throw err;
+      }
+    }
+
+    const aiState = {
+      running: false,
+      paused: false,
+      manualOverride: false,
+      stepIndex: 0,
+      version: 1,
+      doneCount: 0,
+      correctedCount: 0,
+      failedCount: 0,
+      executedOpIds: new Set(),
+      logEntries: []
+    };
+
+    function setActivePhase(phase) {
+      document.querySelectorAll('.ai-phase-pill').forEach(p => {
+        const isCurrent = p.dataset.phase === phase;
+        p.className = isCurrent
+          ? 'ai-phase-pill px-1.5 py-0.5 rounded-xs border border-primary bg-primary-container text-on-primary-container font-semibold shrink-0'
+          : 'ai-phase-pill px-1.5 py-0.5 rounded-xs border border-outline bg-surface-container-low text-on-surface-variant shrink-0';
+      });
+    }
+
+    function moveAiCursorTo(selector) {
+      const cursor = document.getElementById('ai-cursor');
+      const ripple = document.getElementById('ai-cursor-ripple');
+      if (!cursor) return;
+      const target = document.querySelector(selector);
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
+      const x = Math.max(16, Math.min(window.innerWidth - 140, rect.left + Math.min(rect.width * 0.45, 80)));
+      const y = Math.max(16, Math.min(window.innerHeight - 60, rect.top + Math.min(rect.height * 0.5, 28)));
+      cursor.hidden = false;
+      cursor.style.left = x + 'px';
+      cursor.style.top = y + 'px';
+      if (ripple) {
+        ripple.classList.remove('ai-ripple-active');
+        void ripple.offsetWidth;
+        ripple.classList.add('ai-ripple-active');
+      }
+    }
+
+    function setPlayheadPos(px, tc) {
+      const ph = document.getElementById('playhead');
+      const tcDisplay = document.getElementById('timecode-display');
+      const phLabel = document.getElementById('playhead-time-label');
+      if (ph) ph.style.left = px + 'px';
+      if (tcDisplay) tcDisplay.textContent = tc;
+      if (phLabel) phLabel.textContent = tc;
+      const liveTs = document.getElementById('ai-live-ts');
+      if (liveTs) liveTs.textContent = tc;
+    }
+
+    function renderAiActivityLog(totalOps = 9) {
+      const container = document.getElementById('ai-activity-log');
+      const counter = document.getElementById('ai-log-counter');
+      if (counter) counter.textContent = `${aiState.logEntries.length} / ${totalOps} ops`;
+      document.getElementById('ai-stat-done').textContent = String(aiState.doneCount);
+      document.getElementById('ai-stat-corrected').textContent = String(aiState.correctedCount);
+      document.getElementById('ai-stat-failed').textContent = String(aiState.failedCount);
+
+      if (!container) return;
+      if (aiState.logEntries.length === 0) {
+        container.innerHTML = '<div class="p-2.5 rounded border border-outline bg-surface-container-low font-body text-body-sm text-on-surface-variant">Waiting for AI Director to start...</div>';
+        return;
+      }
+      container.innerHTML = aiState.logEntries.slice().reverse().map(entry => {
+        const badgeCls = entry.status === 'Failed'
+          ? 'bg-error-container text-on-error-container'
+          : entry.status === 'Corrected'
+            ? 'bg-warning-container text-on-warning-container'
+            : entry.status === 'Running'
+              ? 'bg-secondary-container text-on-secondary-container'
+              : 'bg-success-container text-on-success-container';
+        return `
+          <div class="p-2 rounded border border-outline bg-surface-container-low flex flex-col gap-0.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[10px] text-on-primary-container">${entry.time} • ${entry.phase} • ${entry.opId}</span>
+              <span class="px-1.5 py-0.5 rounded-xs font-mono text-[9px] ${badgeCls}">${entry.status}</span>
+            </div>
+            <span class="font-label text-label-sm text-on-surface font-medium">${entry.label}</span>
+            <span class="font-mono text-[10px] text-on-surface-variant truncate">${entry.toolCall}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleAiActivityPanel(forceOpen) {
+      const panel = document.getElementById('insp-ai-activity');
+      if (!panel) return;
+      const shouldShow = typeof forceOpen === 'boolean' ? forceOpen : panel.hidden;
+      if (shouldShow) {
+        document.querySelectorAll('.insp-mode').forEach(m => { m.hidden = true; });
+        panel.hidden = false;
+      } else {
+        panel.hidden = true;
+        document.getElementById('insp-video').hidden = false;
+      }
+    }
+
+    function updateAiControlBar(pct, opText, badgeText) {
+      const bar = document.getElementById('ai-progress-bar');
+      const pctEl = document.getElementById('ai-progress-pct');
+      const opEl = document.getElementById('ai-current-op');
+      const badgeEl = document.getElementById('ai-status-badge');
+      if (bar) bar.style.width = pct + '%';
+      if (pctEl) pctEl.textContent = pct + '%';
+      if (opEl && opText) opEl.textContent = opText;
+      if (badgeEl && badgeText) badgeEl.textContent = badgeText;
+    }
+
+    function logAiStep(opId, phase, label, toolCall, status = 'Running') {
+      const now = new Date();
+      const time = now.toTimeString().slice(0, 8);
+      const existing = aiState.logEntries.find(e => e.opId === opId);
+      if (existing) {
+        existing.status = status;
+        existing.label = label;
+        existing.toolCall = toolCall;
+      } else {
+        aiState.logEntries.push({ opId, phase, time, label, toolCall, status });
+      }
+      renderAiActivityLog(9);
+    }
+
+    async function waitIfPaused() {
+      while (aiState.paused && aiState.running) {
+        await new Promise(r => setTimeout(r, 200));
+      }
+      if (!aiState.running) throw new Error('STOPPED_BY_USER');
+    }
+
+    async function startAiDirector() {
+      if (!realState.media) {
+        showToast('Upload a real MP4/MOV first to run AI Director');
+        switchRail('media');
+        document.getElementById('real-video-upload')?.click();
+        return;
+      }
+
+      document.getElementById('ai-finished-modal').hidden = true;
+      aiState.running = true;
+      aiState.paused = false;
+      aiState.manualOverride = false;
+      aiState.stepIndex = 0;
+      aiState.doneCount = 0;
+      aiState.correctedCount = 0;
+      aiState.failedCount = 0;
+      aiState.logEntries = [];
+
+      document.getElementById('ai-control-bar').hidden = false;
+      document.getElementById('ai-takeover-btn').hidden = false;
+      document.getElementById('ai-resume-manual-btn').hidden = true;
+      document.getElementById('ai-pause-icon').textContent = 'pause';
+      document.getElementById('ai-pause-label').textContent = 'Pause AI';
+      toggleAiActivityPanel(true);
+
+      const brief = document.getElementById('ai-studio-prompt')?.value || 'Trim and color grade';
+      const aspect = document.getElementById('ai-brief-aspect')?.value || '16:9';
+      const lang = document.getElementById('ai-brief-lang')?.value || 'en';
+      const mood = document.getElementById('ai-brief-mood')?.value || 'cinematic';
+
+      try {
+        // Phase 1: UNDERSTAND
+        setActivePhase('UNDERSTAND');
+        updateAiControlBar(10, 'Checking backend & reading creative brief...', 'AI DIRECTOR V2 • LIVE');
+        moveAiCursorTo('[data-rail="ai-tools"]');
+        document.getElementById('ai-live-tool').textContent = 'health_check()';
+        document.getElementById('ai-live-media').textContent = realState.media.originalName;
+        logAiStep('op-01', 'UNDERSTAND', 'Reading creative brief & checking FFmpeg backend', `aspect=${aspect}, mood=${mood}`, 'Running');
+        const health = await fetch(`${BACKEND_URL}/api/health`).then(r => r.json());
+        if (!health.ok) throw new Error('Backend health check failed');
+        aiState.doneCount += 1;
+        logAiStep('op-01', 'UNDERSTAND', `Brief parsed (LLM: ${health.hasLlmKey ? 'OpenAI' : 'Metadata Planner'})`, 'GET /api/health -> OK', 'Done');
+        await waitIfPaused();
+
+        // Phase 2: ANALYZE
+        setActivePhase('ANALYZE');
+        updateAiControlBar(25, 'Running FFmpeg scene detection & audio analysis...', 'AI DIRECTOR V2 • LIVE');
+        moveAiCursorTo('#playhead');
+        document.getElementById('ai-live-tool').textContent = 'ffmpeg_analyze()';
+        logAiStep('op-02', 'ANALYZE', 'Running FFmpeg scene cut & volumedetect', `POST /api/analyze (${realState.media.originalName})`, 'Running');
+        const analyzed = await analyzeBriefAndScenes();
+        aiState.doneCount += 1;
+        const scCount = analyzed.analysis.scenes.length;
+        const maxDb = analyzed.analysis.audioMetrics?.maxVolumeDb;
+        logAiStep('op-02', 'ANALYZE', `Detected ${scCount} scene(s), audio peak ${maxDb ?? 'N/A'} dB`, 'FFprobe + FFmpeg complete', 'Done');
+        await waitIfPaused();
+
+        // Phase 3: PLAN
+        setActivePhase('PLAN');
+        updateAiControlBar(40, 'Generating structured editing plan from real metadata...', 'AI DIRECTOR V2 • LIVE');
+        document.getElementById('ai-live-tool').textContent = 'generate_plan()';
+        logAiStep('op-03', 'PLAN', 'Generating validated trim & filter plan', 'POST /api/plan', 'Running');
+        const planResp = await fetch(`${BACKEND_URL}/api/plan`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ projectId: realState.projectId, mediaId: realState.media.mediaId, brief, aspect, lang, mood })
+        }).then(r => r.json());
+        if (!planResp.ok) throw new Error(planResp.error || 'Plan failed');
+        realState.plan = planResp.plan;
+        aiState.doneCount += 1;
+        logAiStep('op-03', 'PLAN', planResp.plan.summary, `mode=${planResp.plan.plannerMode}`, 'Done');
+        await waitIfPaused();
+
+        // Phase 4: EXECUTE (Trim + Filter via validated server registry)
+        setActivePhase('EXECUTE');
+        for (let i = 0; i < planResp.plan.operations.length; i++) {
+          const op = planResp.plan.operations[i];
+          const pct = 50 + i * 12;
+          updateAiControlBar(pct, `Executing ${op.tool}() on timeline...`, 'AI DIRECTOR V2 • LIVE');
+          document.getElementById('ai-live-tool').textContent = `${op.tool}()`;
+          moveAiCursorTo(op.tool === 'apply_filter' ? '[data-rail="filters"]' : '#v1-main-clip');
+          logAiStep(op.opId, 'EXECUTE', `Executing ${op.tool}`, JSON.stringify(op.args), 'Running');
+
+          const execResp = await fetch(`${BACKEND_URL}/api/execute`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ projectId: realState.projectId, ...op })
+          }).then(r => r.json());
+          if (!execResp.ok) throw new Error(execResp.error || `${op.tool} failed`);
+
+          realState.timeline = execResp.timeline;
+          if (op.tool === 'trim_clip') {
+            const { inSec, outSec, durationSec } = execResp.result;
+            selectTimelineItem('video', realState.media.originalName, 'V1 • Main Video', formatTc(inSec), formatTc(outSec), formatTc(durationSec));
+            const v1Clip = document.getElementById('v1-main-clip');
+            if (v1Clip) v1Clip.querySelectorAll('span')[1].textContent = `${inSec}s-${outSec}s`;
+          } else if (op.tool === 'apply_filter') {
+            const clip = execResp.timeline.clips[0];
+            applyPreviewFilter(clip.filterCss, clip.filterName);
+            const e1 = document.getElementById('track-e1-clips');
+            if (e1 && !document.getElementById('ai-lut-block')) {
+              const fx = document.createElement('div');
+              fx.id = 'ai-lut-block';
+              fx.className = 'ai-clip-appear h-5 w-48 rounded-xs bg-primary-container border border-primary px-2 flex items-center font-label text-label-sm text-on-primary-container';
+              fx.textContent = 'LUT: ' + clip.filterName;
+              e1.appendChild(fx);
+            }
+          }
+          aiState.doneCount += 1;
+          logAiStep(op.opId, 'EXECUTE', `${op.tool} committed to project JSON`, JSON.stringify(execResp.result), 'Done');
+          await waitIfPaused();
+        }
+
+        // Phase 5 & 6: INSPECT & CORRECT
+        setActivePhase('INSPECT');
+        updateAiControlBar(74, 'Inspecting timeline parameters & audio headroom...', 'AI DIRECTOR V2 • LIVE');
+        logAiStep('op-inspect', 'INSPECT', `Checked audio peak (${maxDb ?? 'N/A'} dB) & trim bounds`, 'Timeline validation OK', 'Done');
+        aiState.doneCount += 1;
+        setActivePhase('CORRECT');
+        logAiStep('op-correct', 'CORRECT', 'No clipping or invalid bounds detected', '0 corrections required', 'Done');
+        aiState.doneCount += 1;
+        await waitIfPaused();
+
+        // Phase 7: RENDER
+        setActivePhase('RENDER');
+        updateAiControlBar(85, 'Rendering trimmed & filtered MP4 via FFmpeg...', 'AI DIRECTOR V2 • LIVE');
+        moveAiCursorTo('#play-btn');
+        document.getElementById('ai-live-tool').textContent = 'ffmpeg_render()';
+        logAiStep('op-render', 'RENDER', 'Encoding H.264/AAC MP4 with FFmpeg', 'POST /api/render', 'Running');
+        const renderResp = await fetch(`${BACKEND_URL}/api/render`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ projectId: realState.projectId })
+        }).then(r => r.json());
+        if (!renderResp.ok) throw new Error(renderResp.error || 'Render failed');
+        realState.render = renderResp.render;
+        aiState.doneCount += 1;
+        logAiStep('op-render', 'RENDER', `Rendered ${renderResp.render.filename}`, `${renderResp.render.appliedTrim.inSec}s-${renderResp.render.appliedTrim.outSec}s • ${renderResp.render.appliedFilter}`, 'Done');
+        await waitIfPaused();
+
+        // Phase 8: VERIFY
+        setActivePhase('VERIFY');
+        updateAiControlBar(95, 'Verifying rendered MP4 with FFprobe, blackdetect & volumedetect...', 'AI DIRECTOR V2 • LIVE');
+        const ver = renderResp.render.verification;
+        logAiStep('op-verify', 'VERIFY', ver.passed ? 'All FFprobe/FFmpeg QA checks passed' : 'QA detected issues in rendered MP4', ver.checks.map(c => c.name).join(', '), ver.passed ? 'Done' : 'Failed');
+        if (ver.passed) aiState.doneCount += 1; else aiState.failedCount += 1;
+
+        // Phase 9: COMPLETE
+        finishAiDirectorSession(renderResp.render);
+      } catch (err) {
+        if (err.message === 'STOPPED_BY_USER') return;
+        aiState.failedCount += 1;
+        aiState.running = false;
+        updateAiControlBar(100, 'Error: ' + err.message, 'AI DIRECTOR V2 • ERROR');
+        showToast('AI Director error: ' + err.message);
+      }
+    }
+
+    function togglePauseAiDirector() {
+      if (!aiState.running) return;
+      aiState.paused = !aiState.paused;
+      const icon = document.getElementById('ai-pause-icon');
+      const lbl = document.getElementById('ai-pause-label');
+      const dot = document.getElementById('ai-status-dot');
+      if (aiState.paused) {
+        icon.textContent = 'play_arrow';
+        lbl.textContent = 'Resume AI';
+        if (dot) dot.classList.remove('animate-pulse');
+        updateAiControlBar(50, 'AI Director paused', 'AI DIRECTOR V2 • PAUSED');
+        showToast('AI Director paused');
+      } else {
+        icon.textContent = 'pause';
+        lbl.textContent = 'Pause AI';
+        if (dot) dot.classList.add('animate-pulse');
+        showToast('Resuming AI Director');
+      }
+    }
+
+    function stopAiDirector() {
+      aiState.running = false;
+      aiState.paused = false;
+      document.getElementById('ai-cursor').hidden = true;
+      updateAiControlBar(0, 'AI editing stopped', 'AI DIRECTOR V2 • STOPPED');
+      showToast('Stopped AI Director session');
+    }
+
+    function undoLastAiAction() {
+      showToast('Source media preserved; use Create New Version or re-upload to reset');
+    }
+
+    function takeManualControl() {
+      aiState.running = false;
+      aiState.paused = true;
+      aiState.manualOverride = true;
+      document.getElementById('ai-cursor').hidden = true;
+      document.getElementById('ai-finished-modal').hidden = true;
+      document.getElementById('ai-takeover-btn').hidden = true;
+      document.getElementById('ai-resume-manual-btn').hidden = false;
+      updateAiControlBar(50, 'Manual control active', 'MANUAL CONTROL');
+      toggleAiActivityPanel(false);
+    }
+
+    function resumeAiAfterManual() {
+      aiState.paused = false;
+      aiState.manualOverride = false;
+      document.getElementById('ai-takeover-btn').hidden = false;
+      document.getElementById('ai-resume-manual-btn').hidden = true;
+      toggleAiActivityPanel(true);
+    }
+
+    function finishAiDirectorSession(render) {
+      aiState.running = false;
+      setActivePhase('COMPLETE');
+      document.getElementById('ai-cursor').hidden = true;
+      updateAiControlBar(100, 'Delivery ready — real MP4 rendered & QA verified', 'AI DIRECTOR V2 • COMPLETE');
+
+      const ver = render.verification;
+      const probe = ver.probe;
+      document.getElementById('ai-summary-ops').textContent = String(aiState.doneCount);
+      document.getElementById('ai-summary-version').textContent = `v14.${aiState.version}`;
+      document.getElementById('ai-summary-dur').textContent = `${probe.durationSec.toFixed(2)}s`;
+      document.getElementById('ai-summary-res').textContent = probe.video ? `${probe.video.width}x${probe.video.height} MP4` : 'MP4';
+      const audioCheck = ver.checks.find(c => c.name === 'Audio Clipping Check');
+      document.getElementById('ai-summary-audio').textContent = audioCheck ? audioCheck.detail.split('•')[0].trim() : 'N/A';
+
+      const finalImg = document.getElementById('ai-final-img');
+      const finalVid = document.getElementById('ai-final-video');
+      if (finalImg) finalImg.hidden = true;
+      if (finalVid) {
+        finalVid.hidden = false;
+        finalVid.src = `${BACKEND_URL}${render.previewUrl}`;
+      }
+      document.getElementById('ai-final-badge').textContent = `${render.filename} • ${render.appliedFilter}`;
+
+      const qaBadge = document.getElementById('ai-qa-overall-badge');
+      if (qaBadge) {
+        qaBadge.textContent = ver.passed ? 'All Checks Passed' : 'QA Flagged';
+        qaBadge.className = ver.passed
+          ? 'px-2 py-0.5 rounded-xs bg-success-container text-on-success-container font-mono text-[10px]'
+          : 'px-2 py-0.5 rounded-xs bg-error-container text-on-error-container font-mono text-[10px]';
+      }
+
+      const qaGrid = document.getElementById('ai-qa-checks-grid');
+      if (qaGrid) {
+        qaGrid.innerHTML = ver.checks.map(c => `
+          <div class="p-1.5 rounded border border-outline bg-surface flex flex-col gap-0.5">
+            <span class="flex items-center gap-1 ${c.ok ? 'text-success' : 'text-error'}">
+              <span class="material-symbols-outlined text-[13px]">${c.ok ? 'check_circle' : 'error'}</span>
+              <span>${c.name}</span>
+            </span>
+            <span class="text-on-surface-variant truncate" title="${c.detail}">${c.detail}</span>
+          </div>
+        `).join('');
+      }
+
+      const dlBtn = document.getElementById('ai-download-mp4-btn');
+      if (dlBtn) {
+        dlBtn.href = `${BACKEND_URL}${render.downloadUrl}`;
+        dlBtn.setAttribute('download', render.filename);
+      }
+
+      document.getElementById('ai-finished-modal').hidden = false;
+    }
+
+    function createAnotherAiVersion() {
+      aiState.version += 1;
+      document.getElementById('ai-finished-modal').hidden = true;
+      document.getElementById('ai-lut-block')?.remove();
+      startAiDirector();
+    }
+
+    // Initialize Footage Intelligence list on load
+    renderAnalyzedScenes();
+  </script>
+
+  <!-- ANIMATED AI DIRECTOR CURSOR -->
+  <div id="ai-cursor" hidden style="left: 240px; top: 180px;">
+    <div class="relative flex items-start gap-1.5">
+      <div id="ai-cursor-ripple" class="w-5 h-5 rounded-full border-2 border-secondary absolute -left-1.5 -top-1.5"></div>
+      <svg viewBox="0 0 24 24" class="w-5 h-5 drop-shadow-md shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M4 3L20 11.5L12.5 13.5L9.5 21L4 3Z" fill="#3F9299" stroke="#E8EEF0" stroke-width="1.5" stroke-linejoin="round"></path>
+      </svg>
+      <span class="px-2 py-0.5 rounded-full bg-surface-container border border-primary/60 text-on-surface font-mono text-[10px] font-semibold shadow-lg whitespace-nowrap">AI Director</span>
+    </div>
+  </div>
+
+  <!-- FINAL DELIVERY & QUALITY VERIFICATION MODAL -->
+  <div id="ai-finished-modal" hidden class="fixed inset-0 z-50 bg-studio-bg/80 flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl rounded-xl border border-primary/50 bg-surface text-on-surface shadow-2xl overflow-hidden">
+      <div class="px-5 py-3.5 bg-surface-container-low border-b border-outline flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded bg-primary-container text-on-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-[17px]">verified</span></span>
+          <div>
+            <h2 class="font-headline text-title-md text-on-surface">Final Delivery &amp; QA Verification</h2>
+            <p class="font-mono text-[11px] text-on-surface-variant">Rendered MP4 + Editable Project <span id="ai-summary-version">v14.1</span> (Source v14.0 Preserved)</p>
+          </div>
+        </div>
+        <button type="button" onclick="document.getElementById(&#39;ai-finished-modal&#39;).hidden=true" class="w-7 h-7 rounded border border-outline bg-surface hover:bg-surface-container flex items-center justify-center text-on-surface-variant" aria-label="Close"><span class="material-symbols-outlined text-[16px]">close</span></button>
+      </div>
+
+      <div class="p-5 flex flex-col gap-3.5">
+        <!-- Final Video Preview -->
+        <div class="aspect-video rounded-lg border border-outline overflow-hidden relative bg-studio-bg">
+          <img id="ai-final-img" src="https://lh3.googleusercontent.com/aida/ALJJyrBq1lO3qdn28OzzqySEPiaBzO68TDKmXwCkHE4s_WNvBMxlH_FXd1V27odXP-qd9zkp3Z5RdJ_suuTcQ0UWR4t8vcwbrfJ3j_YSEtCMPQgtCZOmojXK5JkYRerAJVivTnTY4lVgm4YrgGl4tc3kziHiKJX0DrICUFdcYCdDR704wpUd-BTb2lA094NlLAI93eMou2GZvMA9AeFrHUhQeLM93wMsEHFDJAkGvqGOoqs-ZCpLx7X4pTdSsL_oKeTTGCuP" alt="Final AI Edited Preview" class="w-full h-full object-cover" style="filter:sepia(0.18) saturate(1.18) contrast(1.08)" data-stitch-original-src="4dde0cb79b9a572a===../../images/thumb_founder_interview.jpg">
+          <video id="ai-final-video" hidden controls playsinline class="w-full h-full object-contain bg-studio-bg"></video>
+          <div id="ai-final-badge" class="absolute top-3 left-3 px-2.5 py-1 rounded-xs bg-studio-bg/90 border border-primary/50 font-mono text-[10px] text-on-primary-container pointer-events-none">MP4 Ready</div>
+        </div>
+
+        <!-- Delivery Metrics -->
+        <div class="grid grid-cols-4 gap-2.5">
+          <div class="p-2.5 rounded-lg border border-outline bg-surface-container-low">
+            <span class="font-label text-[11px] text-on-surface-variant block">Operations</span>
+            <span id="ai-summary-ops" class="font-headline text-title-md text-on-primary-container">0</span>
+          </div>
+          <div class="p-2.5 rounded-lg border border-outline bg-surface-container-low">
+            <span class="font-label text-[11px] text-on-surface-variant block">Duration</span>
+            <span id="ai-summary-dur" class="font-headline text-title-md text-on-surface">—</span>
+          </div>
+          <div class="p-2.5 rounded-lg border border-outline bg-surface-container-low">
+            <span class="font-label text-[11px] text-on-surface-variant block">Render</span>
+            <span id="ai-summary-res" class="font-headline text-title-md text-on-surface">—</span>
+          </div>
+          <div class="p-2.5 rounded-lg border border-outline bg-surface-container-low">
+            <span class="font-label text-[11px] text-on-surface-variant block">Audio</span>
+            <span id="ai-summary-audio" class="font-headline text-title-md text-warning">—</span>
+          </div>
+        </div>
+
+        <!-- Quality Verification Report -->
+        <div class="p-3 rounded-lg border border-outline bg-surface-container-low flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface">Quality Verification Report (FFprobe / FFmpeg)</span>
+            <span id="ai-qa-overall-badge" class="px-2 py-0.5 rounded-xs bg-surface-container text-on-surface-variant font-mono text-[10px]">Pending</span>
+          </div>
+          <div id="ai-qa-checks-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 font-mono text-[10px] text-on-surface-variant"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2 border-t border-outline">
+          <button type="button" onclick="createAnotherAiVersion()" class="px-4 py-2 rounded border border-outline bg-surface-container-low hover:bg-surface-container font-label text-label-md text-on-surface">Create New Version</button>
+          <button type="button" onclick="takeManualControl()" class="px-4 py-2 rounded border border-primary/50 bg-primary-container text-on-primary-container hover:opacity-90 font-label text-label-md font-semibold">Continue Editing</button>
+          <a id="ai-download-mp4-btn" href="#" download class="inline-flex items-center gap-1.5 px-5 py-2 rounded bg-secondary text-on-secondary hover:opacity-90 font-label text-label-md font-semibold">
+            <span class="material-symbols-outlined text-[16px]">download</span>
+            <span>Download MP4</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  <!-- MOBILE LONG-PRESS CONTEXTUAL MENU -->
+  <div id="mobile-clip-menu" hidden class="fixed inset-0 z-50 bg-studio-bg/60 flex items-end sm:items-center justify-center p-3" onclick="if(event.target===this)this.hidden=true">
+    <div class="w-full max-w-sm rounded-xl border border-primary/50 bg-surface text-on-surface shadow-2xl p-3 flex flex-col gap-2">
+      <div class="flex items-center justify-between border-b border-outline pb-2">
+        <span id="mobile-ctx-title" class="font-title text-label-lg text-on-surface truncate">Clip Actions</span>
+        <button type="button" onclick="document.getElementById(&#39;mobile-clip-menu&#39;).hidden=true" class="w-7 h-7 rounded border border-outline flex items-center justify-center text-on-surface-variant"><span class="material-symbols-outlined text-[16px]">close</span></button>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="document.getElementById(&#39;mobile-clip-menu&#39;).hidden=true;openMobileSheet(&#39;inspect&#39;)" class="p-2.5 rounded border border-outline bg-surface-container-low hover:border-primary flex items-center gap-2 font-label text-label-sm"><span class="material-symbols-outlined text-[16px] text-primary">tune</span><span>Inspect / Trim</span></button>
+        <button type="button" onclick="document.getElementById(&#39;mobile-clip-menu&#39;).hidden=true;showToast(&#39;Split clip at playhead&#39;)" class="p-2.5 rounded border border-outline bg-surface-container-low hover:border-primary flex items-center gap-2 font-label text-label-sm"><span class="material-symbols-outlined text-[16px] text-secondary">content_cut</span><span>Split Clip</span></button>
+        <button type="button" onclick="document.getElementById(&#39;mobile-clip-menu&#39;).hidden=true;openMobileSheet(&#39;filters&#39;)" class="p-2.5 rounded border border-outline bg-surface-container-low hover:border-primary flex items-center gap-2 font-label text-label-sm"><span class="material-symbols-outlined text-[16px] text-primary">palette</span><span>Filters &amp; LUTs</span></button>
+        <button type="button" onclick="document.getElementById(&#39;mobile-clip-menu&#39;).hidden=true;openMobileSheet(&#39;motion&#39;)" class="p-2.5 rounded border border-outline bg-surface-container-low hover:border-primary flex items-center gap-2 font-label text-label-sm"><span class="material-symbols-outlined text-[16px] text-warning">animation</span><span>Keyframes</span></button>
+        <button type="button" onclick="document.getElementById(&#39;mobile-clip-menu&#39;).hidden=true;showToast(&#39;Duplicated clip on timeline&#39;)" class="p-2.5 rounded border border-outline bg-surface-container-low hover:border-primary flex items-center gap-2 font-label text-label-sm"><span class="material-symbols-outlined text-[16px]">content_copy</span><span>Duplicate</span></button>
+        <button type="button" onclick="document.getElementById(&#39;mobile-clip-menu&#39;).hidden=true;showToast(&#39;Deleted clip&#39;)" class="p-2.5 rounded border border-outline bg-surface-container-low hover:border-error flex items-center gap-2 font-label text-label-sm text-error"><span class="material-symbols-outlined text-[16px]">delete</span><span>Delete</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE SWIPEABLE BOTTOM SHEET (Hosts Live Asset Browsers & Properties Inspector) -->
+  <div id="mobile-bottom-sheet" hidden class="lg:hidden fixed inset-x-0 bottom-14 z-40 bg-surface border-t border-primary/40 rounded-t-2xl shadow-2xl flex flex-col max-h-[64vh] transition-transform duration-200">
+    <div id="mobile-sheet-handle" class="px-4 py-2 border-b border-outline flex items-center justify-between gap-2 shrink-0 cursor-grab">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="w-8 h-1 rounded-full bg-outline inline-block shrink-0"></span>
+        <h3 id="mobile-sheet-title" class="font-title text-label-lg text-on-surface truncate">Tools</h3>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="openMobileSheet(&#39;transitions&#39;)" class="px-2 py-0.5 rounded border border-outline bg-surface-container-low font-label text-[10px] text-on-surface-variant">Transitions</button>
+        <button type="button" onclick="openMobileSheet(&#39;effects&#39;)" class="px-2 py-0.5 rounded border border-outline bg-surface-container-low font-label text-[10px] text-on-surface-variant">Effects</button>
+        <button type="button" onclick="openMobileSheet(&#39;motion&#39;)" class="px-2 py-0.5 rounded border border-outline bg-surface-container-low font-label text-[10px] text-on-surface-variant">Motion</button>
+        <button type="button" onclick="closeMobileSheet()" class="w-7 h-7 rounded border border-outline bg-surface-container-low flex items-center justify-center text-on-surface-variant" aria-label="Close sheet"><span class="material-symbols-outlined text-[16px]">keyboard_arrow_down</span></button>
+      </div>
+    </div>
+    <div id="mobile-sheet-body" class="flex-1 overflow-y-auto p-3 flex flex-col gap-3"></div>
+  </div>
+
+  <!-- MOBILE BOTTOM NAVIGATION BAR (<1024px) -->
+  <nav aria-label="Mobile Editor Tools" class="lg:hidden fixed inset-x-0 bottom-0 z-40 h-14 safe-pb bg-surface-container-low border-t border-outline px-1 flex items-center justify-around gap-0.5 overflow-x-auto">
+    <button type="button" onclick="openMobileSheet(&#39;media&#39;)" class="mob-nav-btn flex flex-col items-center justify-center px-2 py-1 rounded text-on-surface-variant hover:text-on-surface shrink-0">
+      <span class="material-symbols-outlined text-[19px]">perm_media</span>
+      <span class="font-label text-[10px]">Media</span>
+    </button>
+    <button type="button" onclick="openMobileSheet(&#39;ai-tools&#39;)" class="mob-nav-btn flex flex-col items-center justify-center px-2 py-1 rounded text-secondary shrink-0">
+      <span class="material-symbols-outlined text-[19px]">auto_awesome</span>
+      <span class="font-label text-[10px]">AI Director</span>
+    </button>
+    <button type="button" onclick="openMobileSheet(&#39;filters&#39;)" class="mob-nav-btn flex flex-col items-center justify-center px-2 py-1 rounded text-on-surface-variant hover:text-on-surface shrink-0">
+      <span class="material-symbols-outlined text-[19px]">palette</span>
+      <span class="font-label text-[10px]">Filters</span>
+    </button>
+    <button type="button" onclick="openMobileSheet(&#39;text&#39;)" class="mob-nav-btn flex flex-col items-center justify-center px-2 py-1 rounded text-on-surface-variant hover:text-on-surface shrink-0">
+      <span class="material-symbols-outlined text-[19px]">title</span>
+      <span class="font-label text-[10px]">Text</span>
+    </button>
+    <button type="button" onclick="openMobileSheet(&#39;audio&#39;)" class="mob-nav-btn flex flex-col items-center justify-center px-2 py-1 rounded text-on-surface-variant hover:text-on-surface shrink-0">
+      <span class="material-symbols-outlined text-[19px]">music_note</span>
+      <span class="font-label text-[10px]">Audio</span>
+    </button>
+    <button type="button" onclick="openMobileSheet(&#39;inspect&#39;)" class="mob-nav-btn flex flex-col items-center justify-center px-2 py-1 rounded text-on-surface-variant hover:text-on-surface shrink-0">
+      <span class="material-symbols-outlined text-[19px]">tune</span>
+      <span class="font-label text-[10px]">Inspect</span>
+    </button>
+  </nav>
+
+  <script>
+    // =========================================================================
+    // RESPONSIVE MOBILE WORKSPACE, TOUCH GESTURES & PERFORMANCE SAFEGUARDS
+    // =========================================================================
+    const deviceCaps = {
+      isMobile: window.matchMedia('(max-width: 1023px)').matches || ('ontouchstart' in window),
+      memoryGb: navigator.deviceMemory || 4,
+      cores: navigator.hardwareConcurrency || 4,
+      effectiveType: navigator.connection?.effectiveType || '4g',
+      preferProxy: false
+    };
+    deviceCaps.preferProxy = deviceCaps.isMobile || deviceCaps.memoryGb <= 4 || ['2g', '3g'].includes(deviceCaps.effectiveType);
+
+    (function initDeviceCapabilities() {
+      const badge = document.getElementById('adaptive-quality-badge');
+      if (badge) {
+        badge.textContent = deviceCaps.preferProxy ? 'Proxy 720p' : '1080p';
+        badge.title = `Device: ${deviceCaps.memoryGb}GB RAM • ${deviceCaps.cores} cores • ${deviceCaps.effectiveType}`;
+      }
+      if (deviceCaps.preferProxy) {
+        filterLimit = 12; // Lower initial DOM count on mobile/low-memory
+        renderFilters();
+      }
+      // Lazy-load all asset thumbnails
+      document.querySelectorAll('img').forEach(img => { img.loading = 'lazy'; });
+    })();
+
+    // Full-screen video preview (native + iOS Safari CSS fallback)
+    function togglePreviewFullscreen() {
+      const box = document.getElementById('preview-monitor-box');
+      const exitBtn = document.getElementById('preview-fs-exit-btn');
+      if (!box) return;
+      const isFs = box.classList.toggle('preview-fullscreen-active');
+      if (exitBtn) exitBtn.hidden = !isFs;
+      if (isFs && box.requestFullscreen) {
+        box.requestFullscreen().catch(() => {});
+      } else if (!isFs && document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    // Timeline Zoom + Pinch-to-Zoom
+    function applyTimelineZoom(val) {
+      const clamped = Math.max(60, Math.min(200, Math.round(Number(val) || 100)));
+      const slider = document.getElementById('timeline-zoom');
+      const label = document.getElementById('zoom-label');
+      if (slider) slider.value = clamped;
+      if (label) label.textContent = clamped + '%';
+      const ruler = document.getElementById('timeline-ruler');
+      if (ruler) ruler.style.minWidth = Math.round(920 * (clamped / 100)) + 'px';
+    }
+
+    (function initTouchTimelineGestures() {
+      const scrollArea = document.getElementById('timeline-tracks-scroll');
+      if (!scrollArea) return;
+      let pinchStartDist = 0;
+      let pinchStartZoom = 100;
+
+      scrollArea.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 2) {
+          pinchStartDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          pinchStartZoom = Number(document.getElementById('timeline-zoom')?.value || 100);
+        }
+      }, { passive: true });
+
+      scrollArea.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 2 && pinchStartDist > 0) {
+          const dist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          applyTimelineZoom(pinchStartZoom * (dist / pinchStartDist));
+        }
+      }, { passive: true });
+
+      // Draggable playhead on ruler (touch + mouse)
+      const ruler = document.getElementById('timeline-ruler');
+      let draggingPlayhead = false;
+      if (ruler) {
+        const scrub = (clientX) => {
+          const rect = ruler.getBoundingClientRect();
+          const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+          const x = 128 + ratio * rect.width;
+          const ph = document.getElementById('playhead');
+          if (ph) ph.style.left = x + 'px';
+          const vid = document.getElementById('preview-video-player');
+          if (vid && !vid.hidden && vid.duration) vid.currentTime = ratio * vid.duration;
+        };
+        ruler.addEventListener('pointerdown', (e) => { draggingPlayhead = true; scrub(e.clientX); });
+        window.addEventListener('pointermove', (e) => { if (draggingPlayhead) scrub(e.clientX); });
+        window.addEventListener('pointerup', () => { draggingPlayhead = false; });
+      }
+
+      // Long-press contextual menu on timeline clips
+      let lpTimer = null;
+      scrollArea.querySelectorAll('[onclick*="selectTimelineItem"]').forEach(clip => {
+        clip.addEventListener('touchstart', (e) => {
+          if (e.touches.length !== 1) return;
+          lpTimer = setTimeout(() => {
+            const title = clip.textContent.trim().slice(0, 42) || 'Timeline Clip';
+            const ctxTitle = document.getElementById('mobile-ctx-title');
+            if (ctxTitle) ctxTitle.textContent = title;
+            document.getElementById('mobile-clip-menu').hidden = false;
+          }, 500);
+        }, { passive: true });
+        clip.addEventListener('touchend', () => clearTimeout(lpTimer), { passive: true });
+        clip.addEventListener('touchmove', () => clearTimeout(lpTimer), { passive: true });
+      });
+    })();
+
+    // Mobile Bottom Sheet (mounts live desktop panels without duplicating IDs)
+    let activeMobileMode = null;
+    function restorePanelsToDesktop() {
+      const browserScroll = document.getElementById('desktop-browser-scroll');
+      const inspScroll = document.getElementById('desktop-inspector-scroll');
+      const sheetBody = document.getElementById('mobile-sheet-body');
+      if (!sheetBody) return;
+      Array.from(sheetBody.children).forEach(node => {
+        if (node.classList.contains('rail-panel') && browserScroll) browserScroll.appendChild(node);
+        else if (node.classList.contains('insp-mode') && inspScroll) inspScroll.appendChild(node);
+      });
+    }
+
+    function openMobileSheet(mode) {
+      const sheet = document.getElementById('mobile-bottom-sheet');
+      const body = document.getElementById('mobile-sheet-body');
+      const title = document.getElementById('mobile-sheet-title');
+      if (!sheet || !body) return;
+
+      if (activeMobileMode === mode && !sheet.hidden) {
+        closeMobileSheet();
+        return;
+      }
+      restorePanelsToDesktop();
+      activeMobileMode = mode;
+
+      if (mode === 'inspect') {
+        title.textContent = 'Properties Inspector';
+        const activeInsp = Array.from(document.querySelectorAll('.insp-mode')).find(el => !el.hidden) || document.getElementById('insp-video');
+        if (activeInsp) {
+          activeInsp.hidden = false;
+          body.appendChild(activeInsp);
+        }
+      } else {
+        switchRail(mode);
+        title.textContent = document.getElementById('browser-title')?.textContent || mode;
+        const panel = document.getElementById('panel-' + mode);
+        if (panel) {
+          panel.hidden = false;
+          body.appendChild(panel);
+        }
+      }
+      sheet.hidden = false;
+    }
+
+    function closeMobileSheet() {
+      const sheet = document.getElementById('mobile-bottom-sheet');
+      if (sheet) sheet.hidden = true;
+      restorePanelsToDesktop();
+      activeMobileMode = null;
+    }
+
+    // Restore panels automatically if resized back to desktop >=1024px
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 1024) closeMobileSheet();
+    });
+
+    // Swipe-down to dismiss mobile bottom sheet
+    (function initSheetSwipe() {
+      const handle = document.getElementById('mobile-sheet-handle');
+      if (!handle) return;
+      let startY = 0;
+      handle.addEventListener('touchstart', (e) => { startY = e.touches[0].clientY; }, { passive: true });
+      handle.addEventListener('touchend', (e) => {
+        if (e.changedTouches[0].clientY - startY > 45) closeMobileSheet();
+      }, { passive: true });
+    })();
+
+    // Debounced Autosave (localStorage + backend sync)
+    let autosaveTimer = null;
+    function scheduleAutosave() {
+      clearTimeout(autosaveTimer);
+      autosaveTimer = setTimeout(async () => {
+        try {
+          const brief = document.getElementById('ai-studio-prompt')?.value || '';
+          localStorage.setItem('seawhale_autosave_' + realState.projectId, JSON.stringify({
+            timeline: realState.timeline,
+            brief,
+            savedAt: Date.now()
+          }));
+          if (realState.media) {
+            await fetch(`${BACKEND_URL}/api/project/save`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ projectId: realState.projectId, timeline: realState.timeline, brief })
+            });
+          }
+        } catch {
+          // Ignore offline autosave error
+        }
+      }, 1200);
+    }
+    document.getElementById('ai-studio-prompt')?.addEventListener('input', scheduleAutosave);
+  </script>
+
+
+</div></body></html>

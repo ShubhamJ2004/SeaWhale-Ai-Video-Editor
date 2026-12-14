@@ -1,0 +1,9 @@
+Build the complete SeaWhale AI Video Editor application using all screens and design assets from this Stitch project.
+Preserve every existing screen, UI layout, branding, Deep Ocean design system and navigation.
+Create a complete React + TypeScript application with reusable components and functional navigation.
+Include the public homepage, authentication, dashboard, project management, professional video editor, Creative Studio, AI Director, render queue, exports and settings.
+Preserve the existing editor layout with its docked asset browser, video preview, properties inspector and multi-track timeline.
+Build a modular architecture that can support Node.js, MongoDB, Redis, BullMQ, FFmpeg and Gemini API integration.
+Do not replace existing designs with a generic dashboard.
+Do not simulate real video processing or AI functionality. Clearly identify integrations that still require backend implementation.
+Inspect all exported screens and assets before generating the application. You can hotlink images from the html

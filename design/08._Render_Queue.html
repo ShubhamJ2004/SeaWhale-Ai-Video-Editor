@@ -1,0 +1,328 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Render Queue — SeaWhale AI Video Editor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2daef81b456ddcf6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-ocean': '#111B24',
+        'sidebar-navy': '#17232D',
+        'panel-slate': '#1C2934',
+        'elevated-slate': '#253440',
+        'ocean-border': '#34434E',
+        'muted-teal': '#3F9299',
+        'subtle-coral': '#E47D65',
+        'warm-amber': '#D2A65C',
+        'deep-charcoal': '#0D151C',
+        'background': '#111B24',
+        'on-background': '#E8EEF0',
+        'surface': '#1C2934',
+        'on-surface': '#E8EEF0',
+        'surface-container-low': '#17232D',
+        'surface-container': '#253440',
+        'surface-container-high': '#2C3D4B',
+        'surface-variant': '#17232D',
+        'on-surface-variant': '#A8B6BE',
+        'outline': '#34434E',
+        'outline-variant': '#445664',
+        'primary': '#3F9299',
+        'on-primary': '#0A141A',
+        'primary-container': '#1B3B42',
+        'on-primary-container': '#D8F0F2',
+        'secondary': '#E47D65',
+        'on-secondary': '#1A0E0C',
+        'secondary-container': '#3D2624',
+        'on-secondary-container': '#FAD7CE',
+        'success': '#789D85',
+        'on-success': '#0D1610',
+        'success-container': '#1F3127',
+        'on-success-container': '#D4EAD9',
+        'warning': '#D2A65C',
+        'on-warning': '#1A1409',
+        'warning-container': '#362D1D',
+        'on-warning-container': '#F5E2BC',
+        'error': '#C97570',
+        'on-error': '#1A0D0C',
+        'error-container': '#382223',
+        'on-error-container': '#F6D6D4',
+        'studio-bg': '#0D151C',
+        'studio-surface': '#17232D',
+        'studio-surface-elevated': '#253440',
+        'studio-border': '#34434E',
+        'studio-text': '#E8EEF0',
+        'studio-text-muted': '#A8B6BE',
+        'track-video': '#254C54',
+        'track-broll': '#27415C',
+        'track-image': '#2E4A42',
+        'track-voice': '#4C3D24',
+        'track-music': '#433622',
+        'track-caption': '#4A2E2B',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex">
+
+  <aside id="app-sidebar" class="hidden lg:flex w-60 shrink-0 bg-surface-container-low border-r border-outline min-h-screen flex-col justify-between">
+    <div class="p-4 flex flex-col gap-5">
+      <a href="../dashboard/Dashboard.html" class="flex items-center gap-2.5 px-2 py-1">
+        <div class="w-8 h-8 rounded bg-primary-container border border-primary/40 text-primary flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15c2.5 2.3 5.8 3.5 9.2 3.5 4.2 0 7.6-2.2 8.8-5.8-1.8.6-3.7.5-5.3-.3-1.8-.9-3.4-2.4-5.4-2.8-2.6-.5-5.2.8-7.3 3.4"></path><path d="M21 12.7c.4-1.8-.1-3.6-1.3-4.7-1.1 1-1.7 2.4-1.7 3.8"></path></svg>
+        </div>
+        <div class="flex flex-col leading-none min-w-0">
+          <span class="font-headline text-title-md text-on-surface tracking-tight">SeaWhale</span>
+          <span class="font-label text-[9px] tracking-wider text-on-surface-variant uppercase mt-0.5">AI VIDEO EDITOR</span>
+        </div>
+      </a>
+      <button type="button" class="w-full flex items-center justify-between px-3 py-2 rounded bg-surface-container-low border border-outline text-left hover:border-outline-variant transition-colors">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-5 h-5 rounded-xs bg-primary text-on-primary font-label text-label-sm flex items-center justify-center shrink-0">N</span>
+          <span class="font-label text-label-lg text-on-surface truncate">Northstar Studio</span>
+        </div>
+        <span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0" aria-hidden="true">unfold_more</span>
+      </button>
+      <nav aria-label="Primary Navigation" class="flex flex-col gap-0.5">
+        <a href="../dashboard/Dashboard.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span><span>Overview</span></a>
+        <a href="../project-library/ProjectLibrary.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span><span>My Projects</span></a>
+        <a href="../media-library/MediaLibrary.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">perm_media</span><span>Media Library</span></a>
+        <a href="../ai-assistant/AiAssistant.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span><span>AI Edit Assistant</span></a>
+        <a href="../render-queue/RenderQueue.html" class="flex items-center justify-between px-3 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-lg"><span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">queue_play_next</span><span>Render Queue</span></span><span class="px-1.5 py-0.5 rounded-full bg-primary text-on-primary font-mono text-mono-sm tabular-nums">3</span></a>
+        <a href="../export-video/ExportVideo.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">ios_share</span><span>Exports</span></a>
+        <a href="../project-library/ProjectLibrary.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">style</span><span>Templates</span></a>
+        <a href="../team-workspace/TeamWorkspace.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span><span>Team Workspace</span></a>
+        <a href="../settings/Settings.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span><span>Settings</span></a>
+        <a href="../video-analysis/VideoAnalysis.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">help_outline</span><span>Help &amp; Documentation</span></a>
+      </nav>
+    </div>
+    <div class="p-4 border-t border-outline">
+      <a href="../auth/Auth.html" class="flex items-center justify-between gap-2.5 p-2 rounded hover:bg-surface-container-low transition-colors">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAx60lfbJpfeuWZLOctIBQqUAdN_D7lLbkLoTQhVaRdllN3QqE0c8tod-OY-ejb4ncgtJjlmnyRjKDlIZkU6rkaej0MQ7KCrZwDOViFIPRA-EwupSQh3724qRZXnUjLRJI4ugKf54rWIlyo4m4hA5nAmsObmxNFAp7_qnOw-boxW6KKXWeZC0dE_Br2dp7vP5XpjDGDASnkw3DFlEnYXGnFQxGkOsPQLN6ETcvTrm1K5FESS14" alt="Alex Rivera" class="w-8 h-8 rounded-full object-cover border border-outline shrink-0" data-stitch-original-src="fa9302dd4abe16e9===../../images/avatar_alex.jpg">
+          <div class="min-w-0"><p class="font-label text-label-lg text-on-surface truncate">Alex Rivera</p><p class="font-label text-label-sm text-on-surface-variant truncate">Studio Pro Plan</p></div>
+        </div>
+        <span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0" aria-hidden="true">more_vert</span>
+      </a>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="h-14 bg-surface border-b border-outline px-4 lg:px-7 flex items-center justify-between gap-4 shrink-0">
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="document.getElementById(&#39;app-sidebar&#39;).classList.toggle(&#39;hidden&#39;)" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded border border-outline text-on-surface" aria-label="Toggle navigation"><span class="material-symbols-outlined text-[18px]">menu</span></button>
+        <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-body-sm text-on-surface-variant">
+          <a href="../dashboard/Dashboard.html" class="hover:text-on-surface">Overview</a>
+          <span>/</span>
+          <span class="text-on-surface font-medium">Render Queue</span>
+        </nav>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="../render-queue/RenderQueue.html" class="w-8 h-8 rounded border border-outline bg-surface flex items-center justify-center text-on-surface-variant hover:text-on-surface relative transition-colors" aria-label="Notifications">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-secondary absolute top-1.5 right-1.5"></span>
+        </a>
+        <a href="../video-analysis/VideoAnalysis.html" class="w-8 h-8 rounded border border-outline bg-surface flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" aria-label="Help">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help</span>
+        </a>
+        <a href="../settings/Settings.html" class="shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAx60lfbJpfeuWZLOctIBQqUAdN_D7lLbkLoTQhVaRdllN3QqE0c8tod-OY-ejb4ncgtJjlmnyRjKDlIZkU6rkaej0MQ7KCrZwDOViFIPRA-EwupSQh3724qRZXnUjLRJI4ugKf54rWIlyo4m4hA5nAmsObmxNFAp7_qnOw-boxW6KKXWeZC0dE_Br2dp7vP5XpjDGDASnkw3DFlEnYXGnFQxGkOsPQLN6ETcvTrm1K5FESS14" alt="Alex Rivera" class="w-8 h-8 rounded-full object-cover border border-outline" data-stitch-original-src="fa9302dd4abe16e9===../../images/avatar_alex.jpg">
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 p-5 lg:p-7 max-w-[1200px] w-full mx-auto flex flex-col gap-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 class="font-headline text-headline-lg text-on-surface">Render Queue</h1>
+          <p class="font-body text-body-md text-on-surface-variant mt-0.5">Monitor active GPU cloud renders, queued timelines, and completed exports.</p>
+        </div>
+        <a href="../export-video/ExportVideo.html" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container transition-colors shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span>New Export</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-8 flex flex-col gap-4">
+
+        <!-- Active Job -->
+        <article class="bg-surface border border-outline rounded-lg p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD_P_ARAtQvrDxeO4WlgEZQ7qbt9Z9tM9_655CNWWCTmgxzcXSooDQt1DC8JF9WbKUmZwaM1OC_mVkst3vKmYnAkvmoIfNRgFgwl8LcYgP5XWnmGXD3qNu8TsFerD8FM5GiCa4dTGzXKLyuBxe87K_FRZjfUqTR2OyNQ1LCBr9Iq_fxnh6AO_AWi7mI4AL0W2yrRsA9qw12yEjG_GNKXED7cRaHeBPVNhVcfrX6UGUPSRhAhmMXig" alt="Weekly Tech Podcast" class="w-20 aspect-video rounded-xs object-cover shrink-0" data-stitch-original-src="7dd3079a25f61a2c===../../images/thumb_podcast.jpg">
+              <div class="min-w-0">
+                <h2 class="font-title text-title-md text-on-surface truncate">Weekly Tech Podcast — Ep 49</h2>
+                <p class="font-mono text-mono-sm text-on-surface-variant">1080p • MP4 H.264 • ~1m 42s remaining</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="px-2.5 py-0.5 rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">Rendering 64%</span>
+              <button type="button" class="px-2.5 py-1 rounded border border-outline font-label text-label-sm text-on-surface-variant hover:text-error">Cancel</button>
+            </div>
+          </div>
+          <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+            <div class="h-full bg-primary rounded-full" style="width: 64%"></div>
+          </div>
+        </article>
+
+        <!-- Waiting Job -->
+        <article class="bg-surface border border-outline rounded-lg p-4 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBq1lO3qdn28OzzqySEPiaBzO68TDKmXwCkHE4s_WNvBMxlH_FXd1V27odXP-qd9zkp3Z5RdJ_suuTcQ0UWR4t8vcwbrfJ3j_YSEtCMPQgtCZOmojXK5JkYRerAJVivTnTY4lVgm4YrgGl4tc3kziHiKJX0DrICUFdcYCdDR704wpUd-BTb2lA094NlLAI93eMou2GZvMA9AeFrHUhQeLM93wMsEHFDJAkGvqGOoqs-ZCpLx7X4pTdSsL_oKeTTGCuP" alt="Startup Founder Interview" class="w-20 aspect-video rounded-xs object-cover shrink-0" data-stitch-original-src="4dde0cb79b9a572a===../../images/thumb_founder_interview.jpg">
+            <div class="min-w-0">
+              <h2 class="font-title text-title-md text-on-surface truncate">Startup Founder Interview (v14)</h2>
+              <p class="font-mono text-mono-sm text-on-surface-variant">4K • MOV H.265 • Queued</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="queued-status" class="px-2.5 py-0.5 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm">Waiting</span>
+            <button type="button" onclick="cancelQueuedJob(this)" class="px-2.5 py-1 rounded border border-outline font-label text-label-sm text-on-surface-variant hover:bg-surface-container-low">Cancel</button>
+          </div>
+        </article>
+
+        <!-- Completed Job -->
+        <article class="bg-surface border border-outline rounded-lg p-4 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrANUtnpxYGESUI12h8ieMbXxLLXAGfnM-HfrG-qNBViviOc2vIfz1RDWgxTNnUj26LzetstgyaR-riYzfOJdAk3Zum_BOBxk4gjLjEmur0uSoGbWVbZP9UbUJlrYL90hwlpM34m0QnZoE5Vs0Jr6muJNsoff70pywwGpfVkJEaLexN_ABIzC-RNKbPSfNLc5KOVeaH2uBtGylGtSfNjtiDdOsD2p5Ixk7hGqDSx7ybcf4tzpecrHgYa7SoUUyZ9" alt="Product Launch Campaign" class="w-20 aspect-video rounded-xs object-cover shrink-0" data-stitch-original-src="b7c6d42fb9271d77===../../images/thumb_product_launch.jpg">
+            <div class="min-w-0">
+              <h2 class="font-title text-title-md text-on-surface truncate">Product Launch Campaign</h2>
+              <p class="font-mono text-mono-sm text-on-surface-variant">4K • MP4 H.264 • 412.4 MB</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="px-2.5 py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Completed</span>
+            <a href="../export-video/ExportVideo.html" class="px-2.5 py-1 rounded border border-outline font-label text-label-sm text-on-surface hover:bg-surface-container-low">Export Again</a>
+          </div>
+        </article>
+
+        <!-- Failed Job -->
+        <article class="bg-surface border border-outline rounded-lg p-4 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBkC7sg8w9sYYIv9LeMg8xPZKNFj182jP2pXaVQ2q-gQ9l1GwuboAS-hhy4M84NlA3pcnD0d5XnqMGg3eyvj2jSI2-O4l9FspQc6oGgYw5lPzDnmXkbvZMAp18L3ULjo_cw-lrzWHP61XAPr1HJuXx3AgJCerBfTIEIBYYhtkZv7d8LM71Vuzz25clc-tzHFJDI-0k0Q3PlAwuISHFu34OX9bqwSWrprpD041kdKaODmbFre8SeuSxi0g" alt="Rajasthan Grade Test" class="w-20 aspect-video rounded-xs object-cover shrink-0" data-stitch-original-src="3cc70a6d02404ebc===../../images/thumb_rajasthan.jpg">
+            <div class="min-w-0">
+              <h2 class="font-title text-title-md text-on-surface truncate">Rajasthan_Grade_Master_v2</h2>
+              <p id="failed-msg" class="font-mono text-mono-sm text-error">4K • WEBM • Worker timeout at 88%</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="failed-status" class="px-2.5 py-0.5 rounded-sm bg-error-container text-on-error-container font-label text-label-sm">Failed</span>
+            <button type="button" onclick="retryFailedJob(this)" class="px-3 py-1 rounded bg-primary text-on-primary font-label text-label-sm hover:bg-on-primary-container">Retry</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- System Activity Panel -->
+      <aside class="lg:col-span-4 bg-surface border border-outline rounded-lg p-5 h-fit flex flex-col gap-4">
+        <h2 class="font-title text-title-md text-on-surface">System Activity</h2>
+        <dl class="divide-y divide-outline text-body-sm">
+          <div class="py-2.5 flex justify-between"><dt class="text-on-surface-variant">Queue length</dt><dd id="queue-length" class="font-mono font-medium tabular-nums">3 jobs</dd></div>
+          <div class="py-2.5 flex justify-between"><dt class="text-on-surface-variant">Active workers</dt><dd class="font-mono font-medium tabular-nums">4 / 4 GPU nodes</dd></div>
+          <div class="py-2.5 flex justify-between"><dt class="text-on-surface-variant">Processing jobs</dt><dd class="font-mono font-medium tabular-nums">1 active</dd></div>
+        </dl>
+        <div class="pt-2 border-t border-outline">
+          <span class="font-label text-label-sm text-on-surface-variant block mb-2">Recent worker activity</span>
+          <ul class="flex flex-col gap-2 font-mono text-mono-sm text-on-surface-variant">
+            <li>[21:06] Worker-02 encoding frame 38,400</li>
+            <li>[21:04] Worker-01 finished Product_Launch_4K</li>
+            <li>[20:58] Worker-03 audio loudness pass -14 LUFS</li>
+          </ul>
+        </div>
+      </aside>
+      </div>
+    </main>
+  </div>
+  <div id="toast" hidden class="fixed bottom-5 right-5 bg-surface-container text-on-surface border border-outline px-4 py-2.5 rounded-lg font-label text-label-lg shadow-lg"></div>
+  <script>
+    function cancelQueuedJob(btn) {
+      const badge = document.getElementById('queued-status');
+      badge.textContent = 'Cancelled';
+      badge.className = 'px-2.5 py-0.5 rounded-sm bg-surface-container text-on-surface-variant font-label text-label-sm';
+      btn.hidden = true;
+      document.getElementById('queue-length').textContent = '2 jobs';
+      showToast('Queued render cancelled');
+    }
+    function retryFailedJob(btn) {
+      const badge = document.getElementById('failed-status');
+      badge.textContent = 'Queued';
+      badge.className = 'px-2.5 py-0.5 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm';
+      const msg = document.getElementById('failed-msg');
+      msg.textContent = '4K • WEBM • Re-queued on Worker-04';
+      msg.className = 'font-mono text-mono-sm text-on-surface-variant';
+      btn.hidden = true;
+      showToast('Job re-queued on Worker-04');
+    }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.hidden = false;
+      setTimeout(() => { t.hidden = true; }, 2400);
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workspace Setup — SeaWhale AI Video Editor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2daef81b456ddcf6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-ocean': '#111B24',
+        'sidebar-navy': '#17232D',
+        'panel-slate': '#1C2934',
+        'elevated-slate': '#253440',
+        'ocean-border': '#34434E',
+        'muted-teal': '#3F9299',
+        'subtle-coral': '#E47D65',
+        'warm-amber': '#D2A65C',
+        'deep-charcoal': '#0D151C',
+        'background': '#111B24',
+        'on-background': '#E8EEF0',
+        'surface': '#1C2934',
+        'on-surface': '#E8EEF0',
+        'surface-container-low': '#17232D',
+        'surface-container': '#253440',
+        'surface-container-high': '#2C3D4B',
+        'surface-variant': '#17232D',
+        'on-surface-variant': '#A8B6BE',
+        'outline': '#34434E',
+        'outline-variant': '#445664',
+        'primary': '#3F9299',
+        'on-primary': '#0A141A',
+        'primary-container': '#1B3B42',
+        'on-primary-container': '#D8F0F2',
+        'secondary': '#E47D65',
+        'on-secondary': '#1A0E0C',
+        'secondary-container': '#3D2624',
+        'on-secondary-container': '#FAD7CE',
+        'success': '#789D85',
+        'on-success': '#0D1610',
+        'success-container': '#1F3127',
+        'on-success-container': '#D4EAD9',
+        'warning': '#D2A65C',
+        'on-warning': '#1A1409',
+        'warning-container': '#362D1D',
+        'on-warning-container': '#F5E2BC',
+        'error': '#C97570',
+        'on-error': '#1A0D0C',
+        'error-container': '#382223',
+        'on-error-container': '#F6D6D4',
+        'studio-bg': '#0D151C',
+        'studio-surface': '#17232D',
+        'studio-surface-elevated': '#253440',
+        'studio-border': '#34434E',
+        'studio-text': '#E8EEF0',
+        'studio-text-muted': '#A8B6BE',
+        'track-video': '#254C54',
+        'track-broll': '#27415C',
+        'track-image': '#2E4A42',
+        'track-voice': '#4C3D24',
+        'track-music': '#433622',
+        'track-caption': '#4A2E2B',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col">
+
+  <!-- Minimal Onboarding Header -->
+  <header class="h-16 border-b border-outline bg-surface-container-low px-6 lg:px-10 flex items-center justify-between">
+    <a href="../homepage/Homepage.html" class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded bg-primary-container border border-primary/40 flex items-center justify-center">
+        <svg viewBox="0 0 32 32" class="w-5 h-5" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M5.5 11.5C7.2 6.8 11.7 4 16.8 4C21.9 4 25.8 6.9 26.8 11.2C23.5 9.3 19.8 9.2 16.5 10.9C13.1 12.6 9.3 12.8 5.5 11.5Z" fill="#3F9299"></path>
+          <path d="M26.5 20.5C24.8 25.2 20.3 28 15.2 28C10.1 28 6.2 25.1 5.2 20.8C8.5 22.7 12.2 22.8 15.5 21.1C18.9 19.4 22.7 19.2 26.5 20.5Z" fill="#3F9299" fill-opacity="0.82"></path>
+          <path d="M13.5 13.2L19.8 16L13.5 18.8V13.2Z" fill="#E47D65"></path>
+        </svg>
+      </div>
+      <div class="flex flex-col leading-none">
+        <span class="font-headline text-title-md text-on-surface">SeaWhale</span>
+        <span class="font-mono text-[9px] tracking-widest text-on-surface-variant uppercase">AI VIDEO EDITOR</span>
+      </div>
+    </a>
+    <a href="../dashboard/Dashboard.html" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface">Skip to Dashboard →</a>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center p-6 lg:p-12">
+    <div class="w-full max-w-2xl rounded-lg border border-outline bg-surface p-6 lg:p-8 flex flex-col gap-6">
+      <div class="flex items-center justify-between border-b border-outline pb-4">
+        <div>
+          <span class="font-mono text-mono-sm text-on-primary-container uppercase">Step <span id="ob-step-num">1</span> of 3</span>
+          <h1 id="ob-title" class="font-headline text-headline-lg text-on-surface mt-1">What kind of videos do you create most?</h1>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span id="dot-1" class="w-6 h-1.5 rounded-full bg-primary"></span>
+          <span id="dot-2" class="w-6 h-1.5 rounded-full bg-surface-container"></span>
+          <span id="dot-3" class="w-6 h-1.5 rounded-full bg-surface-container"></span>
+        </div>
+      </div>
+
+      <!-- Step 1: Role / Format -->
+      <div id="ob-step-1" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button type="button" onclick="selectObCard(this)" class="ob-card p-4 rounded-lg border border-primary bg-primary-container text-left flex flex-col gap-1">
+          <span class="font-title text-title-md text-on-primary-container">YouTube &amp; Long-Form</span>
+          <span class="font-body text-body-sm text-on-surface-variant">16:9 interviews, vlogs, and chaptered tutorials</span>
+        </button>
+        <button type="button" onclick="selectObCard(this)" class="ob-card p-4 rounded-lg border border-outline bg-surface-container-low hover:border-outline-variant text-left flex flex-col gap-1">
+          <span class="font-title text-title-md text-on-surface">Podcasts &amp; Video Shows</span>
+          <span class="font-body text-body-sm text-on-surface-variant">Multi-cam switching, -14 LUFS dialogue &amp; clips</span>
+        </button>
+        <button type="button" onclick="selectObCard(this)" class="ob-card p-4 rounded-lg border border-outline bg-surface-container-low hover:border-outline-variant text-left flex flex-col gap-1">
+          <span class="font-title text-title-md text-on-surface">Marketing &amp; Product</span>
+          <span class="font-body text-body-sm text-on-surface-variant">Launch films, ads, and localized brand cuts</span>
+        </button>
+        <button type="button" onclick="selectObCard(this)" class="ob-card p-4 rounded-lg border border-outline bg-surface-container-low hover:border-outline-variant text-left flex flex-col gap-1">
+          <span class="font-title text-title-md text-on-surface">Short-Form &amp; Social</span>
+          <span class="font-body text-body-sm text-on-surface-variant">9:16 Reels, Shorts, and animated captions</span>
+        </button>
+      </div>
+
+      <!-- Step 2: Workspace & Defaults -->
+      <div id="ob-step-2" hidden class="flex flex-col gap-4">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface">Workspace Name</span>
+          <input type="text" value="Northstar Studio" class="rounded border border-outline bg-surface-container-low px-3 py-2 font-body text-body-md text-on-surface">
+        </label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Default Frame Rate</span>
+            <select class="rounded border border-outline bg-surface-container-low px-3 py-2 font-mono text-mono-md text-on-surface">
+              <option>24 FPS (Cinema)</option>
+              <option>30 FPS (Standard)</option>
+              <option>60 FPS (Smooth)</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Default Aspect Ratio</span>
+            <select class="rounded border border-outline bg-surface-container-low px-3 py-2 font-mono text-mono-md text-on-surface">
+              <option>16:9 (1920×1080 / 4K)</option>
+              <option>9:16 (Vertical Social)</option>
+              <option>1:1 (Square)</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <!-- Step 3: Ready -->
+      <div id="ob-step-3" hidden class="flex flex-col gap-4">
+        <div class="p-4 rounded-lg border border-primary/40 bg-primary-container flex items-start gap-3">
+          <span class="material-symbols-outlined text-[22px] text-on-primary-container">check_circle</span>
+          <div>
+            <h2 class="font-title text-title-md text-on-primary-container">Northstar Studio is ready</h2>
+            <p class="font-body text-body-sm text-on-surface-variant mt-1">Your 9-track timeline, AI Edit Assistant, and Creative Studio libraries are configured for 24 FPS 16:9 production.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a href="../dashboard/Dashboard.html" class="py-3 px-4 rounded bg-primary text-on-primary text-center font-label text-label-lg font-semibold">Go to Workspace Dashboard</a>
+          <a href="../create-project/CreateProject.html" class="py-3 px-4 rounded border border-outline bg-surface-container-low hover:bg-surface-container text-center font-label text-label-lg text-on-surface">Start First Project</a>
+        </div>
+      </div>
+
+      <div id="ob-footer" class="flex items-center justify-between pt-3 border-t border-outline">
+        <button type="button" id="ob-prev" onclick="moveObStep(-1)" disabled class="px-4 py-2 rounded border border-outline bg-surface-container-low font-label text-label-lg text-on-surface-variant disabled:opacity-40">Back</button>
+        <button type="button" id="ob-next" onclick="moveObStep(1)" class="px-5 py-2 rounded bg-primary text-on-primary font-label text-label-lg font-semibold">Continue</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let obStep = 1;
+    const TITLES = {
+      1: 'What kind of videos do you create most?',
+      2: 'Configure your default studio settings',
+      3: 'You are ready to create'
+    };
+    function selectObCard(btn) {
+      document.querySelectorAll('.ob-card').forEach(c => {
+        c.className = 'ob-card p-4 rounded-lg border border-outline bg-surface-container-low hover:border-outline-variant text-left flex flex-col gap-1';
+      });
+      btn.className = 'ob-card p-4 rounded-lg border border-primary bg-primary-container text-left flex flex-col gap-1';
+    }
+    function moveObStep(delta) {
+      obStep = Math.max(1, Math.min(3, obStep + delta));
+      document.getElementById('ob-step-num').textContent = obStep;
+      document.getElementById('ob-title').textContent = TITLES[obStep];
+      [1,2,3].forEach(i => {
+        document.getElementById('ob-step-' + i).hidden = i !== obStep;
+        document.getElementById('dot-' + i).className = i <= obStep ? 'w-6 h-1.5 rounded-full bg-primary' : 'w-6 h-1.5 rounded-full bg-surface-container';
+      });
+      document.getElementById('ob-prev').disabled = obStep === 1;
+      document.getElementById('ob-footer').hidden = obStep === 3;
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — SeaWhale AI Video Editor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2daef81b456ddcf6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-ocean': '#111B24',
+        'sidebar-navy': '#17232D',
+        'panel-slate': '#1C2934',
+        'elevated-slate': '#253440',
+        'ocean-border': '#34434E',
+        'muted-teal': '#3F9299',
+        'subtle-coral': '#E47D65',
+        'warm-amber': '#D2A65C',
+        'deep-charcoal': '#0D151C',
+        'background': '#111B24',
+        'on-background': '#E8EEF0',
+        'surface': '#1C2934',
+        'on-surface': '#E8EEF0',
+        'surface-container-low': '#17232D',
+        'surface-container': '#253440',
+        'surface-container-high': '#2C3D4B',
+        'surface-variant': '#17232D',
+        'on-surface-variant': '#A8B6BE',
+        'outline': '#34434E',
+        'outline-variant': '#445664',
+        'primary': '#3F9299',
+        'on-primary': '#0A141A',
+        'primary-container': '#1B3B42',
+        'on-primary-container': '#D8F0F2',
+        'secondary': '#E47D65',
+        'on-secondary': '#1A0E0C',
+        'secondary-container': '#3D2624',
+        'on-secondary-container': '#FAD7CE',
+        'success': '#789D85',
+        'on-success': '#0D1610',
+        'success-container': '#1F3127',
+        'on-success-container': '#D4EAD9',
+        'warning': '#D2A65C',
+        'on-warning': '#1A1409',
+        'warning-container': '#362D1D',
+        'on-warning-container': '#F5E2BC',
+        'error': '#C97570',
+        'on-error': '#1A0D0C',
+        'error-container': '#382223',
+        'on-error-container': '#F6D6D4',
+        'studio-bg': '#0D151C',
+        'studio-surface': '#17232D',
+        'studio-surface-elevated': '#253440',
+        'studio-border': '#34434E',
+        'studio-text': '#E8EEF0',
+        'studio-text-muted': '#A8B6BE',
+        'track-video': '#254C54',
+        'track-broll': '#27415C',
+        'track-image': '#2E4A42',
+        'track-voice': '#4C3D24',
+        'track-music': '#433622',
+        'track-caption': '#4A2E2B',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen grid grid-cols-1 lg:grid-cols-2">
+
+  <!-- Left: Auth Form -->
+  <main class="flex flex-col justify-center items-center p-6 lg:p-12 bg-surface">
+    <div class="w-full max-w-md flex flex-col gap-6">
+      <a href="../homepage/Homepage.html" class="flex items-center gap-3 w-fit">
+        <div class="w-9 h-9 rounded bg-primary-container border border-primary/40 flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 32 32" class="w-5 h-5" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M5.5 11.5C7.2 6.8 11.7 4 16.8 4C21.9 4 25.8 6.9 26.8 11.2C23.5 9.3 19.8 9.2 16.5 10.9C13.1 12.6 9.3 12.8 5.5 11.5Z" fill="#3F9299"></path>
+            <path d="M26.5 20.5C24.8 25.2 20.3 28 15.2 28C10.1 28 6.2 25.1 5.2 20.8C8.5 22.7 12.2 22.8 15.5 21.1C18.9 19.4 22.7 19.2 26.5 20.5Z" fill="#3F9299" fill-opacity="0.82"></path>
+            <path d="M13.5 13.2L19.8 16L13.5 18.8V13.2Z" fill="#E47D65"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col leading-none">
+          <span class="font-headline text-headline-md text-on-surface tracking-tight">SeaWhale</span>
+          <span class="font-label text-[10px] tracking-wider text-on-surface-variant uppercase mt-0.5">AI VIDEO EDITOR</span>
+        </div>
+      </a>
+
+      <!-- Mode Toggle -->
+      <div class="inline-flex p-1 rounded bg-surface-container border border-outline w-fit">
+        <button type="button" id="tab-login" onclick="setAuthMode(&#39;login&#39;)" class="px-4 py-1.5 rounded-sm bg-surface border border-outline font-label text-label-lg text-on-surface">Sign In</button>
+        <button type="button" id="tab-signup" onclick="setAuthMode(&#39;signup&#39;)" class="px-4 py-1.5 rounded-sm font-label text-label-lg text-on-surface-variant hover:text-on-surface">Create Account</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="form-login" class="flex flex-col gap-4">
+        <div>
+          <h1 class="font-headline text-headline-lg text-on-surface">Welcome back</h1>
+          <p class="font-body text-body-md text-on-surface-variant mt-1">Sign in to your Northstar Studio workspace.</p>
+        </div>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface">Email</span>
+          <input type="email" value="alex@northstarstudio.co" class="rounded border border-outline bg-surface px-3 py-2 font-body text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface">Password</span>
+          <input type="password" value="••••••••••••" class="rounded border border-outline bg-surface px-3 py-2 font-body text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+        <div class="flex items-center justify-between text-body-sm">
+          <label class="flex items-center gap-2"><input type="checkbox" checked class="rounded-xs border-outline text-primary"><span>Remember me</span></label>
+          <button type="button" onclick="setAuthMode(&#39;forgot&#39;)" class="text-on-primary-container font-medium hover:underline">Forgot password?</button>
+        </div>
+        <a href="../dashboard/Dashboard.html" class="w-full text-center px-4 py-2.5 rounded bg-primary text-on-primary hover:opacity-90 font-label text-label-lg font-semibold">Sign In</a>
+        <a href="../dashboard/Dashboard.html" class="w-full text-center px-4 py-2.5 rounded border border-outline bg-surface hover:bg-surface-container-low font-label text-label-lg text-on-surface">Continue with Google</a>
+      </form>
+
+      <!-- Signup Form -->
+      <form id="form-signup" hidden class="flex flex-col gap-4">
+        <div>
+          <h1 class="font-headline text-headline-lg text-on-surface">Create your studio account</h1>
+          <p class="font-body text-body-md text-on-surface-variant mt-1">Start editing with AI-planned, non-destructive timelines.</p>
+        </div>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface">Full name</span>
+          <input type="text" placeholder="Alex Rivera" class="rounded border border-outline bg-surface px-3 py-2 font-body text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface">Email</span>
+          <input type="email" placeholder="alex@northstarstudio.co" class="rounded border border-outline bg-surface px-3 py-2 font-body text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Password</span>
+            <input type="password" placeholder="••••••••" class="rounded border border-outline bg-surface px-3 py-2 font-body text-body-md">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Confirm password</span>
+            <input type="password" placeholder="••••••••" class="rounded border border-outline bg-surface px-3 py-2 font-body text-body-md">
+          </label>
+        </div>
+        <button type="button" onclick="setAuthMode(&#39;verify&#39;)" class="w-full text-center px-4 py-2.5 rounded bg-primary text-on-primary hover:opacity-90 font-label text-label-lg font-semibold">Create Account</button>
+      </form>
+
+      <!-- Forgot Password Form -->
+      <form id="form-forgot" hidden class="flex flex-col gap-4">
+        <div>
+          <h1 class="font-headline text-headline-lg text-on-surface">Reset your password</h1>
+          <p class="font-body text-body-md text-on-surface-variant mt-1">Enter your studio email and we will send a recovery link.</p>
+        </div>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface">Email</span>
+          <input type="email" value="alex@northstarstudio.co" class="rounded border border-outline bg-surface px-3 py-2 font-body text-body-md">
+        </label>
+        <button type="button" onclick="setAuthMode(&#39;verify&#39;)" class="w-full text-center px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg font-semibold">Send Reset Link</button>
+        <button type="button" onclick="setAuthMode(&#39;login&#39;)" class="font-label text-label-md text-on-surface-variant hover:text-on-surface">← Back to Sign In</button>
+      </form>
+
+      <!-- Email Verification View -->
+      <div id="form-verify" hidden class="flex flex-col gap-4">
+        <div class="w-11 h-11 rounded-lg bg-primary-container border border-primary/40 flex items-center justify-center text-on-primary-container">
+          <span class="material-symbols-outlined text-[22px]">mark_email_read</span>
+        </div>
+        <div>
+          <h1 class="font-headline text-headline-lg text-on-surface">Verify your email</h1>
+          <p class="font-body text-body-md text-on-surface-variant mt-1">We sent a 6-digit verification code to <strong class="text-on-surface">alex@northstarstudio.co</strong>.</p>
+        </div>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface">Verification Code</span>
+          <input type="text" value="482 910" class="rounded border border-outline bg-surface px-3 py-2 font-mono text-mono-md tracking-widest text-on-surface">
+        </label>
+        <a href="../onboarding/Onboarding.html" class="w-full text-center px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg font-semibold">Verify &amp; Continue to Onboarding</a>
+        <button type="button" onclick="setAuthMode(&#39;login&#39;)" class="font-label text-label-md text-on-surface-variant hover:text-on-surface">← Back to Sign In</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Right: Subtle Product Preview -->
+  <aside class="hidden lg:flex flex-col justify-center p-12 bg-background border-l border-outline">
+    <div class="max-w-lg mx-auto flex flex-col gap-6">
+      <div class="bg-studio-bg rounded-lg border border-outline overflow-hidden shadow-lg">
+        <div class="aspect-video relative">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBq1lO3qdn28OzzqySEPiaBzO68TDKmXwCkHE4s_WNvBMxlH_FXd1V27odXP-qd9zkp3Z5RdJ_suuTcQ0UWR4t8vcwbrfJ3j_YSEtCMPQgtCZOmojXK5JkYRerAJVivTnTY4lVgm4YrgGl4tc3kziHiKJX0DrICUFdcYCdDR704wpUd-BTb2lA094NlLAI93eMou2GZvMA9AeFrHUhQeLM93wMsEHFDJAkGvqGOoqs-ZCpLx7X4pTdSsL_oKeTTGCuP" alt="SeaWhale Studio Preview" class="w-full h-full object-cover" data-stitch-original-src="4dde0cb79b9a572a===../../images/thumb_founder_interview.jpg">
+          <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-xs bg-studio-bg text-studio-text font-mono text-mono-sm">00:01:24:12 • 9-Track Timeline</span>
+        </div>
+        <div class="p-3 bg-studio-surface border-t border-studio-border flex flex-col gap-1.5">
+          <div class="h-4 w-3/4 rounded-xs bg-track-video border border-primary"></div>
+          <div class="h-4 w-1/2 rounded-xs bg-track-broll ml-12"></div>
+          <div class="h-4 w-5/6 rounded-xs bg-track-voice"></div>
+        </div>
+      </div>
+      <div>
+        <p class="font-label text-label-sm tracking-wider uppercase text-on-primary-container mb-1">Create More. Edit Smarter.</p>
+        <h2 class="font-headline text-headline-md text-on-surface">AI plans the edit. You own the timeline.</h2>
+        <p class="font-body text-body-md text-on-surface-variant mt-1">Describe your cut in plain English, review every operation, and fine-tune on a real 9-track non-destructive editor.</p>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    function setAuthMode(mode) {
+      ['login','signup','forgot','verify'].forEach(m => {
+        const el = document.getElementById('form-' + m);
+        if (el) el.hidden = m !== mode;
+      });
+      const tabLogin = document.getElementById('tab-login');
+      const tabSignup = document.getElementById('tab-signup');
+      tabLogin.className = mode === 'login'
+        ? 'px-4 py-1.5 rounded-sm bg-surface border border-outline font-label text-label-lg text-on-surface'
+        : 'px-4 py-1.5 rounded-sm font-label text-label-lg text-on-surface-variant hover:text-on-surface';
+      tabSignup.className = mode === 'signup'
+        ? 'px-4 py-1.5 rounded-sm bg-surface border border-outline font-label text-label-lg text-on-surface'
+        : 'px-4 py-1.5 rounded-sm font-label text-label-lg text-on-surface-variant hover:text-on-surface';
+    }
+    try {
+      const p = new URLSearchParams(window.location.search);
+      if (p.get('mode') === 'signup') setAuthMode('signup');
+    } catch (e) {}
+  </script>
+
+
+</body></html>

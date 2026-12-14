@@ -1,0 +1,20 @@
+SeaWhale Option A patch — changed files
+
+Updated:
+- README.md — refreshed run instructions and documented real capabilities and limitations.
+- package.json — Node.js >=22 engine requirement and focused test script.
+- vite.config.ts — ESM-safe directory resolution instead of __dirname assumptions.
+- src/pages/PublicHomepage.tsx — restored original SeaWhale hero headline, tagline and CTA wording.
+- src/pages/VideoEditorPage.tsx — clearer API errors, honest AI operation telemetry, and visible media rename/delete controls.
+- src/context/StudioContext.tsx — shared timeline engine integration and clean non-demo startup project selection.
+- server/services/renderQueueService.ts — terminate actual FFmpeg process on cancellation; render supported CSS filter subset and time-ranged E1 effects.
+
+Added:
+- src/engine/timeline.ts — shared, pure timeline move/trim/split/delete rules.
+- src/lib/api.ts — robust JSON API response parser with actionable HTML/proxy errors.
+- tests/timeline-engine.test.mjs — timeline operation tests.
+- tests/api-response.test.mjs — API response parsing tests.
+- docs/OPTION_A_ENGINEERING_AUDIT.md — source audit, patch notes and remaining work.
+- docs/VERIFICATION_REPORT.md — verification results and unverified items.
+
+All original design screens and source files are retained unless listed as updated above.

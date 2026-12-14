@@ -1,0 +1,298 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Export Video — SeaWhale AI Video Editor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2daef81b456ddcf6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-ocean': '#111B24',
+        'sidebar-navy': '#17232D',
+        'panel-slate': '#1C2934',
+        'elevated-slate': '#253440',
+        'ocean-border': '#34434E',
+        'muted-teal': '#3F9299',
+        'subtle-coral': '#E47D65',
+        'warm-amber': '#D2A65C',
+        'deep-charcoal': '#0D151C',
+        'background': '#111B24',
+        'on-background': '#E8EEF0',
+        'surface': '#1C2934',
+        'on-surface': '#E8EEF0',
+        'surface-container-low': '#17232D',
+        'surface-container': '#253440',
+        'surface-container-high': '#2C3D4B',
+        'surface-variant': '#17232D',
+        'on-surface-variant': '#A8B6BE',
+        'outline': '#34434E',
+        'outline-variant': '#445664',
+        'primary': '#3F9299',
+        'on-primary': '#0A141A',
+        'primary-container': '#1B3B42',
+        'on-primary-container': '#D8F0F2',
+        'secondary': '#E47D65',
+        'on-secondary': '#1A0E0C',
+        'secondary-container': '#3D2624',
+        'on-secondary-container': '#FAD7CE',
+        'success': '#789D85',
+        'on-success': '#0D1610',
+        'success-container': '#1F3127',
+        'on-success-container': '#D4EAD9',
+        'warning': '#D2A65C',
+        'on-warning': '#1A1409',
+        'warning-container': '#362D1D',
+        'on-warning-container': '#F5E2BC',
+        'error': '#C97570',
+        'on-error': '#1A0D0C',
+        'error-container': '#382223',
+        'on-error-container': '#F6D6D4',
+        'studio-bg': '#0D151C',
+        'studio-surface': '#17232D',
+        'studio-surface-elevated': '#253440',
+        'studio-border': '#34434E',
+        'studio-text': '#E8EEF0',
+        'studio-text-muted': '#A8B6BE',
+        'track-video': '#254C54',
+        'track-broll': '#27415C',
+        'track-image': '#2E4A42',
+        'track-voice': '#4C3D24',
+        'track-music': '#433622',
+        'track-caption': '#4A2E2B',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex">
+
+  <aside id="app-sidebar" class="hidden lg:flex w-60 shrink-0 bg-surface-container-low border-r border-outline min-h-screen flex-col justify-between">
+    <div class="p-4 flex flex-col gap-5">
+      <a href="../dashboard/Dashboard.html" class="flex items-center gap-2.5 px-2 py-1">
+        <div class="w-8 h-8 rounded bg-primary-container border border-primary/40 text-primary flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15c2.5 2.3 5.8 3.5 9.2 3.5 4.2 0 7.6-2.2 8.8-5.8-1.8.6-3.7.5-5.3-.3-1.8-.9-3.4-2.4-5.4-2.8-2.6-.5-5.2.8-7.3 3.4"></path><path d="M21 12.7c.4-1.8-.1-3.6-1.3-4.7-1.1 1-1.7 2.4-1.7 3.8"></path></svg>
+        </div>
+        <div class="flex flex-col leading-none min-w-0">
+          <span class="font-headline text-title-md text-on-surface tracking-tight">SeaWhale</span>
+          <span class="font-label text-[9px] tracking-wider text-on-surface-variant uppercase mt-0.5">AI VIDEO EDITOR</span>
+        </div>
+      </a>
+      <button type="button" class="w-full flex items-center justify-between px-3 py-2 rounded bg-surface-container-low border border-outline text-left hover:border-outline-variant transition-colors">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-5 h-5 rounded-xs bg-primary text-on-primary font-label text-label-sm flex items-center justify-center shrink-0">N</span>
+          <span class="font-label text-label-lg text-on-surface truncate">Northstar Studio</span>
+        </div>
+        <span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0" aria-hidden="true">unfold_more</span>
+      </button>
+      <nav aria-label="Primary Navigation" class="flex flex-col gap-0.5">
+        <a href="../dashboard/Dashboard.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span><span>Overview</span></a>
+        <a href="../project-library/ProjectLibrary.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span><span>My Projects</span></a>
+        <a href="../media-library/MediaLibrary.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">perm_media</span><span>Media Library</span></a>
+        <a href="../ai-assistant/AiAssistant.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span><span>AI Edit Assistant</span></a>
+        <a href="../render-queue/RenderQueue.html" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors"><span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">queue_play_next</span><span>Render Queue</span></span><span class="px-1.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-mono text-mono-sm tabular-nums">3</span></a>
+        <a href="../export-video/ExportVideo.html" class="flex items-center gap-2.5 px-3 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-lg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">ios_share</span><span>Exports</span></a>
+        <a href="../project-library/ProjectLibrary.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">style</span><span>Templates</span></a>
+        <a href="../team-workspace/TeamWorkspace.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span><span>Team Workspace</span></a>
+        <a href="../settings/Settings.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span><span>Settings</span></a>
+        <a href="../video-analysis/VideoAnalysis.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">help_outline</span><span>Help &amp; Documentation</span></a>
+      </nav>
+    </div>
+    <div class="p-4 border-t border-outline">
+      <a href="../auth/Auth.html" class="flex items-center justify-between gap-2.5 p-2 rounded hover:bg-surface-container-low transition-colors">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAx60lfbJpfeuWZLOctIBQqUAdN_D7lLbkLoTQhVaRdllN3QqE0c8tod-OY-ejb4ncgtJjlmnyRjKDlIZkU6rkaej0MQ7KCrZwDOViFIPRA-EwupSQh3724qRZXnUjLRJI4ugKf54rWIlyo4m4hA5nAmsObmxNFAp7_qnOw-boxW6KKXWeZC0dE_Br2dp7vP5XpjDGDASnkw3DFlEnYXGnFQxGkOsPQLN6ETcvTrm1K5FESS14" alt="Alex Rivera" class="w-8 h-8 rounded-full object-cover border border-outline shrink-0" data-stitch-original-src="fa9302dd4abe16e9===../../images/avatar_alex.jpg">
+          <div class="min-w-0"><p class="font-label text-label-lg text-on-surface truncate">Alex Rivera</p><p class="font-label text-label-sm text-on-surface-variant truncate">Studio Pro Plan</p></div>
+        </div>
+        <span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0" aria-hidden="true">more_vert</span>
+      </a>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="h-14 bg-surface border-b border-outline px-4 lg:px-7 flex items-center justify-between gap-4 shrink-0">
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="document.getElementById(&#39;app-sidebar&#39;).classList.toggle(&#39;hidden&#39;)" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded border border-outline text-on-surface" aria-label="Toggle navigation"><span class="material-symbols-outlined text-[18px]">menu</span></button>
+        <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-body-sm text-on-surface-variant">
+          <a href="../video-editor/VideoEditor.html" class="hover:text-on-surface">Startup Founder Interview</a>
+          <span>/</span>
+          <span class="text-on-surface font-medium">Export Video</span>
+        </nav>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="../render-queue/RenderQueue.html" class="w-8 h-8 rounded border border-outline bg-surface flex items-center justify-center text-on-surface-variant hover:text-on-surface relative transition-colors" aria-label="Notifications">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-secondary absolute top-1.5 right-1.5"></span>
+        </a>
+        <a href="../video-analysis/VideoAnalysis.html" class="w-8 h-8 rounded border border-outline bg-surface flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" aria-label="Help">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help</span>
+        </a>
+        <a href="../settings/Settings.html" class="shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAx60lfbJpfeuWZLOctIBQqUAdN_D7lLbkLoTQhVaRdllN3QqE0c8tod-OY-ejb4ncgtJjlmnyRjKDlIZkU6rkaej0MQ7KCrZwDOViFIPRA-EwupSQh3724qRZXnUjLRJI4ugKf54rWIlyo4m4hA5nAmsObmxNFAp7_qnOw-boxW6KKXWeZC0dE_Br2dp7vP5XpjDGDASnkw3DFlEnYXGnFQxGkOsPQLN6ETcvTrm1K5FESS14" alt="Alex Rivera" class="w-8 h-8 rounded-full object-cover border border-outline" data-stitch-original-src="fa9302dd4abe16e9===../../images/avatar_alex.jpg">
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 p-5 lg:p-7 max-w-[1200px] w-full mx-auto flex flex-col gap-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 class="font-headline text-headline-lg text-on-surface">Export Configuration</h1>
+          <p class="font-body text-body-md text-on-surface-variant mt-0.5">Configure video codec, resolution, and caption burn-in for Startup Founder Interview.</p>
+        </div>
+        <a href="../video-editor/VideoEditor.html" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded border border-outline bg-surface font-label text-label-lg text-on-surface hover:bg-surface-container-low transition-colors shrink-0">Back to Editor</a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <section class="lg:col-span-8 bg-surface border border-outline rounded-lg p-6 flex flex-col gap-5">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Format</span>
+            <select id="exp-format" onchange="updateSummary()" class="rounded border border-outline bg-surface px-3 py-2 font-mono text-mono-md">
+              <option value="mp4">MP4</option>
+              <option value="mov">MOV</option>
+              <option value="webm">WEBM</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Resolution</span>
+            <select id="exp-res" onchange="updateSummary()" class="rounded border border-outline bg-surface px-3 py-2 font-mono text-mono-md">
+              <option value="720">720p</option>
+              <option value="1080" selected>1080p (Full HD)</option>
+              <option value="1440">1440p (QHD)</option>
+              <option value="4k">4K (UHD)</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Frame rate</span>
+            <select id="exp-fps" onchange="updateSummary()" class="rounded border border-outline bg-surface px-3 py-2 font-mono text-mono-md">
+              <option value="24" selected>24 FPS</option>
+              <option value="30">30 FPS</option>
+              <option value="60">60 FPS</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Video Codec</span>
+            <select class="rounded border border-outline bg-surface px-3 py-2 font-mono text-mono-md">
+              <option selected>H.264 (High Profile)</option>
+              <option>H.265 (HEVC)</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Audio Format</span>
+            <select class="rounded border border-outline bg-surface px-3 py-2 font-mono text-mono-md">
+              <option selected>AAC (48 kHz Stereo)</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Audio Bitrate</span>
+            <select class="rounded border border-outline bg-surface px-3 py-2 font-mono text-mono-md">
+              <option>192 kbps</option>
+              <option selected>320 kbps</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="pt-3 border-t border-outline flex flex-col gap-2.5">
+          <span class="font-label text-label-md text-on-surface">Additional options</span>
+          <label class="flex items-center gap-2.5"><input type="checkbox" checked class="rounded-xs border-outline text-primary"><span class="font-body text-body-md">Include subtitles (.SRT sidecar)</span></label>
+          <label class="flex items-center gap-2.5"><input type="checkbox" checked class="rounded-xs border-outline text-primary"><span class="font-body text-body-md">Burn captions into video</span></label>
+          <label class="flex items-center gap-2.5"><input type="checkbox" class="rounded-xs border-outline text-primary"><span class="font-body text-body-md">Export separate audio stems</span></label>
+          <label class="flex items-center gap-2.5"><input type="checkbox" class="rounded-xs border-outline text-primary"><span class="font-body text-body-md">Include transparent background (Alpha where supported)</span></label>
+        </div>
+      </section>
+
+      <aside class="lg:col-span-4 bg-surface border border-outline rounded-lg p-5 h-fit flex flex-col gap-4">
+        <div class="aspect-video rounded bg-studio-bg overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBq1lO3qdn28OzzqySEPiaBzO68TDKmXwCkHE4s_WNvBMxlH_FXd1V27odXP-qd9zkp3Z5RdJ_suuTcQ0UWR4t8vcwbrfJ3j_YSEtCMPQgtCZOmojXK5JkYRerAJVivTnTY4lVgm4YrgGl4tc3kziHiKJX0DrICUFdcYCdDR704wpUd-BTb2lA094NlLAI93eMou2GZvMA9AeFrHUhQeLM93wMsEHFDJAkGvqGOoqs-ZCpLx7X4pTdSsL_oKeTTGCuP" alt="Export preview" class="w-full h-full object-cover" data-stitch-original-src="4dde0cb79b9a572a===../../images/thumb_founder_interview.jpg">
+        </div>
+        <h2 class="font-title text-title-md text-on-surface">Render Summary</h2>
+        <dl class="divide-y divide-outline text-body-sm">
+          <div class="py-2 flex justify-between"><dt class="text-on-surface-variant">Estimated file size</dt><dd id="est-size" class="font-mono font-medium">412.4 MB</dd></div>
+          <div class="py-2 flex justify-between"><dt class="text-on-surface-variant">Estimated render time</dt><dd id="est-time" class="font-mono font-medium">~2m 15s</dd></div>
+          <div class="py-2 flex justify-between"><dt class="text-on-surface-variant">Destination</dt><dd class="font-medium">Workspace Exports</dd></div>
+        </dl>
+        <a href="../render-queue/RenderQueue.html" class="w-full text-center px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-on-primary-container font-label text-label-lg">Start Rendering</a>
+      </aside>
+      </div>
+    </main>
+  </div>
+  <script>
+    function updateSummary() {
+      const fmt = document.getElementById('exp-format').value;
+      const res = document.getElementById('exp-res').value;
+      const fps = document.getElementById('exp-fps').value;
+      const baseSize = { '720': 210, '1080': 412.4, '1440': 780, '4k': 1420 }[res];
+      const fmtMult = { 'mp4': 1, 'mov': 1.45, 'webm': 0.85 }[fmt];
+      const fpsMult = { '24': 1, '30': 1.15, '60': 1.7 }[fps];
+      const size = (baseSize * fmtMult * fpsMult).toFixed(1);
+      const secs = Math.round(({ '720': 75, '1080': 135, '1440': 210, '4k': 340 }[res]) * fpsMult);
+      document.getElementById('est-size').textContent = size >= 1000 ? (size / 1024).toFixed(2) + ' GB' : size + ' MB';
+      document.getElementById('est-time').textContent = '~' + Math.floor(secs / 60) + 'm ' + (secs % 60) + 's';
+    }
+  </script>
+
+
+</body></html>

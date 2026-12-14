@@ -1,0 +1,6 @@
+{
+  "name": "SeaWhale Studio",
+  "description": "Professional non-linear AI video editor and 9-track studio powered by real FFmpeg rendering and Gemini editing intelligence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

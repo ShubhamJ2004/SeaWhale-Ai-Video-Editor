@@ -1,0 +1,494 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Projects — SeaWhale AI Video Editor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2daef81b456ddcf6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-ocean': '#111B24',
+        'sidebar-navy': '#17232D',
+        'panel-slate': '#1C2934',
+        'elevated-slate': '#253440',
+        'ocean-border': '#34434E',
+        'muted-teal': '#3F9299',
+        'subtle-coral': '#E47D65',
+        'warm-amber': '#D2A65C',
+        'deep-charcoal': '#0D151C',
+        'background': '#111B24',
+        'on-background': '#E8EEF0',
+        'surface': '#1C2934',
+        'on-surface': '#E8EEF0',
+        'surface-container-low': '#17232D',
+        'surface-container': '#253440',
+        'surface-container-high': '#2C3D4B',
+        'surface-variant': '#17232D',
+        'on-surface-variant': '#A8B6BE',
+        'outline': '#34434E',
+        'outline-variant': '#445664',
+        'primary': '#3F9299',
+        'on-primary': '#0A141A',
+        'primary-container': '#1B3B42',
+        'on-primary-container': '#D8F0F2',
+        'secondary': '#E47D65',
+        'on-secondary': '#1A0E0C',
+        'secondary-container': '#3D2624',
+        'on-secondary-container': '#FAD7CE',
+        'success': '#789D85',
+        'on-success': '#0D1610',
+        'success-container': '#1F3127',
+        'on-success-container': '#D4EAD9',
+        'warning': '#D2A65C',
+        'on-warning': '#1A1409',
+        'warning-container': '#362D1D',
+        'on-warning-container': '#F5E2BC',
+        'error': '#C97570',
+        'on-error': '#1A0D0C',
+        'error-container': '#382223',
+        'on-error-container': '#F6D6D4',
+        'studio-bg': '#0D151C',
+        'studio-surface': '#17232D',
+        'studio-surface-elevated': '#253440',
+        'studio-border': '#34434E',
+        'studio-text': '#E8EEF0',
+        'studio-text-muted': '#A8B6BE',
+        'track-video': '#254C54',
+        'track-broll': '#27415C',
+        'track-image': '#2E4A42',
+        'track-voice': '#4C3D24',
+        'track-music': '#433622',
+        'track-caption': '#4A2E2B',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '28px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex">
+
+  <!-- Left Sidebar -->
+  <aside id="app-sidebar" class="hidden lg:flex w-60 shrink-0 bg-surface-container-low border-r border-outline min-h-screen flex-col justify-between">
+    <div class="p-4 flex flex-col gap-5">
+      <a href="../dashboard/Dashboard.html" class="flex items-center gap-2.5 px-2 py-1">
+        <div class="w-8 h-8 rounded bg-primary-container border border-primary/40 text-primary flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15c2.5 2.3 5.8 3.5 9.2 3.5 4.2 0 7.6-2.2 8.8-5.8-1.8.6-3.7.5-5.3-.3-1.8-.9-3.4-2.4-5.4-2.8-2.6-.5-5.2.8-7.3 3.4"></path><path d="M21 12.7c.4-1.8-.1-3.6-1.3-4.7-1.1 1-1.7 2.4-1.7 3.8"></path></svg>
+        </div>
+        <div class="flex flex-col leading-none min-w-0">
+          <span class="font-headline text-title-md text-on-surface tracking-tight">SeaWhale</span>
+          <span class="font-label text-[9px] tracking-wider text-on-surface-variant uppercase mt-0.5">AI VIDEO EDITOR</span>
+        </div>
+      </a>
+
+      <button type="button" class="w-full flex items-center justify-between px-3 py-2 rounded bg-surface-container-low border border-outline text-left">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-5 h-5 rounded-xs bg-primary text-on-primary font-label text-label-sm flex items-center justify-center shrink-0">N</span>
+          <span class="font-label text-label-lg text-on-surface truncate">Northstar Studio</span>
+        </div>
+        <span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0" aria-hidden="true">unfold_more</span>
+      </button>
+
+      <nav aria-label="Primary Navigation" class="flex flex-col gap-0.5">
+        <a href="../dashboard/Dashboard.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+          <span>Overview</span>
+        </a>
+        <a href="../project-library/ProjectLibrary.html" class="flex items-center gap-2.5 px-3 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+          <span>My Projects</span>
+        </a>
+        <a href="../media-library/MediaLibrary.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">perm_media</span>
+          <span>Media Library</span>
+        </a>
+        <a href="../ai-assistant/AiAssistant.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+          <span>AI Edit Assistant</span>
+        </a>
+        <a href="../render-queue/RenderQueue.html" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors">
+          <span class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">queue_play_next</span>
+            <span>Render Queue</span>
+          </span>
+          <span class="px-1.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-mono text-mono-sm tabular-nums">3</span>
+        </a>
+        <a href="../export-video/ExportVideo.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">ios_share</span>
+          <span>Exports</span>
+        </a>
+        <a href="../project-library/ProjectLibrary.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">style</span>
+          <span>Templates</span>
+        </a>
+        <a href="../team-workspace/TeamWorkspace.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+          <span>Team Workspace</span>
+        </a>
+        <a href="../settings/Settings.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+        <a href="../video-analysis/VideoAnalysis.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help_outline</span>
+          <span>Help &amp; Documentation</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-4 border-t border-outline">
+      <a href="../auth/Auth.html" class="flex items-center justify-between gap-2.5 p-2 rounded hover:bg-surface-container-low transition-colors">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAx60lfbJpfeuWZLOctIBQqUAdN_D7lLbkLoTQhVaRdllN3QqE0c8tod-OY-ejb4ncgtJjlmnyRjKDlIZkU6rkaej0MQ7KCrZwDOViFIPRA-EwupSQh3724qRZXnUjLRJI4ugKf54rWIlyo4m4hA5nAmsObmxNFAp7_qnOw-boxW6KKXWeZC0dE_Br2dp7vP5XpjDGDASnkw3DFlEnYXGnFQxGkOsPQLN6ETcvTrm1K5FESS14" alt="Alex Rivera" class="w-8 h-8 rounded-full object-cover border border-outline shrink-0" data-stitch-original-src="fa9302dd4abe16e9===../../images/avatar_alex.jpg">
+          <div class="min-w-0">
+            <p class="font-label text-label-lg text-on-surface truncate">Alex Rivera</p>
+            <p class="font-label text-label-sm text-on-surface-variant truncate">Studio Pro Plan</p>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0" aria-hidden="true">more_vert</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Column -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="h-14 bg-surface border-b border-outline px-4 lg:px-7 flex items-center justify-between gap-4 shrink-0">
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="document.getElementById(&#39;app-sidebar&#39;).classList.toggle(&#39;hidden&#39;)" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded border border-outline text-on-surface" aria-label="Toggle navigation">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu</span>
+        </button>
+        <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-body-sm text-on-surface-variant">
+          <a href="../dashboard/Dashboard.html" class="hover:text-on-surface">Overview</a>
+          <span>/</span>
+          <span class="text-on-surface font-medium">My Projects</span>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="../render-queue/RenderQueue.html" class="w-8 h-8 rounded border border-outline bg-surface flex items-center justify-center text-on-surface-variant hover:text-on-surface relative transition-colors" aria-label="Notifications">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-secondary absolute top-1.5 right-1.5"></span>
+        </a>
+        <a href="../video-analysis/VideoAnalysis.html" class="w-8 h-8 rounded border border-outline bg-surface flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" aria-label="Help">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help</span>
+        </a>
+        <a href="../settings/Settings.html" class="shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAx60lfbJpfeuWZLOctIBQqUAdN_D7lLbkLoTQhVaRdllN3QqE0c8tod-OY-ejb4ncgtJjlmnyRjKDlIZkU6rkaej0MQ7KCrZwDOViFIPRA-EwupSQh3724qRZXnUjLRJI4ugKf54rWIlyo4m4hA5nAmsObmxNFAp7_qnOw-boxW6KKXWeZC0dE_Br2dp7vP5XpjDGDASnkw3DFlEnYXGnFQxGkOsPQLN6ETcvTrm1K5FESS14" alt="Alex Rivera" class="w-8 h-8 rounded-full object-cover border border-outline" data-stitch-original-src="fa9302dd4abe16e9===../../images/avatar_alex.jpg">
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 p-5 lg:p-7 max-w-[1200px] w-full mx-auto flex flex-col gap-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Project Library</h1>
+          <p class="font-body text-body-md text-on-surface-variant mt-0.5">Manage timelines, duplicate cuts, or open a project in the studio editor.</p>
+        </div>
+        <a href="../create-project/CreateProject.html" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary text-on-primary hover:bg-on-primary-container font-label text-label-lg transition-colors shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span>Create New Project</span>
+        </a>
+      </div>
+
+      <!-- Filter & View Bar -->
+      <div class="bg-surface border border-outline rounded-lg p-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-3 flex-1 min-w-[240px]">
+          <div class="relative flex-1 max-w-xs">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="project-search" type="search" placeholder="Search projects..." oninput="filterProjects()" class="w-full rounded border border-outline bg-surface-container-low pl-9 pr-3 py-1.5 font-body text-body-sm text-on-surface focus:border-primary focus:bg-surface focus:ring-1 focus:ring-primary focus:outline-none">
+          </div>
+          <select id="type-filter" onchange="filterProjects()" class="rounded border border-outline bg-surface px-3 py-1.5 font-label text-label-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="all">All Types</option>
+            <option value="campaign">Campaign</option>
+            <option value="podcast">Podcast</option>
+            <option value="documentary">Documentary</option>
+            <option value="interview">Interview</option>
+          </select>
+          <select id="sort-select" class="rounded border border-outline bg-surface px-3 py-1.5 font-label text-label-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            <option>Sort: Last edited</option>
+            <option>Sort: Name (A–Z)</option>
+            <option>Sort: Render status</option>
+          </select>
+        </div>
+
+        <div class="inline-flex items-center gap-1 p-1 rounded bg-surface-container border border-outline">
+          <button type="button" id="btn-grid" onclick="setView(&#39;grid&#39;)" class="px-2.5 py-1 rounded-sm bg-surface text-on-surface border border-outline font-label text-label-md inline-flex items-center gap-1">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">grid_view</span>
+            <span>Grid</span>
+          </button>
+          <button type="button" id="btn-list" onclick="setView(&#39;list&#39;)" class="px-2.5 py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md inline-flex items-center gap-1">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">view_list</span>
+            <span>List</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid View -->
+      <div id="grid-view" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+        <article class="project-card bg-surface border border-outline rounded-lg overflow-hidden flex flex-col justify-between" data-name="product launch campaign" data-type="campaign">
+          <a href="../video-editor/VideoEditor.html" class="block aspect-video bg-studio-bg relative overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrANUtnpxYGESUI12h8ieMbXxLLXAGfnM-HfrG-qNBViviOc2vIfz1RDWgxTNnUj26LzetstgyaR-riYzfOJdAk3Zum_BOBxk4gjLjEmur0uSoGbWVbZP9UbUJlrYL90hwlpM34m0QnZoE5Vs0Jr6muJNsoff70pywwGpfVkJEaLexN_ABIzC-RNKbPSfNLc5KOVeaH2uBtGylGtSfNjtiDdOsD2p5Ixk7hGqDSx7ybcf4tzpecrHgYa7SoUUyZ9" alt="Product Launch Campaign" class="w-full h-full object-cover" data-stitch-original-src="b7c6d42fb9271d77===../../images/thumb_product_launch.jpg">
+            <span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded-xs bg-studio-bg text-studio-text font-mono text-mono-sm tabular-nums">04:18</span>
+          </a>
+          <div class="p-4 flex flex-col gap-3 flex-1 justify-between">
+            <div>
+              <a href="../video-editor/VideoEditor.html" class="font-title text-title-md text-on-surface hover:text-primary">Product Launch Campaign</a>
+              <p class="font-mono text-mono-sm text-on-surface-variant mt-1">Dec 13, 2026 • 16:9 • 4K</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-outline">
+              <span class="px-2 py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Rendered</span>
+              <div class="flex items-center gap-1">
+                <button type="button" title="Duplicate project" onclick="showToast(&#39;Duplicated Product Launch Campaign&#39;)" class="w-7 h-7 rounded hover:bg-surface-container-low flex items-center justify-center text-on-surface-variant">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+                </button>
+                <button type="button" title="Delete project" onclick="confirmDelete(&#39;Product Launch Campaign&#39;)" class="w-7 h-7 rounded hover:bg-error-container flex items-center justify-center text-on-surface-variant hover:text-error">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card bg-surface border border-outline rounded-lg overflow-hidden flex flex-col justify-between" data-name="weekly tech podcast" data-type="podcast">
+          <a href="../video-editor/VideoEditor.html" class="block aspect-video bg-studio-bg relative overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD_P_ARAtQvrDxeO4WlgEZQ7qbt9Z9tM9_655CNWWCTmgxzcXSooDQt1DC8JF9WbKUmZwaM1OC_mVkst3vKmYnAkvmoIfNRgFgwl8LcYgP5XWnmGXD3qNu8TsFerD8FM5GiCa4dTGzXKLyuBxe87K_FRZjfUqTR2OyNQ1LCBr9Iq_fxnh6AO_AWi7mI4AL0W2yrRsA9qw12yEjG_GNKXED7cRaHeBPVNhVcfrX6UGUPSRhAhmMXig" alt="Weekly Tech Podcast" class="w-full h-full object-cover" data-stitch-original-src="7dd3079a25f61a2c===../../images/thumb_podcast.jpg">
+            <span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded-xs bg-studio-bg text-studio-text font-mono text-mono-sm tabular-nums">42:10</span>
+          </a>
+          <div class="p-4 flex flex-col gap-3 flex-1 justify-between">
+            <div>
+              <a href="../video-editor/VideoEditor.html" class="font-title text-title-md text-on-surface hover:text-primary">Weekly Tech Podcast</a>
+              <p class="font-mono text-mono-sm text-on-surface-variant mt-1">Dec 13, 2026 • 16:9 • 1080p</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-outline">
+              <span class="px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">Rendering</span>
+              <div class="flex items-center gap-1">
+                <button type="button" title="Duplicate project" onclick="showToast(&#39;Duplicated Weekly Tech Podcast&#39;)" class="w-7 h-7 rounded hover:bg-surface-container-low flex items-center justify-center text-on-surface-variant">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+                </button>
+                <button type="button" title="Delete project" onclick="confirmDelete(&#39;Weekly Tech Podcast&#39;)" class="w-7 h-7 rounded hover:bg-error-container flex items-center justify-center text-on-surface-variant hover:text-error">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card bg-surface border border-outline rounded-lg overflow-hidden flex flex-col justify-between" data-name="travel film rajasthan" data-type="documentary">
+          <a href="../video-editor/VideoEditor.html" class="block aspect-video bg-studio-bg relative overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBkC7sg8w9sYYIv9LeMg8xPZKNFj182jP2pXaVQ2q-gQ9l1GwuboAS-hhy4M84NlA3pcnD0d5XnqMGg3eyvj2jSI2-O4l9FspQc6oGgYw5lPzDnmXkbvZMAp18L3ULjo_cw-lrzWHP61XAPr1HJuXx3AgJCerBfTIEIBYYhtkZv7d8LM71Vuzz25clc-tzHFJDI-0k0Q3PlAwuISHFu34OX9bqwSWrprpD041kdKaODmbFre8SeuSxi0g" alt="Travel Film — Rajasthan" class="w-full h-full object-cover" data-stitch-original-src="3cc70a6d02404ebc===../../images/thumb_rajasthan.jpg">
+            <span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded-xs bg-studio-bg text-studio-text font-mono text-mono-sm tabular-nums">11:45</span>
+          </a>
+          <div class="p-4 flex flex-col gap-3 flex-1 justify-between">
+            <div>
+              <a href="../video-editor/VideoEditor.html" class="font-title text-title-md text-on-surface hover:text-primary">Travel Film — Rajasthan</a>
+              <p class="font-mono text-mono-sm text-on-surface-variant mt-1">Dec 12, 2026 • 16:9 • 4K</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-outline">
+              <span class="px-2 py-0.5 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm">In Timeline</span>
+              <div class="flex items-center gap-1">
+                <button type="button" title="Duplicate project" onclick="showToast(&#39;Duplicated Travel Film — Rajasthan&#39;)" class="w-7 h-7 rounded hover:bg-surface-container-low flex items-center justify-center text-on-surface-variant">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+                </button>
+                <button type="button" title="Delete project" onclick="confirmDelete(&#39;Travel Film — Rajasthan&#39;)" class="w-7 h-7 rounded hover:bg-error-container flex items-center justify-center text-on-surface-variant hover:text-error">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card bg-surface border border-outline rounded-lg overflow-hidden flex flex-col justify-between" data-name="startup founder interview" data-type="interview">
+          <a href="../video-editor/VideoEditor.html" class="block aspect-video bg-studio-bg relative overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBq1lO3qdn28OzzqySEPiaBzO68TDKmXwCkHE4s_WNvBMxlH_FXd1V27odXP-qd9zkp3Z5RdJ_suuTcQ0UWR4t8vcwbrfJ3j_YSEtCMPQgtCZOmojXK5JkYRerAJVivTnTY4lVgm4YrgGl4tc3kziHiKJX0DrICUFdcYCdDR704wpUd-BTb2lA094NlLAI93eMou2GZvMA9AeFrHUhQeLM93wMsEHFDJAkGvqGOoqs-ZCpLx7X4pTdSsL_oKeTTGCuP" alt="Startup Founder Interview" class="w-full h-full object-cover" data-stitch-original-src="4dde0cb79b9a572a===../../images/thumb_founder_interview.jpg">
+            <span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded-xs bg-studio-bg text-studio-text font-mono text-mono-sm tabular-nums">08:14</span>
+          </a>
+          <div class="p-4 flex flex-col gap-3 flex-1 justify-between">
+            <div>
+              <a href="../video-editor/VideoEditor.html" class="font-title text-title-md text-on-surface hover:text-primary">Startup Founder Interview</a>
+              <p class="font-mono text-mono-sm text-on-surface-variant mt-1">Dec 13, 2026 • 16:9 • 1080p</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-outline">
+              <span class="px-2 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm">AI Plan Ready</span>
+              <div class="flex items-center gap-1">
+                <button type="button" title="Duplicate project" onclick="showToast(&#39;Duplicated Startup Founder Interview&#39;)" class="w-7 h-7 rounded hover:bg-surface-container-low flex items-center justify-center text-on-surface-variant">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+                </button>
+                <button type="button" title="Delete project" onclick="confirmDelete(&#39;Startup Founder Interview&#39;)" class="w-7 h-7 rounded hover:bg-error-container flex items-center justify-center text-on-surface-variant hover:text-error">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- List View (Hidden by default) -->
+      <div id="list-view" hidden class="bg-surface border border-outline rounded-lg overflow-hidden">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-surface-container-low border-b border-outline">
+            <tr>
+              <th class="px-4 py-3 font-label text-label-md text-on-surface-variant">Project</th>
+              <th class="px-4 py-3 font-label text-label-md text-on-surface-variant">Duration</th>
+              <th class="px-4 py-3 font-label text-label-md text-on-surface-variant">Last Edited</th>
+              <th class="px-4 py-3 font-label text-label-md text-on-surface-variant">Status</th>
+              <th class="px-4 py-3 font-label text-label-md text-on-surface-variant text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline">
+            <tr class="hover:bg-surface-container-low">
+              <td class="px-4 py-3"><a href="../video-editor/VideoEditor.html" class="font-title text-title-md text-on-surface hover:text-primary">Product Launch Campaign</a></td>
+              <td class="px-4 py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">04:18</td>
+              <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant">Dec 13, 2026</td>
+              <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Rendered</span></td>
+              <td class="px-4 py-3 text-right font-label text-label-md"><a href="../video-editor/VideoEditor.html" class="text-primary hover:underline">Open</a></td>
+            </tr>
+            <tr class="hover:bg-surface-container-low">
+              <td class="px-4 py-3"><a href="../video-editor/VideoEditor.html" class="font-title text-title-md text-on-surface hover:text-primary">Weekly Tech Podcast</a></td>
+              <td class="px-4 py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">42:10</td>
+              <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant">Dec 13, 2026</td>
+              <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">Rendering</span></td>
+              <td class="px-4 py-3 text-right font-label text-label-md"><a href="../video-editor/VideoEditor.html" class="text-primary hover:underline">Open</a></td>
+            </tr>
+            <tr class="hover:bg-surface-container-low">
+              <td class="px-4 py-3"><a href="../video-editor/VideoEditor.html" class="font-title text-title-md text-on-surface hover:text-primary">Travel Film — Rajasthan</a></td>
+              <td class="px-4 py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">11:45</td>
+              <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant">Dec 12, 2026</td>
+              <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm">In Timeline</span></td>
+              <td class="px-4 py-3 text-right font-label text-label-md"><a href="../video-editor/VideoEditor.html" class="text-primary hover:underline">Open</a></td>
+            </tr>
+            <tr class="hover:bg-surface-container-low">
+              <td class="px-4 py-3"><a href="../video-editor/VideoEditor.html" class="font-title text-title-md text-on-surface hover:text-primary">Startup Founder Interview</a></td>
+              <td class="px-4 py-3 font-mono text-mono-md text-on-surface-variant tabular-nums">08:14</td>
+              <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant">Dec 13, 2026</td>
+              <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm">AI Plan Ready</span></td>
+              <td class="px-4 py-3 text-right font-label text-label-md"><a href="../video-editor/VideoEditor.html" class="text-primary hover:underline">Open</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Search No Results State -->
+      <div id="empty-search" hidden class="bg-surface border border-outline rounded-lg p-12 text-center flex flex-col items-center gap-3">
+        <span class="material-symbols-outlined text-[36px] text-on-surface-variant" aria-hidden="true">search_off</span>
+        <h2 class="font-headline text-headline-md text-on-surface">No matching projects</h2>
+        <p class="font-body text-body-md text-on-surface-variant max-w-md">Try clearing your search query or switching the project type filter.</p>
+        <button type="button" onclick="document.getElementById(&#39;project-search&#39;).value=&#39;&#39;;document.getElementById(&#39;type-filter&#39;).value=&#39;all&#39;;filterProjects();" class="mt-2 px-4 py-2 rounded bg-surface border border-outline font-label text-label-lg text-on-surface hover:bg-surface-container-low">Reset Filters</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Delete Confirmation Dialog -->
+  <dialog id="delete-dialog" role="alertdialog" class="bg-surface border border-outline rounded-lg p-6 w-full max-w-sm shadow-lg">
+    <h2 class="font-headline text-headline-md text-on-surface">Delete project?</h2>
+    <p id="delete-dialog-desc" class="font-body text-body-md text-on-surface-variant mt-2">This removes the timeline and exports permanently.</p>
+    <div class="flex items-center justify-end gap-2 mt-6 pt-4 border-t border-outline">
+      <button type="button" onclick="document.getElementById(&#39;delete-dialog&#39;).close()" class="px-4 py-2 rounded bg-surface border border-outline font-label text-label-lg text-on-surface">Cancel</button>
+      <button type="button" onclick="document.getElementById(&#39;delete-dialog&#39;).close();showToast(&#39;Project deleted&#39;)" class="px-4 py-2 rounded bg-error text-on-error font-label text-label-lg">Delete</button>
+    </div>
+  </dialog>
+
+  <div id="toast" hidden class="fixed bottom-5 right-5 bg-surface-container text-on-surface border border-outline px-4 py-2.5 rounded-lg font-label text-label-lg shadow-lg"></div>
+
+  <script>
+    function setView(mode) {
+      const grid = document.getElementById('grid-view');
+      const list = document.getElementById('list-view');
+      const btnGrid = document.getElementById('btn-grid');
+      const btnList = document.getElementById('btn-list');
+      if (mode === 'grid') {
+        grid.hidden = false; list.hidden = true;
+        btnGrid.className = 'px-2.5 py-1 rounded-sm bg-surface text-on-surface border border-outline font-label text-label-md inline-flex items-center gap-1';
+        btnList.className = 'px-2.5 py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md inline-flex items-center gap-1';
+      } else {
+        grid.hidden = true; list.hidden = false;
+        btnList.className = 'px-2.5 py-1 rounded-sm bg-surface text-on-surface border border-outline font-label text-label-md inline-flex items-center gap-1';
+        btnGrid.className = 'px-2.5 py-1 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md inline-flex items-center gap-1';
+      }
+    }
+    function filterProjects() {
+      const q = document.getElementById('project-search').value.toLowerCase();
+      const t = document.getElementById('type-filter').value;
+      const cards = document.querySelectorAll('.project-card');
+      let visible = 0;
+      cards.forEach(c => {
+        const match = c.dataset.name.includes(q) && (t === 'all' || c.dataset.type === t);
+        c.hidden = !match;
+        if (match) visible++;
+      });
+      document.getElementById('empty-search').hidden = visible > 0;
+    }
+    function confirmDelete(name) {
+      document.getElementById('delete-dialog-desc').textContent = 'Are you sure you want to permanently delete "' + name + '"?';
+      document.getElementById('delete-dialog').showModal();
+    }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.hidden = false;
+      setTimeout(() => { t.hidden = true; }, 2500);
+    }
+  </script>
+
+
+</body></html>
